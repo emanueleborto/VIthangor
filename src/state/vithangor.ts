@@ -1,0 +1,70 @@
+import type { Character, LevelChoice } from '../types';
+import { derive, clampLevel } from '../rules/engine';
+import { applyStartingEquipment } from '../rules/inventory';
+import { vithangorTemplate } from './defaults';
+
+const choices: Record<number, LevelChoice> = {
+  4: {kind:'feat',featId:'war-caster',ability:'wis'},
+  8: {kind:'asi',asi:{wis:2}},
+  12: {kind:'feat',featId:'resilient-con',ability:'con'},
+  16: {kind:'feat',featId:'skill-expert',ability:'con'},
+  19: {kind:'feat',featId:'boon-of-fate',ability:'wis'},
+};
+export const additions = [
+  ['bless','healing-word','cure-wounds','guiding-bolt'], ['detect-magic'], ['aid'],
+  ['lesser-restoration'], ['spirit-guardians','revivify'], ['dispel-magic'],
+  ['death-ward'], ['banishment'], ['greater-restoration','mass-cure-wounds'],
+  ['commune'], ['heal'], [], ['divine-word'], [], ['holy-aura'], [],
+  ['mass-heal'], ['word-of-recall'], ['sunburst'], ['freedom-of-movement'],
+];
+export const milestones = [
+  'Sapiente, Taumaturgo e Iniziato alla Magia. Scudo, Mano Magica e Illusione Minore usano Saggezza.',
+  'Scintilla divina e Scacciare non morti.',
+  'Dominio dell’Inganno. Benedizione dell’Ingannatore e duplicato.',
+  'Incantatore da Guerra · SAG 18. Vantaggio per mantenere la concentrazione. Luce.',
+  'Punire non morti. Due dadi per i trucchetti offensivi.',
+  'Scambia posizione con il duplicato quando lo crei o lo muovi.',
+  'Incantesimi potenti. Aggiungi SAG ai danni dei trucchetti da chierico.',
+  'Saggezza 20. Bonus ai danni dei trucchetti +5.',
+  'Ultimi due incantesimi di dominio e primo slot di 5°.',
+  'Intervento divino e Taumaturgia.',
+  'Tre dadi per i trucchetti offensivi.',
+  'Resiliente · COS 17. Competenza nei tiri salvezza su Costituzione.',
+  'Scintilla divina sale a 3d8 + 5.',
+  'Dopo un trucchetto da chierico che infligge danni puoi assegnare 10 PF temporanei.',
+  'Primo slot di 8°. Ricorda il reliquiario per Aura Sacra.',
+  'Esperto in Abilità · COS 18. Competenza e maestria in Inganno. PF ricalcolati per tutti i livelli.',
+  'Duplicato migliorato. Quattro dadi per i trucchetti offensivi.',
+  'Quattro usi di Incanalare divinità. Scintilla divina sale a 4d8 + 5.',
+  'Dono del Fato · SAG 21. Modifica un test di d20 di ±2d4.',
+  'Intervento divino superiore. Desiderio comporta un recupero di 2d4 riposi lunghi.',
+];
+
+export function optimized(level = 1): Character {
+  level = clampLevel(level);
+  const c = applyStartingEquipment({
+    ...vithangorTemplate(), id:'vithangor', completed:true, level,
+    subclassId:level>=3?'trickery-2024':null, divineOrder:'thaumaturge',
+    blessedStrikes:level>=7?'potent-spellcasting':null,
+    classSkills:['insight','persuasion'], languages:['common','dwarvish','elvish'],
+    background:{kind:'srd',id:'sage'}, backgroundAsi:{wis:2,con:1},
+    pointBuy:{str:8,dex:14,con:15,int:8,wis:15,cha:10},
+    magicInitiate:{list:'wizard',ability:'wis',cantrips:['mage-hand','minor-illusion'],spell:'shield'},
+    levelChoices:Object.fromEntries(Object.entries(choices).filter(([l])=>+l<=level)),
+    cantrips:['guidance','sacred-flame','toll-the-dead','word-of-radiance','light','thaumaturgy'].slice(0,4+Number(level>=4)+Number(level>=10)),
+    prepared:additions.slice(0,level).flat(),
+    equipment:{classOption:'A',backgroundOption:'A',applied:false},
+  });
+  c.state.hpCurrent=derive(c).hpMax;
+  return c;
+}
+
+export function changeLevel(c:Character, level:number):Character {
+  const b=optimized(level);
+  const next={...c,level:b.level,levelChoices:b.levelChoices,subclassId:b.subclassId,
+    blessedStrikes:b.blessedStrikes,cantrips:b.cantrips,prepared:b.prepared};
+  const d=derive(next);
+  const hpCurrent=c.state.hpCurrent===0?0:Math.min(d.hpMax,Math.max(1,c.state.hpCurrent+d.hpMax-derive(c).hpMax));
+  return {...next,state:{...c.state,hpCurrent,duplicateActive:b.level>=3 && c.state.duplicateActive,hitDiceSpent:Math.min(c.state.hitDiceSpent,b.level),
+    slotsExpended:c.state.slotsExpended.map((v,i)=>Math.min(v,d.slotsMax[i]??0))}};
+}

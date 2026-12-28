@@ -249,6 +249,7 @@ export interface PlayState {
   dead: boolean;
   /** Intervento Divino Superiore: Riposi Lunghi ancora necessari dopo Desiderio (2d4). */
   diLockRests: number;
+  duplicateActive?: boolean;
 }
 
 export interface CustomSpell extends SpellData { manual: true }

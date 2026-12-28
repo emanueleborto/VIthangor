@@ -236,7 +236,7 @@ export function derive(c: Character): Derived {
 
   // Tiri salvezza
   const saves = Object.fromEntries(ABILITIES.map((a) => {
-    const proficient = CLERIC.savingThrows.includes(a);
+    const proficient = CLERIC.savingThrows.includes(a) || (a==='con' && feats.includes('resilient-con'));
     return [a, { proficient, bonus: mods[a] + (proficient ? pb : 0) }];
   })) as Derived['saves'];
 
@@ -246,6 +246,7 @@ export function derive(c: Character): Derived {
   c.skilledChoices.forEach((s) => profSkills.add(s));
   c.manual.extraSkillProfs.forEach((s) => profSkills.add(s));
   const expertise = new Set(c.manual.expertise);
+  if (feats.includes('skill-expert')) { profSkills.add('deception'); expertise.add('deception'); }
   const thaumBonus = c.divineOrder === 'thaumaturge' ? Math.max(1, mods.wis) : 0;
 
   // Armatura indossata
@@ -335,11 +336,16 @@ export function derive(c: Character): Derived {
   } else if (level >= 3 && !c.subclassId) warnings.push('Scegli una sottoclasse (Dominio): al 3º livello è obbligatoria.');
   for (const fid of feats) {
     const f = featById(fid);
-    if (f) features.push({ id: `feat-${f.id}`, level: 1, name: f.name, text: f.text, origin: 'feat', unlockLevel: 1, srd: true, sourceLabel: `Talento · ${f.source}` });
+    const unlocked = levelChoiceLevels(level).find(l => {
+      const ch=c.levelChoices[l];
+      return ch?.kind==='feat' && ch.featId===fid;
+    }) ?? 1;
+    if (f) features.push({ id: `feat-${f.id}`, level: unlocked, name: f.name, text: f.text, origin: 'feat', unlockLevel: unlocked, srd: f.source.startsWith('SRD'), sourceLabel: `Talento · ${f.source}` });
   }
 
   // Risorse
   const resources: Resource[] = [];
+  if (feats.includes('boon-of-fate')) resources.push({key:'fate',label:'Dono del Fato',max:1,used:c.state.resources.fate??0,recovery:'short1',note:'±2d4 dopo un test di d20 entro 18 m. Recupero con iniziativa o riposo.'});
   if (channelDivinityMax > 0) resources.push({ key: 'channelDivinity', label: 'Incanalare divinità', max: channelDivinityMax, used: c.state.resources.channelDivinity ?? 0, recovery: 'short1', note: '1 uso con riposo breve, tutti con riposo lungo' });
   if (level >= 10) resources.push({ key: 'divineIntervention', label: 'Intervento divino', max: 1, used: c.state.resources.divineIntervention ?? 0, recovery: 'long' });
   resources.push({ key: 'stonecunning', label: 'Esperto minatore', max: pb, used: c.state.resources.stonecunning ?? 0, recovery: 'long', note: 'Percezione tellurica 18 m per 10 minuti' });

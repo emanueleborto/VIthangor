@@ -19,6 +19,13 @@ export const SPELLS: SpellData[] = [
   ...(spellsDb.spells as SpellData[]),
   ...(extraSpellsDb.spells as unknown as SpellData[]),
 ].sort((a, b) => a.level - b.level || a.name.it.localeCompare(b.name.it, 'it'));
+for (const s of SPELLS) {
+  const toll = s.id === 'toll-the-dead';
+  if (!toll && s.id !== 'word-of-radiance') continue;
+  s.saves = [toll ? 'wis' : 'con'];
+  s.damage = [toll ? {dice:'1d8',type:'necrotic'} : {dice:'1d6',type:'radiant'}];
+  s.cantripScaling = [5,11,17];
+}
 export const SPELL_BY_ID = new Map(SPELLS.map((s) => [s.id, s]));
 
 export interface ClassData {
@@ -50,7 +57,17 @@ export const CLASSES: ClassData[] = [CLERIC];
 export const SUBCLASSES = subclassDb.subclasses as unknown as SubclassData[];
 export const SPECIES = speciesDb.species as unknown as SpeciesData[];
 export const BACKGROUNDS = backgroundDb.backgrounds as unknown as BackgroundData[];
-export const FEATS = featDb.feats as unknown as FeatData[];
+export const FEATS: FeatData[] = [
+  ...featDb.feats as unknown as FeatData[],
+  ...([
+    ['war-caster','Incantatore da Guerra','War Caster','Vantaggio sui TS per mantenere la concentrazione. Puoi compiere gesti con le mani occupate da armi o scudi. Quando un nemico lascia la portata provocando un attacco di opportunità, puoi usare la reazione per lanciare una magia da un’azione che bersagli solo lui.'],
+    ['resilient-con','Resiliente (Costituzione)','Resilient','+1 COS e competenza nei tiri salvezza su Costituzione.'],
+    ['skill-expert','Esperto in Abilità','Skill Expert','+1 COS, competenza e maestria in Inganno.'],
+  ] as const).map(([id,it,en,summary]):FeatData=>({
+    id,category:'general',source:'Manuale del Giocatore 2024 · sintesi',name:{it,en},
+    prerequisite:{level:4},text:{it:summary,en:''},effects:{asiOne:[id==='war-caster'?'wis':'con']},
+  })),
+];
 export const CATALOG = equipmentDb.items as unknown as CatalogItem[];
 export const CATALOG_BY_ID = new Map(CATALOG.map((i) => [i.id, i]));
 

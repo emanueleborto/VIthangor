@@ -18,6 +18,7 @@ export function shortRestPlan(c: Character, d: Derived) {
   const items: string[] = [];
   const hdLeft = d.hitDice.total - c.state.hitDiceSpent;
   items.push(`Puoi spendere fino a ${hdLeft} Dadi Vita (d${d.hitDice.die} ${fmt(d.mods.con)} ciascuno, minimo 1 PF per dado).`);
+  if (c.state.resources.fate) items.push('Recuperi il Dono del Fato.');
   const cd = d.resources.find((r) => r.key === 'channelDivinity');
   if (cd && cd.used > 0) items.push('Incanalare divinità: recuperi 1 uso speso.');
   else if (cd) items.push('Incanalare divinità: già al massimo.');
@@ -38,6 +39,8 @@ export function applyShortRest(c: Character, d: Derived, rolls: number[]): Chara
   if (rolls.some((r) => !(Number.isInteger(r) && r >= 1 && r <= d.hitDice.die))) throw new Error(`Ogni Dado Vita va da 1 a ${d.hitDice.die}.`);
   const before = cloneState(c.state);
   const s = cloneState(c.state);
+  if (s.duplicateActive) s.duplicateActive=false;
+  if (s.resources.fate) s.resources.fate=0;
   const healed = rolls.reduce((sum, r) => sum + Math.max(1, r + d.mods.con), 0);
   s.hpCurrent = Math.min(d.hpMax, s.hpCurrent + healed);
   s.hitDiceSpent = Math.min(d.hitDice.total, s.hitDiceSpent + rolls.length);
@@ -64,6 +67,7 @@ export function applyLongRest(c: Character, d: Derived): Character {
   assertCanRest(c);
   const before = cloneState(c.state);
   const s = cloneState(c.state);
+  if (s.duplicateActive) s.duplicateActive=false;
   s.hpCurrent = d.hpMax;
   s.hpTemp = 0;
   s.hitDiceSpent = 0;

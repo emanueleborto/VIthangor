@@ -4,7 +4,7 @@ import { CLERIC, SCHOOLS, SUBCLASSES, abilityName } from '../data';
 import { activeSubclass, fmt, spellNumbers, subclassUnlockLevel, type ActiveFeature, type Derived, type DerivedMi } from '../rules/engine';
 import { damagePhrase } from '../rules/combat';
 import { uid } from '../rules/rest';
-import { Field, Icon, Modal, RichText, SourceBadge } from './ui';
+import { useDamageRoll, Field, Icon, Modal, RichText, SourceBadge } from './ui';
 import { hasIcon } from './art/icons';
 
 const ORD = ['Trucchetto', '1º', '2º', '3º', '4º', '5º', '6º', '7º', '8º', '9º'];
@@ -33,6 +33,7 @@ type SetFn = (fn: (c: Character) => Character) => void;
 
 export function SpellDetail({ s, d, slotLevel, showEn: showEnInit = false, c, set, mi }: { s: SpellData; d?: Derived; slotLevel?: number; showEn?: boolean; c?: Character; set?: SetFn; mi?: DerivedMi }) {
   const [showEn, setShowEn] = useState(showEnInit);
+  const rollEffect=useDamageRoll();
   const lvl = slotLevel ?? s.level;
   const textKey = `spell:${s.id}`;
   const pasted = c?.customTexts[textKey] ?? '';
@@ -60,9 +61,17 @@ export function SpellDetail({ s, d, slotLevel, showEn: showEnInit = false, c, se
           {s.saves.length > 0 && <span>TS {s.saves.map(abilityName).join('/')} CD {dc}{mi ? ` (${abilityName(mi.ability)})` : ''}. </span>}
           {s.attack && <span>Attacco {s.attack === 'melee' ? 'in mischia' : 'a distanza'} con incantesimo {fmt(atk)}. </span>}
           {nums?.damage.map((x, i) => <span key={i}>{x.text} {damagePhrase(x.type)}{i < nums.damage.length - 1 ? ' + ' : '. '}</span>)}
-          {nums?.healing && <span>Guarigione {nums.healing} PF.</span>}
+          {s.id==='toll-the-dead' && <p>Un bersaglio visibile. Se gli mancano PF usa d12 invece dei d8. Nessun danno se supera il tiro.</p>}
+          {s.id==='word-of-radiance' && <p>Ogni creatura visibile che scegli entro 1,5 m tira separatamente. Chi supera il tiro evita i danni.</p>}
+          {nums?.damage.filter(x=>/^\d+d\d+(?: *[+-]\d+)?$/.test(x.text)).map(x=><div className="row" key={x.type}>
+            <button className="btn small" onClick={()=>rollEffect(s.name.it,x.text,damagePhrase(x.type))}>Tira {x.text}</button>
+            {s.id==='toll-the-dead' && <button className="btn small" onClick={()=>rollEffect(s.name.it,x.text.replace('d8','d12'),damagePhrase(x.type))}>Ferito · {x.text.replace('d8','d12')}</button>}
+          </div>)}
+          {nums?.healing && <button className="btn small" onClick={()=>rollEffect(s.name.it,nums.healing!,'PF')}>Tira cure · {nums.healing} PF</button>}
         </div>
       )}
+      {s.id==='heal' && <strong>Recupero di {70+10*(lvl-6)} PF</strong>}
+      {s.id==='mass-heal' && <strong>Distribuisci fino a 700 PF tra i bersagli.</strong>}
       {s.textRequired ? (
         <div className="manual-text">
           <h4>Testo del manuale</h4>

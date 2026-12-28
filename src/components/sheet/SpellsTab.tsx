@@ -21,7 +21,8 @@ function CastDialog({ s, c, d, set, onClose, miKey }: { s: SpellData; c: Charact
   const { toast } = useStore();
   const ctx = miKey ? { mi: miKey } : {};
   const mi = miKey ? d.magicInitiate.find((m) => m.key === miKey) : undefined;
-  const opts = castOptions(s, c, d, ctx);
+  const known = mi || c.cantrips.includes(s.id) || c.prepared.includes(s.id) || d.alwaysPrepared.some(a=>a.id===s.id);
+  const opts = castOptions(s, c, d, ctx).filter(o=>known || o.mode.kind==='di');
   const [sel, setSel] = useState(() => Math.max(0, opts.findIndex((o) => o.available)));
   const [vitality, setVitality] = useState(false);
   const [ally, setAlly] = useState('');
@@ -211,6 +212,8 @@ export function SpellsTab({ c, d, set }: TabProps) {
                         <span className="row" style={{ gap: 6 }}><strong>{s.name.it}</strong><SpellTags s={s} />{own ? <span className="badge ok">{own.tag}</span> : <span className="badge">Non preparato</span>}</span>
                         <Voci v={spellFacts(s, n, d.spellDc, d.spellAttack)} />
                       </button>
+                      {!own && d.level>=10 && castOptions(s,c,d).some(o=>o.mode.kind==='di' && o.available) &&
+                        <button className="btn small" onClick={e=>{e.stopPropagation();setCast({s});}}>Intervento divino</button>}
                       {own && <button className="btn primary small cast" onClick={(e) => { e.stopPropagation(); setCast({ s }); }}>Lancia<span className="sr-only"> {s.name.it}</span></button>}
                     </div>
                   );

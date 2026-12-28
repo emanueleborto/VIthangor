@@ -1,0 +1,41 @@
+import { expect,test } from 'vitest';
+import { optimized,changeLevel } from './vithangor';
+import { derive,spellNumbers } from '../rules/engine';
+import { isPlayable } from '../rules/validation';
+import { d20Test } from '../rules/checks';
+import { SPELL_BY_ID } from '../data';
+import { applyShortRest } from '../rules/rest';
+
+for(let level=1;level<=20;level++) test('Vithangor '+level,()=>{
+  const c=optimized(level), d=derive(c);
+  expect(isPlayable(c).missing).toEqual([]);
+  expect(d.hpMax).toBe(3+level*(level>=16?10:9));
+  const slots=['2','3','42','43','432','433','4331','4332','43331','43332','433321','433321','4333211','4333211','43332111','43332111','433321111','433331111','433332111','433332211'];
+  expect(d.slotsMax.filter(Boolean).join('')).toBe(slots[level-1]);
+  expect(d.preparedMax).toBe([4,5,6,7,9,10,11,12,14,15,16,16,17,17,18,18,19,20,21,22][level-1]);
+  expect(d.ac).toBe(17);
+  expect(c.coins.gp).toBe(15);
+  expect(d.spellDc).toBe([13,13,13,14,15,15,15,16,17,17,17,17,18,18,18,18,19,19,19,19][level-1]);
+  expect(d.spellAttack).toBe(d.spellDc-8);
+  expect(d.saves.con.bonus).toBe((level>=16?4:3)+(level>=12?d.pb:0));
+  expect(d.skills.find(s=>s.id==='deception')?.bonus).toBe(level>=16?2*d.pb:0);
+  expect(d.skills.find(s=>s.id==='arcana')?.bonus).toBe(d.pb+d.mods.wis-1);
+  expect(d20Test(c,d,{kind:'save',ability:'con',concentration:true}).mode).toBe(level>=4?'adv':'normal');
+  expect(d20Test(c,d,{kind:'save',ability:'con'}).mode).toBe('normal');
+  expect(c.prepared.length).toBe(d.preparedMax);
+  expect(c.cantrips.length).toBe(d.cantripsMax);
+  expect(d.alwaysPrepared.length).toBe(level<3?0:Math.min(10,2*Math.ceil(level/2)));
+  expect(d.magicInitiate[0].spell).toBe('shield');
+  expect(d.resources.find(r=>r.key==='channelDivinity')?.max??0).toBe(level<2?0:level<6?2:level<18?3:4);
+  expect(d.scores.wis.total).toBe(level<4?17:level<8?18:level<19?20:21);
+  for(const id of [...c.prepared,...c.cantrips,...d.alwaysPrepared.map(x=>x.id)]) expect(SPELL_BY_ID.has(id),id).toBe(true);
+});
+test('Danni, passaggio di livello e recupero del Dono',()=>{
+ const c=optimized(8);
+ c.state.hpCurrent-=6;
+ expect(spellNumbers(SPELL_BY_ID.get('toll-the-dead')!,0,8,5,true).damage[0].text).toBe('2d8 +5');
+ const high=changeLevel(c,20);
+ expect(high.state.hpCurrent).toBe(197);
+ high.state.resources.fate=1;
+ expect(applyShortRest(high,derive(high),[]).state.resources.fate).toBe(0);
+});

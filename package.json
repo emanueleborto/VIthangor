@@ -10,7 +10,7 @@
     "test": "vitest run",
     "build": "tsc -b && vite build",
     "preview": "vite preview --port 4173",
-    "e2e": "python3 qa/e2e-archivio.py && python3 qa/e2e.py && python3 qa/e2e-v3.py && python3 qa/e2e-livello20.py",
+    "e2e": "python3 qa/vithangor.py",
     "audit:ui": "python3 qa/audit-ui.py",
     "audit:a11y": "python3 qa/audit-axe.py"
   },

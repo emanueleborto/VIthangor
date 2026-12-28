@@ -5,7 +5,7 @@ import { ALIGNMENTS, BACKGROUNDS, DATA_VERSION, SPELLS } from '../data';
 import { newCharacter, SCHEMA_VERSION } from './defaults';
 import { uid } from '../rules/rest';
 
-const KEY = 'dnd55-character-builder:library';
+const KEY = 'vithangor:scheda:v1';
 export const EXPORT_FORMAT = 'dnd55-character-builder';
 
 function isObj(v: unknown): v is Record<string, unknown> {

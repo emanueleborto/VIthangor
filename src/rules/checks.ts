@@ -14,6 +14,7 @@ export interface D20Request {
   skillId?: string;
   /** Tiro salvezza per evitare o terminare la condizione Avvelenato (Resilienza Nanica). */
   vsPoisoned?: boolean;
+  concentration?: boolean;
   /** Vantaggio o Svantaggio dichiarato dal giocatore o dal DM. */
   userMode?: D20Mode;
   /** Bonus già calcolato da chi chiama (es. bonus d'attacco di un'arma o di un incantesimo). */
@@ -53,6 +54,7 @@ function baseBonus(d: Derived, req: D20Request): number {
 export function d20Test(_c: Character, d: Derived, req: D20Request): D20Plan {
   const adv: string[] = [];
   const dis: string[] = [];
+  if (req.concentration && req.kind==='save' && req.ability==='con' && d.features.some(f=>f.id==='feat-war-caster')) adv.push('Incantatore da Guerra');
   if (req.userMode === 'adv') adv.push('Dichiarato');
   if (req.userMode === 'dis') dis.push('Dichiarato');
   const ability = req.kind === 'initiative' ? 'dex' : req.ability;

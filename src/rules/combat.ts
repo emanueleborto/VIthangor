@@ -61,6 +61,7 @@ export function takeDamage(c: Character, d: Derived, input: DamageInput): Damage
     }
   }
   if (died) { s.dead = true; s.hpCurrent = 0; }
+  if (s.hpCurrent===0 || died) s.duplicateActive=false;
   if ((s.hpCurrent === 0 || died) && s.concentration) { notes.push(`Concentrazione su ${s.concentration.name} interrotta`); s.concentration = null; concentrationDc = null; }
   const text = `${applied} ${t ? damagePhrase(t) : 'danni'}${input.critical ? ' (critico)' : ''}${notes.length ? `, ${notes.join(', ')}` : ''}. PF ${prevCurrent} → ${s.hpCurrent}.${concentrationDc ? ` Concentrazione: TS Costituzione CD ${concentrationDc}.` : ''}`;
   // Se sono cambiati solo i PF, l'annullamento ripristina solo i PF (non le azioni fatte dopo).
@@ -131,6 +132,7 @@ export function setCondition(c: Character, id: string, on: boolean): Character {
   const s = cloneState(c.state);
   s.conditions = on ? [...s.conditions, id] : s.conditions.filter((k) => k !== id);
   let extra = '';
+  if (on && INCAPACITATING.includes(id)) s.duplicateActive=false;
   if (on && INCAPACITATING.includes(id) && s.concentration) { extra = ` Concentrazione su ${s.concentration.name} interrotta.`; s.concentration = null; }
   return withLog({ ...c, state: s }, { type: 'condition', text: `Condizione ${on ? 'attivata' : 'rimossa'}: ${id}.${extra}`, undo: { t: 'rest', snapshot: cloneState(c.state) } });
 }

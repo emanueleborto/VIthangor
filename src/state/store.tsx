@@ -34,11 +34,16 @@ interface Store {
   dismissToast: (id: string) => void;
 }
 
+import { optimized } from './vithangor';
+function single(lib: Library):Library {
+  const c=lib.characters.find(x=>x.id==='vithangor') ?? optimized();
+  return {...lib,characters:[c],activeId:c.id};
+}
 const Ctx = createContext<Store | null>(null);
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [load, setLoad] = useState<LoadResult>(() => loadLibrary());
-  const [lib, setLib] = useState<Library>(() => load.lib);
+  const [lib, setLib] = useState<Library>(() => single(load.lib));
   const [saved, setSaved] = useState(true);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const dirty = useRef(false);
@@ -106,14 +111,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         if (!b) return false;
         setLoad({ status: 'ok', lib: b, quarantined: [] });
         dirty.current = true;
-        setLib(b);
+        setLib(single(b));
         return true;
       }
       // Archivio vuoto: il dato illeggibile resta comunque conservato nella sua copia.
       const empty: Library = { ...load.lib, characters: [], activeId: null };
       setLoad({ status: 'empty', lib: empty });
       dirty.current = true;
-      setLib(empty);
+      setLib(single(empty));
       return true;
     },
   }), [lib, load, saved, update, updateById, toasts, toast, dismissToast, mutate]);

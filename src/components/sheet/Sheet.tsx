@@ -15,8 +15,7 @@ import { hasIcon } from '../art/icons';
 import { Die } from '../dice/Die';
 import { Scene } from '../figure/Scene';
 import { MASK_IMG, MASK_INFO, BUST } from '../portrait/Portrait';
-import { LevelUpDialog } from './LevelUpDialog';
-import { EditableName } from './EditableName';
+import { Progression } from './Progression';
 import { CombatSection, AbilitiesSection, OverviewSection, ProficienciesSection, ResourcesSection, StorySection } from './sections';
 import { SpellsTab } from './SpellsTab';
 import { InventoryEditor } from './Inventory';
@@ -51,18 +50,26 @@ export function TempHpChoice({ c, amount, set, onClose }: { c: Character; amount
 
 function HpDialog({ c, d, set, kind, onClose }: TabProps & { kind: 'damage' | 'heal' | 'temp'; onClose: () => void }) {
   const { toast } = useStore();
+  const roll = useD20(c,d);
+  const [dc,setDc]=useState<number|null>(null);
   const [amt, setAmt] = useState('');
   const [type, setType] = useState('');
   const [crit, setCrit] = useState(false);
   const [choice, setChoice] = useState<number | null>(null);
   const n = Math.max(0, Math.floor(Number(amt) || 0));
+  if(dc!==null) return <Modal open onClose={onClose} title={'Concentrazione · CD '+dc}>
+    <p>{c.state.concentration?.name} · TS Costituzione {fmt(d.saves.con.bonus)}{d.level>=4?' con vantaggio':''}</p>
+    <div className="row"><button className="btn primary" onClick={()=>roll('Concentrazione',{kind:'save',ability:'con',concentration:true})}>Tira il TS</button>
+    <button className="btn" onClick={onClose}>Mantieni</button>
+    <button className="btn danger" onClick={()=>{set(x=>withLog({...x,state:{...x.state,concentration:null}},{type:'spell',text:'Concentrazione persa.'}));onClose();}}>Interrompi</button></div>
+  </Modal>;
   if (choice != null) return <TempHpChoice c={c} amount={choice} set={set} onClose={onClose} />;
   const apply = () => {
     if (kind === 'damage') {
       const r = takeDamage(c, d, { amount: n, type: type || null, critical: crit });
       set(() => r.next);
       if (r.died) toast('Il personaggio è morto.', 'bad');
-      else if (r.concentrationDc) toast(`Concentrazione su ${c.state.concentration?.name}: tiro salvezza su Costituzione CD ${r.concentrationDc}.`, 'bad');
+      else if (r.concentrationDc) {setDc(r.concentrationDc);return;}
       else if (r.next.state.hpCurrent === 0 && c.state.hpCurrent > 0) toast('A 0 PF: sei privo di sensi. Tira i tiri salvezza contro morte in Combattimento.', 'bad');
       else toast(`Danni ricevuti: ${r.applied}${r.notes.length ? ` (${r.notes.join(', ')})` : ''}.`);
       onClose();
@@ -151,7 +158,10 @@ function Vitals({ c, d, set, onRest }: TabProps & { onRest: (k: 'short' | 'long'
       </div>
       <div className="vital-plates">
         <div className="stat"><Icon name="ca" size={20} /><span className="lbl">CA</span><span className="val">{d.ac}</span><span className="sub" title={d.acNotes.join(', ')}>{d.acNotes[0]?.replace(/ \(.*\)$/, '')}</span></div>
-        <button className="stat clickable" onClick={() => roll('Iniziativa', { kind: 'initiative' })}>
+        <button className="stat clickable" onClick={() => {
+          if(roll('Iniziativa',{kind:'initiative'}) && c.state.resources.fate)
+            set(x=>withLog({...x,state:{...x.state,resources:{...x.state.resources,fate:0}}},{type:'resource',text:'Iniziativa · Dono del Fato recuperato.'}));
+        }}>
           <Icon name="iniziativa" size={20} /><span className="lbl">Iniziativa</span><span className="val">{fmt(d.initiative)}</span><span className="sub">tocca per tirare</span>
         </button>
         <div className="stat"><Icon name="velocita" size={20} /><span className="lbl">Velocità</span><span className="val">{ftToM(d.speedFt)}</span><span className="sub">per turno</span></div>
@@ -161,8 +171,9 @@ function Vitals({ c, d, set, onRest }: TabProps & { onRest: (k: 'short' | 'long'
         <button className="btn small" onClick={() => onRest('short')} disabled={d.dead}><Icon name="riposobreve" size={18} />Riposo breve</button>
         <button className="btn small" onClick={() => onRest('long')} disabled={d.dead}><Icon name="riposolungo" size={18} />Riposo lungo</button>
       </div>
-      {(flags.length > 0 || c.state.concentration || c.state.inspiration) && (
+      {(c.state.duplicateActive || flags.length > 0 || c.state.concentration || c.state.inspiration) && (
         <div className="vital-flags">
+          {c.state.duplicateActive && <a className="badge magic" href="#/p/vithangor/scheda/risorse">Duplicato attivo</a>}
           {c.state.concentration && (
             <span className="badge magic"><Icon name="concentrazione" size={14} />Concentrazione: {c.state.concentration.name}
               <button className="badge-x" onClick={() => set((x) => withLog({ ...x, state: { ...x.state, concentration: null } }, { type: 'spell', text: `Concentrazione su ${x.state.concentration?.name} terminata.` }))} aria-label="Termina la concentrazione"><Icon name="chiudi" size={12} /></button>
@@ -246,7 +257,6 @@ export function Sheet({ section }: { section: SectionId }) {
   const href = (s: SectionId) => formatRoute({ name: 'sheet', id: c.id, section: s });
   const label = SECTIONS.find((s) => s.id === section)!.label;
   const info = SECTION_INFO[section];
-  const canLevel = d.level < 20 && !d.dead;
   return (
     <div className={`sheet-layout in-${section}`}>
       <aside className="sidebar" aria-label="Sezioni della scheda">
@@ -254,8 +264,7 @@ export function Sheet({ section }: { section: SectionId }) {
           {SECTIONS.map((s) => <a key={s.id} href={href(s.id)} aria-current={s.id === section ? 'page' : undefined}><Icon name={SECTION_INFO[s.id].icon} size={26} /><span>{s.label}</span></a>)}
         </nav>
         <div className="side-actions">
-          <button disabled={!canLevel} onClick={() => setLevelUp(true)}><Icon name="livello" size={20} /><span>Sali di livello</span></button>
-          <a href={formatRoute({ name: 'builder', id: c.id, step: 0 })}><Icon name="modifica" size={20} /><span>Modifica<span className="sr-only"> nel Builder</span></span></a>
+          <button onClick={() => setLevelUp(true)}><Icon name="livello" size={20} /><span>Progressione</span></button>
           <button onClick={() => ex.exportJson(c)}><Icon name="scarica" size={20} /><span>JSON<span className="sr-only">: esporta il personaggio</span></span></button>
           <button onClick={ex.print}><Icon name="stampa" size={20} /><span>Stampa</span></button>
         </div>
@@ -265,9 +274,9 @@ export function Sheet({ section }: { section: SectionId }) {
         <Scene c={c} d={d} className="scena-palco">
           <MaskPicker c={c} set={update} />
           <div className="side-id">
-            <span className="name"><EditableName name={c.name} onChange={(name) => update((x) => ({ ...x, name }))} /></span>
+            <span className="name">{c.name}</span>
             <span className="cls">Chierico {d.level}{sc && d.level >= 3 ? `, ${sc.name.it}` : ''}. {speciesById(c.speciesId).name.it}.</span>
-            <button className="btn small sali-mobile" disabled={!canLevel} onClick={() => setLevelUp(true)}><Icon name="livello" size={16} />Sali di livello</button>
+            <button className="btn small sali-mobile" onClick={() => setLevelUp(true)}><Icon name="livello" size={16} />Progressione</button>
           </div>
         </Scene>
         <Vitals {...props} onRest={setRest} />
@@ -301,13 +310,12 @@ export function Sheet({ section }: { section: SectionId }) {
       {more && (
         <nav className="more-menu" aria-label="Altre sezioni" onClick={() => setMore(false)}>
           {SECTIONS.filter((s) => !PRIMARY.includes(s.id)).map((s) => <a key={s.id} href={href(s.id)} aria-current={s.id === section ? 'page' : undefined}><Icon name={SECTION_INFO[s.id].icon} size={24} />{s.label}</a>)}
-          <a href={formatRoute({ name: 'builder', id: c.id, step: 0 })}><Icon name="modifica" size={24} />Builder</a>
           <button onClick={() => ex.exportJson(c)}><Icon name="scarica" size={24} />Esporta JSON</button>
         </nav>
       )}
 
       {rest && <RestDialog kind={rest} {...props} onClose={() => setRest(null)} />}
-      {levelUp && <LevelUpDialog c={c} set={update} onClose={() => setLevelUp(false)} />}
+      {levelUp && <Progression c={c} set={update} onClose={() => setLevelUp(false)} />}
     </div>
   );
 }

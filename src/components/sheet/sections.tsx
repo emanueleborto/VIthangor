@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { ABILITIES, type Ability } from '../../types';
 import { CLERIC, COMBAT_ACTIONS, CONDITIONS, DAMAGE_TYPES, SKILLS, SPELL_BY_ID, SUBCLASSES, abilityName, abilityShort, languageName, skillName, subclassById } from '../../data';
 import { backgroundOf, fmt, ftToM, spellNumbers, subclassUnlockLevel } from '../../rules/engine';
-import { damagePhrase, deathSave, divineSparkDice, revive, setCondition, setExhaustion, turnUndead } from '../../rules/combat';
+import { heal, damagePhrase, deathSave, divineSparkDice, revive, setCondition, setExhaustion, turnUndead } from '../../rules/combat';
 import { castWishWithDivineIntervention } from '../../rules/spells';
 import { miInstances } from '../../rules/magicInitiate';
 import { withLog } from '../../rules/rest';
@@ -42,7 +42,7 @@ export function OverviewSection({ c, d, set, onRest }: TabProps & { onRest: (k: 
   const cd = d.resources.find((r) => r.key === 'channelDivinity');
   const skill = (id: string) => d.skills.find((s) => s.id === id)!;
   const facts: [IconName, string, string][] = [
-    ['classe', 'Dominio', sc ? `${sc.name.it}${d.level < 3 ? ' (dal 3º livello)' : ''}` : 'Da scegliere al 3º livello'],
+    ['classe', 'Dominio', sc ? `${sc.name.it}${d.level < 3 ? ' (dal 3º livello)' : ''}` : 'Inganno dal 3º livello'],
     ['background', 'Background', bg?.name ?? '—'],
     ['divinita', 'Divinità', c.deity.name ? `${c.deity.name}${c.deity.title ? `, ${c.deity.title}` : ''}` : '—'],
     ['transmutation', 'Allineamento', c.alignment],
@@ -276,7 +276,7 @@ export function CombatSection({ c, d, set }: TabProps) {
                   <tr key={s!.id}>
                     <td><strong>{s!.name.it}</strong> <small className="muted">trucchetto</small></td>
                     <td>{s!.attack ? <button className="btn small mono" disabled={!d.canCast.ok} onClick={() => roll(s!.name.it, { kind: 'attack', ability: 'wis', bonus: d.spellAttack })}>{fmt(d.spellAttack)}<span className="sr-only"> per colpire con {s!.name.it}</span></button> : <span className="mono">TS {s!.saves.map((a) => abilityShort(a)).join('/')} CD {d.spellDc}</span>}</td>
-                    <td>{n.damage.map((x, i) => <span key={i} className="danno"><button className="btn small mono" disabled={!d.canCast.ok} onClick={() => damageRoll(s!.name.it, x.text, x.type)}>{x.text}</button><DmgIcon t={x.type} />{typePl(x.type)}</span>)}</td>
+                    <td>{n.damage.map((x, i) => <span key={i} className="danno"><button className="btn small mono" disabled={!d.canCast.ok} onClick={() => damageRoll(s!.name.it, x.text, x.type)}>{x.text}</button>{s!.id==='toll-the-dead' && <button className="btn small mono" disabled={!d.canCast.ok} onClick={()=>damageRoll(s!.name.it,x.text.replace('d8','d12'),x.type)}>Ferito · {x.text.replace('d8','d12')}</button>}<DmgIcon t={x.type} />{typePl(x.type)}</span>)}</td>
                     <td><small>{s!.range.it}{d.potentSpellcasting ? '. Incantesimi potenti' : ''}{d.potentVitalityTempHp ? `: dopo il lancio puoi dare ${d.potentVitalityTempHp} PF temporanei (Magia)` : ''}</small></td>
                   </tr>
                 );
@@ -389,6 +389,12 @@ export function ResourcesSection({ c, d, set, onRest }: TabProps & { onRest: (k:
     set(() => next);
     return true;
   };
+  const finishDuplicate=(self:boolean)=>{
+    set(x=>{
+      const ended={...x,state:{...x.state,duplicateActive:false}};
+      return withLog(self?heal(ended,d,d.level):ended,{type:'feature',text:'Duplicato terminato.'+(d.level>=17 && !self?' Puoi curare una creatura entro 1,5 m dalla copia di '+d.level+' PF.':'')});
+    });
+  };
   const classF = d.features.filter((f) => f.origin === 'class');
   const subF = d.features.filter((f) => f.origin === 'subclass');
   const featF = d.features.filter((f) => f.origin === 'feat');
@@ -397,6 +403,7 @@ export function ResourcesSection({ c, d, set, onRest }: TabProps & { onRest: (k:
     ...CLERIC.features.filter((f) => f.level > d.level).map((f) => ({ name: f.name.it, lvl: f.level })),
     ...(sc ? sc.features.filter((f) => subclassUnlockLevel(sc, f.level) > d.level).map((f) => ({ name: f.name.it, lvl: subclassUnlockLevel(sc, f.level) })) : []),
   ].sort((a, b) => a.lvl - b.lvl);
+  const fate=d.resources.find(r=>r.key==='fate');
   const others = d.resources.filter((r) => r.key !== 'channelDivinity' && r.key !== 'divineIntervention');
   return (
     <div className="stack">
@@ -416,20 +423,32 @@ export function ResourcesSection({ c, d, set, onRest }: TabProps & { onRest: (k:
                 damage('Scintilla divina', `${sparkN}d8+${d.mods.wis}`, 'PF o danni', `Cura, oppure danni necrotici o radiosi: TS Costituzione CD ${d.spellDc} dimezza`);
               }}>Scintilla divina ({sparkN}d8{fmt(d.mods.wis)})</button>
               <button className="btn" disabled={cd.used >= cd.max || !!d.actionsBlocked} onClick={() => setTurn(true)}>Scacciare non morti</button>
-              {subF.filter((f) => f.resource === 'channelDivinity').map((f) => <button key={f.id} className="btn" disabled={cd.used >= cd.max || !!d.actionsBlocked} onClick={() => spendCd(f.name.it)}>{f.name.it}</button>)}
+              {d.level>=3 && !c.state.duplicateActive && <button className="btn" disabled={cd.used>=cd.max || !!d.actionsBlocked} onClick={()=>{
+                set(x=>withLog({...x,state:{...x.state,duplicateActive:true,resources:{...x.state.resources,channelDivinity:cd.used+1}}},{type:'feature',text:'Invocare duplicità · 1 minuto',undo:{t:'rest',snapshot:x.state}}));
+              }}>Invocare duplicità</button>}
+              {c.state.duplicateActive && <div className="stack">
+                <strong>Duplicato attivo · 1 minuto, senza concentrazione</strong>
+                <span>Puoi lanciare dalla copia usando i tuoi sensi. Azione bonus per spostarla di 9 m entro 36 m da te.{d.level>=6?' Puoi scambiare posizione quando la crei o la muovi.':''}</span>
+                {d.level>=17 && <span>Vantaggio per il gruppo contro bersagli entro 1,5 m dalla copia. Quando termina puoi curare te o una creatura entro 1,5 m dalla copia.</span>}
+                <div className="row"><button className="btn small" onClick={()=>finishDuplicate(false)}>Termina duplicato</button>
+                {d.level>=17 && <button className="btn small" onClick={()=>finishDuplicate(true)}>Termina e curami · {d.level} PF</button>}</div>
+              </div>}
             </div>
           </Panel>
         )}
         {di && (
           <Panel title="Intervento divino" icon="classe" actions={<ResourcePips r={di} set={set} />}>
-            <p className="muted">Lancia un incantesimo da chierico fino al 5º livello senza slot né componenti materiali: usa «Lancia» dalla sezione Magia. Torna con il riposo lungo.</p>
+            <p className="muted">In Magia scegli «Lancia» per una magia preparata. Per le altre apri «Tutti i disponibili» e scegli «Intervento divino». Fino al 5º livello, senza slot né materiali. Torna con il riposo lungo.</p>
             {c.state.diLockRests > 0 && <div className="alert warn">Dopo Desiderio: mancano {c.state.diLockRests} riposi lunghi.</div>}
-            {d.level >= 20 && <button className="btn magic" disabled={di.used >= di.max || !d.canCast.ok} onClick={() => setWish(true)}>Desiderio (Intervento divino superiore)</button>}
+            {d.level >= 20 && <button className="btn magic" disabled={c.state.diLockRests > 0 || di.used >= di.max || !d.canCast.ok} onClick={() => setWish(true)}>Desiderio (Intervento divino superiore)</button>}
           </Panel>
         )}
         {others.length > 0 && (
           <Panel title="Altre risorse" icon="dadovita">
-            <div className="list">{others.map((r) => <div key={r.key} className="li"><span className="grow"><strong>{r.label}</strong>{r.note && <><br /><small className="muted">{r.note}</small></>}</span><ResourcePips r={r} set={set} /></div>)}</div>
+            <div className="list">{others.map((r) => <div key={r.key} className="li"><span className="grow"><strong>{r.label}</strong>{r.note && <><br /><small className="muted">{r.note}</small></>}</span>{r.key==='fate' && fate && <button className="btn small" disabled={!!fate.used} onClick={()=>{
+              const next=spendResource(c,fate,'Dono del Fato');
+              if(next){set(()=>next);damage('Dono del Fato','2d4','da aggiungere o sottrarre');}
+            }}>Tira 2d4</button>}<ResourcePips r={r} set={set} /></div>)}</div>
           </Panel>
         )}
       </div>

@@ -1,0 +1,39 @@
+"""Verifica la build con npm run preview e Playwright."""
+import os
+from playwright.sync_api import sync_playwright
+
+url = os.getenv('APP_URL','http://127.0.0.1:4173/')
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
+    for width in (1400, 390):
+        page = browser.new_page(viewport={'width':width,'height':880})
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.set_default_timeout(7000)
+        page.goto(url+'#/archivio')
+        page.locator('button:visible').filter(has_text='Progressione').first.click()
+        page.locator('select:visible').last.select_option('20')
+        page.get_by_text('Applica livello 20').click()
+        page.get_by_text('Chierico 20',exact=False).first.wait_for()
+        page.reload()
+        page.get_by_text('Chierico 20',exact=False).first.wait_for()
+        for section in ['magia','risorse','combattimento','inventario','competenze','caratteristiche','storia']:
+            page.goto(url+'#/p/vithangor/scheda/'+section)
+            page.wait_for_timeout(300)
+            if section=='magia':
+                page.get_by_text('Preparati 22 su 22',exact=False).first.wait_for()
+                page.get_by_text('Tutti i disponibili').first.click()
+                page.locator('.spell-row').filter(has_text='Non preparato').get_by_text('Intervento divino').first.click()
+                assert page.locator('input[name=castmode]').count()==1
+                page.keyboard.press('Escape')
+            if section=='risorse':
+                page.get_by_text('Tira 2d4',exact=True).click()
+                assert page.get_by_text('Tira 2d4',exact=True).is_disabled()
+                page.get_by_role('button',name='Invocare duplicità',exact=True).first.click()
+                page.get_by_text('Termina e curami',exact=False).click()
+            if section=='combattimento':
+                page.get_by_text('Ferito · 4d12 +5').first.click()
+            assert not page.locator('a[href*="builder"], a[href*="archivio"]').count()
+            assert not errors, errors
+        print('OK',width)
+        page.close()

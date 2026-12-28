@@ -29,7 +29,7 @@ function castOptionsRaw(s: SpellData, c: Character, d: Derived, mi: Derived['mag
   // Rituale: solo se l'incantesimo ha il tag rituale ed è preparato (il chiamante mostra il lancio solo per incantesimi preparati)
   if (s.ritual) opts.push({ mode: { kind: 'ritual' }, label: 'Come rituale (+10 minuti, nessuno slot)', available: true, note: 'non può essere lanciato a livello superiore' });
   const di = d.resources.find((r) => r.key === 'divineIntervention');
-  if (di && !mi && s.classes.includes('cleric') && s.level <= 5 && !/Reazione/i.test(s.castingTime.it)) {
+  if (di && !c.state.diLockRests && !mi && s.classes.includes('cleric') && s.level <= 5 && !/Reazione/i.test(s.castingTime.it)) {
     opts.push({ mode: { kind: 'di' }, label: 'Intervento divino (senza slot né componenti materiali)', available: di.used < di.max });
   }
   return opts;
@@ -68,7 +68,7 @@ export function castSpell(c: Character, d: Derived, s: SpellData, mode: CastMode
 /** Intervento Divino Superiore (20°): Desiderio con Intervento Divino; poi 2d4 Riposi Lunghi prima di poterlo riusare. */
 export function castWishWithDivineIntervention(c: Character, d: Derived, roll2d4: number): Character | null {
   const di = d.resources.find((r) => r.key === 'divineIntervention');
-  if (d.level < 20 || !di || di.used >= di.max || !d.canCast.ok) return null;
+  if (d.level < 20 || c.state.diLockRests > 0 || !di || di.used >= di.max || !d.canCast.ok) return null;
   if (!(Number.isInteger(roll2d4) && roll2d4 >= 2 && roll2d4 <= 8)) return null;
   const st = { ...c.state, resources: { ...c.state.resources, divineIntervention: (c.state.resources.divineIntervention ?? 0) + 1 }, diLockRests: roll2d4 };
   return withLog({ ...c, state: st }, { type: 'spell', text: `Intervento divino superiore: lanci Desiderio. Intervento divino tornerà dopo ${roll2d4} riposi lunghi.` });
