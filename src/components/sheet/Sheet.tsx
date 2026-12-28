@@ -256,7 +256,6 @@ export function Sheet({ section }: { section: SectionId }) {
       <div className="palco">
         <div className="scena-palco">
           <Woodcut />
-          <div className="fregio" aria-hidden="true" />
           <div className="side-id">
             <span className="origin">Gliecia · Noxis</span><span className="name">{c.name}</span>
             <span className="cls">Chierico {d.level}{sc && d.level >= 3 ? `, ${sc.name.it}` : ''}. {speciesById(c.speciesId).name.it}.</span>

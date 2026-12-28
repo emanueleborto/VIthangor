@@ -11,6 +11,13 @@ with sync_playwright() as pw:
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.set_default_timeout(7000)
         page.goto(url+'#/archivio')
+        page.locator(".dwarf").wait_for()
+        assert page.locator(".dwarf").evaluate("el=>el.getAnimations({subtree:true}).length") == 4
+        page.emulate_media(reduced_motion="reduce")
+        assert page.locator(".dwarf").evaluate("el=>el.getAnimations({subtree:true}).length") == 0
+        page.get_by_role("button",name="Noxis",exact=True).click()
+        assert page.locator("html").get_attribute("data-scene")=="noxis"
+        assert page.locator(".dwarf").bounding_box()["height"] <= 232
         page.locator('button:visible').filter(has_text='Progressione').first.click()
         page.locator('select:visible').last.select_option('20')
         page.get_by_text('Applica livello 20').click()
