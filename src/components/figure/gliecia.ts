@@ -3,7 +3,7 @@
 const vertex = `
 attribute vec2 uv;
 varying vec2 tex;
-uniform float time,casting,hurt,look,focus;
+uniform float time,casting,hurt,look,focus,strike,brace;
 mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
 float bell(vec2 p,vec2 origin,vec2 radius){
   vec2 q=(p-origin)/radius;
@@ -14,16 +14,16 @@ void main(){
   float x=rest.x,y=rest.y;
   float chest=bell(rest,vec2(236.,262.),vec2(230.,248.));
   float head=1.-smoothstep(148.,195.,y);
-  float palm=bell(rest,vec2(93.,308.),vec2(109.,105.));
-  float fist=bell(rest,vec2(400.,420.),vec2(86.,115.));
+
+
   float hem=smoothstep(320.,450.,y)*(1.-smoothstep(485.,530.,y));
-  float feather=smoothstep(305.,402.,x)*(1.-smoothstep(45.,85.,y));
+
   float cycle=time*1.61+.28*sin(time*.8)+.22*sin(time*.34);
   float inhale=sin(cycle)+.2*sin(cycle*2.-.7);
   float sway=sin(time*.99)+.4*sin(time*2.15);
   float gust=.58+.27*sin(time*.83)+.14*sin(time*1.4);
   float wind=gust*(sin(time*2.9-y*.019)+.6*sin(time*4.8+x*.025));
-  float depth=chest*63.+palm*112.+head*55.+fist*34.;
+  float depth=chest*63.+head*55.;
   vec3 p=vec3(rest,depth);
   // Sternum and shoulders lift while the weight transfers between the legs.
   float spine=1.-smoothstep(320.,545.,y);
@@ -34,12 +34,11 @@ void main(){
   p.xy=rot(head*(.017*sway-.045*casting+.055*hurt))*(p.xy-vec2(236.,162.))+vec2(236.,162.);
   p.xz=rot(head*(.05*sin(time*.78)+.12*look))*(p.xz-vec2(236.,0.))+vec2(236.,0.);
   p.yz=rot(head*(.038*sin(time*1.7-.58)+.11*focus))*(p.yz-vec2(160.,0.))+vec2(160.,0.);
-  // Elbow flexion and opposing motion of the resting fist.
-  p.yz=rot(palm*(.025*sin(cycle-.9)+.012*sin(time*2.25)+.14*casting))*(p.yz-vec2(332.,24.))+vec2(332.,24.);
-  p.x+=fist*3.5*sin(time*1.7-.6);
-  p.y+=fist*4.*sin(time*1.74+.4);
-  p.x+=hem*(wind*3.+casting*5.)+feather*wind*3.;
-  p.y+=feather*(wind*6.+4.*casting)+hem*sin(x*.053+time*3.)*2.;
+  p.x+=spine*(strike*23.-brace*11.);
+  p.y+=spine*(abs(strike)*14.+brace*18.);
+  p.xz=rot(spine*(strike*.24-brace*.18))*(p.xz-vec2(236.,0.))+vec2(236.,0.);
+  p.x+=hem*(wind*4.+casting*5.-strike*7.);
+  p.y+=hem*sin(x*.053+time*3.)*2.;
   p.x+=chest*(x-236.)*.014*inhale;
   tex=rest;
   gl_Position=vec4((p.x-236.)/268.,(295.-p.y)/334.,-p.z/350.,1.);
@@ -50,14 +49,16 @@ varying vec2 tex;
 uniform sampler2D skin;
 uniform float time,casting,hurt,look,focus,heal,warm;
 void main(){
-  vec2 uv=tex/vec2(472.,590.);
+  vec2 design=(tex-vec2(236.,0.))*510./590.+vec2(172.,20.);
+  if(design.x<12.||design.x>332.)discard;
+  vec2 uv=design/550.;
   vec4 base=texture2D(skin,uv);
   if(base.a<.02)discard;
   float lid=min(abs(mod(time,4.7)-2.3),abs(mod(time,7.9)-6.65));
   float blink=1.-smoothstep(.045,.128,lid);
   float side=step(241.,tex.x);
-  vec2 eye=tex-mix(vec2(215.,129.),vec2(266.,128.),side);
-  eye.y+=mix(-.13,.13,side)*eye.x;
+  vec2 eye=design-mix(vec2(153.,121.),vec2(193.,114.),side);
+  eye.y+=mix(.08,.24,side)*eye.x;
   vec2 radius=vec2(9.,3.2);
   if(length(eye/radius)<1.){
     vec2 iris=eye-vec2(look*2.,focus*1.4);
@@ -68,7 +69,7 @@ void main(){
     if(eye.y < -3.2+blink*6.6)col=vec3(.28,.11,.08);
     base.rgb=col;
   }
-  float glow=1.-smoothstep(0.,126.,distance(tex,vec2(102.,258.)));
+  float glow=1.-smoothstep(0.,126.,distance(tex,vec2(276.,260.)));
   base.rgb+=mix(vec3(.16,.68,1.),vec3(1.,.43,.09),warm)*glow*(.17+.08*sin(time*3.)+casting*.9);
   base.rgb+=hurt*vec3(.46,.005,.01)+heal*vec3(.04,.44,.28);
   gl_FragColor=base;
@@ -105,7 +106,7 @@ export function mountRig(canvas:HTMLCanvasElement,image:HTMLImageElement){
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
-  const uniforms=['time','casting','hurt','heal','look','focus','warm'].map(k=>gl.getUniformLocation(program,k));
+  const uniforms=['time','casting','hurt','heal','look','focus','warm','strike','brace'].map(k=>gl.getUniformLocation(program,k));
   return {
     render(...values:number[]){
       gl.clear(gl.COLOR_BUFFER_BIT);

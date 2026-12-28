@@ -1,13 +1,30 @@
 import { useEffect, useRef } from 'react';
+import { drawArms } from './figure/arms';
+import { idleDirector } from './figure/idle';
+import equipment from '../assets/rituali.webp';
 import sprite from '../assets/vithangor.webp';
 import { useStore } from '../state/store';
 import { isStill } from './figure/motion';
 import { mountRig } from './figure/gliecia';
 
-const alt='Vithangor Moskar, nano di Gliecia dagli occhi grigi, con cappello piumato e poncho cremisi';
+const alt='Vithangor Moskar, nano di Gliecia dagli occhi grigi, con berretto e poncho bordeaux, mazza e scudo';
 export function Vithangor({print=false}:{print?:boolean}){
-  if(print)return <img className="p-portrait" src={sprite} alt={alt}/>;
+  if(print)return <Portrait/>;
   return <LivingSprite/>;
+}
+
+function Portrait(){
+  const ref=useRef<HTMLCanvasElement>(null);
+  useEffect(()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const ctx=ref.current?.getContext('2d');
+      if(ctx)drawArms(ctx,img,0,-1,0,0,0,0,false,true);
+    };
+    img.src=sprite;
+    return ()=>{img.onload=null;};
+  },[]);
+  return <canvas ref={ref} width={268} height={334} className="p-portrait" aria-label={alt}/>;
 }
 
 function LivingSprite(){
@@ -31,6 +48,11 @@ function LivingSprite(){
     const img=box.querySelector('img')!;
     const [canvas,fx]=box.querySelectorAll('canvas');
     const ctx=fx.getContext('2d')!;
+    const props=new Image();
+    props.src=equipment;
+    const director=idleDirector(box,canvas,ctx,img,props,box.parentElement!.querySelector<HTMLElement>('.duet')!);
+    const skip=()=>{reaction.current={at:-5000,kind:''};director.next();};
+    box.addEventListener('idle-next',skip);
     const media=matchMedia('(prefers-reduced-motion: reduce)');
     let rig:ReturnType<typeof mountRig>,alive=true,visible=false,raf=0,prev=0;
     let look=0,focus=0,dx=0,dy=0;
@@ -45,41 +67,27 @@ function LivingSprite(){
       if(!alive||document.hidden||!visible)return;
       const still=isStill();
       if(!still)raf=requestAnimationFrame(draw);
-      if(!still&&now-prev<1000/30)return;
+      if(!still&&now-prev<1000/60)return;
+      const dt=prev<0?0:Math.min(.1,(now-prev)/1000);
       prev=now;
       const warm=document.documentElement.dataset.scene==='noxis';
       const t=still?0:now/1000;
       const {kind,at}=reaction.current;
       const age=Math.max(0,(now-at)/1000);
       const pulse=(k:string,d:number)=>!still&&kind===k&&age<d?Math.sin(Math.PI*age/d):0;
-      const cast=pulse('cast',1.18),hurt=pulse('hurt',.42),heal=pulse('heal',1.3);
+      const cast=pulse('cast',1.18),hurt=pulse('hurt',.69),heal=pulse('heal',1.3);
       look+=.13*(dx-look);focus+=.13*(dy-focus);
-      rig?.render(t,cast,hurt,heal,still?0:look,still?0:focus,Number(warm));
+      const attack=kind==='attack'&&!still?age:-1;
+      const guard=pulse('guard',1.05);
+      const strike=attack<0?0:pulse('attack',1.08)*Math.tanh((age-.34)*9);
       ctx.clearRect(0,0,268,334);
-      const x=Math.round(67+2*Math.sin(t*.99)),y=Math.round(145+4*Math.sin(t*2.35)-cast*18);
-      const color=heal?'#6affe1':warm?'#ffac49':'#7fe4ff';
-      const r=19+cast*34+heal*9;
-      const glow=ctx.createRadialGradient(x,y,1,x,y,r);
-      glow.addColorStop(0,color+'c0');glow.addColorStop(1,color+'00');
-      ctx.fillStyle=glow;ctx.fillRect(x-r,y-r,2*r,2*r);
-      for(let j=0;j<20;j++){
-        const a=t*2.4+j*Math.PI/10;
-        ctx.fillStyle=j%3?color:'#fff6cf';
-        const ring=7+2*Math.sin(t*3)+cast*28;
-        ctx.fillRect(Math.round(x+Math.cos(a)*ring),Math.round(y+Math.sin(a)*ring*.88),1,1);
-      }
-      ctx.fillStyle='#fffee2';ctx.fillRect(x-1,y-5,2,10);ctx.fillRect(x-4,y-1,8,2);
-      for(let j=0;j<24;j++){
-        const q=(j*.618+t*.6)%1;
-        ctx.fillStyle=color;ctx.globalAlpha=1-q;
-        ctx.fillRect(Math.floor(x+Math.sin(t*2+j*9)*(6+q*(14+cast*50))),Math.floor(y-q*(28+cast*60)),j%3?1:2,2);
-      }
-      if(heal){
-        ctx.fillStyle='#8fffd3';ctx.globalAlpha=heal;
-        for(let i=0;i<32;i++)ctx.fillRect(40+(i*83)%185,290-(i*41+t*95)%225,2,5);
-      }
-      ctx.globalAlpha=1;
+      const resting=!still&&age>4&&!box.hasAttribute('data-down')&&!!box.closest('.in-panoramica');
+      if(director.step(dt,resting,rig,t,warm))return;
+      rig?.render(t,cast,hurt,heal,still?0:look,still?0:focus,Number(warm),strike,guard);
+      if(img.naturalWidth)drawArms(ctx,img,t,attack,guard,cast,hurt,heal,warm,!rig);
     }
+    const pose=(e:Event)=>{reaction.current={kind:(e as CustomEvent<string>).detail,at:performance.now()};};
+    window.addEventListener('vithangor-pose',pose);
     function resume(){
       cancelAnimationFrame(raf);prev=-100;
       draw(performance.now());
@@ -102,16 +110,24 @@ function LivingSprite(){
     document.addEventListener('visibilitychange',resume);media.addEventListener('change',resume);
     if(img.complete&&img.naturalWidth)load();else img.addEventListener('load',load);
     return ()=>{
-      alive=false;observer.disconnect();changes.disconnect();cancelAnimationFrame(raf);rig?.dispose();
+      box.removeEventListener('idle-next',skip);window.removeEventListener('vithangor-pose',pose);alive=false;observer.disconnect();changes.disconnect();cancelAnimationFrame(raf);rig?.dispose();
       img.removeEventListener('load',load);
       canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('webglcontextrestored',load);
       document.removeEventListener('pointermove',gaze);document.removeEventListener('pointerleave',reset);
       document.removeEventListener('visibilitychange',resume);media.removeEventListener('change',resume);
     };
   },[]);
-  return <div ref={host} className="dwarf" role="img" aria-label={alt} onPointerDown={()=>{reaction.current={kind:'cast',at:performance.now()};}}>
-    <img alt="" src={sprite} draggable={false}/>
+  return <><div data-down={hp<=0?true:undefined} ref={host} className="dwarf" role="img" aria-label={alt} onPointerDown={e=>{
+    const rect=e.currentTarget.getBoundingClientRect();
+    const x=(e.clientX-rect.left)/rect.width;
+    reaction.current={kind:x<.38?'attack':x>.62?'guard':'cast',at:performance.now()};
+  }}>
+    <img hidden alt="" src={sprite} draggable={false}/>
     <canvas aria-hidden="true" width="268" height="334"/>
     <canvas aria-hidden="true" width="268" height="334"/>
-  </div>;
+  </div>
+    <div className="duet" aria-hidden="true"/>
+    {hp>0&&<button type="button" className="idle-next" aria-label="Scena successiva" title="Scena successiva · solo animazione" onClick={()=>host.current?.dispatchEvent(new Event('idle-next'))}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" width="19" height="19" aria-hidden="true"><path d="M5 5l10 7-10 7zM18 5v14"/></svg>
+    </button>}</>;
 }

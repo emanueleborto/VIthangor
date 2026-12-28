@@ -187,6 +187,10 @@ export function useD20(c: Character, dv: Derived) {
   return (label: string, req: D20Request) => {
     const plan = d20Test(c, dv, req);
     if (plan.blocked) { toast(plan.blocked, 'bad'); return null; }
+    if(req.kind==='attack'||req.kind==='initiative'){
+      const detail=req.kind==='initiative'?'guard':req.ability==='wis'?'cast':'attack';
+      window.dispatchEvent(new CustomEvent('vithangor-pose',{detail}));
+    }
     const r = rollD20Test(plan, [d(20), d(20)]);
     const why = [...plan.advantages.map((x) => `Vantaggio: ${x}`), ...plan.disadvantages.map((x) => `Svantaggio: ${x}`)];
     const peak = r.natural === 20 ? 'alto' as const : r.natural === 1 ? 'basso' as const : undefined;
