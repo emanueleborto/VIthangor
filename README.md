@@ -2,6 +2,8 @@
 
 Scheda personale per il nano di Gliecia, chierico di Noxis del Dominio dell’Inganno. Regole D&D 2024.
 
+![Vithangor a figura intera](docs/gliecia/vithangor.gif)
+
 [Vithangor animato a figura intera · anteprime desktop e mobile](docs/gliecia/README.md)
 
 ## Al tavolo
