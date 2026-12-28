@@ -21,17 +21,11 @@ export function Icon({ name, size = 20, className = '' }: { name: IconName; size
   );
 }
 
-/** Marchio: una maschera divisa a metà, dentro una pietra tagliata. Metà volto, metà ruolo. */
+/** La clessidra richiama la fine dei cicli. */
 export function Logo({ size = 34 }: { size?: number }) {
-  return (
-    <svg className="brand-mark" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-      <path className="logo-stone" d="M11 1.5h27.5V29L29 38.5H1.5V11z" />
-      <path className="logo-half" d="M20 7l9.5 2.8v9.4L24.6 28 20 32z" />
-      <path className="logo-line" d="M20 7l9.5 2.8v9.4L24.6 28 20 32l-4.6-4L10.5 19.2V9.8zM20 7v25" />
-      <path className="logo-eye" d="M13.2 15.4l4.6 1.500-1.100 2.300-2.800-.5z" />
-      <path className="logo-eye-dark" d="M26.8 15.4l-4.6 1.500 1.100 2.300 2.800-.5z" />
-    </svg>
-  );
+  return <svg className="brand-mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+    <path fill="var(--action)" fillRule="evenodd" d="M3 3h26v3h-4v4h-3v3h-3v6h3v3h3v4h4v3H3v-3h4v-4h3v-3h3v-6h-3v-3H7V6H3zM10 6v3h3v3h6V9h3V6zM10 26h12v-3h-3v-3h-6v3h-3z" />
+  </svg>;
 }
 
 const RELICS = { amuleto, armi, chiavi, dado, fuoco, scalpello, tomo, zaino } as const;

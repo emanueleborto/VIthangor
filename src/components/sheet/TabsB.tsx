@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { DAMAGE_TYPES } from '../../data';
 import { undoLog } from '../../rules/rest';
 import { DeityEditor, LanguagePicker, StoryFields } from '../builder/StepsC';
-import { AppearanceEditor } from '../portrait/AppearanceEditor';
+
 import { Field, Icon, Modal, Panel } from '../ui';
 import { hasIcon } from '../art/icons';
 import type { TabProps } from './Sheet';
@@ -24,7 +24,7 @@ function DefenseEditor({ label, value, onChange }: { label: string; value: strin
 export function StoryTab({ c, set }: TabProps) {
   return (
     <div className="stack">
-      <Panel title="Aspetto" icon="panoramica"><AppearanceEditor c={c} set={set} /></Panel>
+      <Panel title="Aspetto" icon="panoramica"><textarea aria-label="Aspetto" rows={4} value={c.appearance} placeholder="Corporatura, cicatrici, abiti, gesti…" onChange={e=>{const appearance=e.target.value;set(x=>({...x,appearance}));}} /></Panel>
       <Panel title="Divinità" icon="divinita" className="noxis-panel"><DeityEditor deity={c.deity} onChange={(deity) => set((x) => ({ ...x, deity }))} /></Panel>
       <Panel title="Lingue" icon="influenzare"><LanguagePicker c={c} set={set} /></Panel>
       <Panel title="Personalità e storia" icon="storia">

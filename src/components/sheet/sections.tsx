@@ -9,7 +9,7 @@ import { miInstances } from '../../rules/magicInitiate';
 import { withLog } from '../../rules/rest';
 import { armorTrainingName } from '../../rules/names';
 import { SCROLL } from '../../state/defaults';
-import { MASK_IMG, MASK_INFO } from '../portrait/Portrait';
+
 import { useStore } from '../../state/store';
 import { formatRoute } from '../../state/router';
 import { FeatureCard, ProgressionTable, TraitCard } from '../shared';
@@ -478,8 +478,6 @@ export function ResourcesSection({ c, d, set, onRest }: TabProps & { onRest: (k:
 }
 
 /* ---------------- Storia ---------------- */
-const VOLTI = { anziano: 'Con gli anziani', mercante: 'Con i mercanti', guerriero: 'Con i guerrieri', devoto: 'Con i religiosi' };
-
 export function StorySection({ c, d, set }: TabProps) {
   const isVithangor = c.backstory.trim().startsWith(SCROLL.tagline);
   return (
@@ -498,11 +496,6 @@ export function StorySection({ c, d, set }: TabProps) {
               ))}
               <p style={{ fontStyle: 'italic' }}>{SCROLL.quote}</p>
             </div>
-            <ul className="volti" aria-label="Le maschere di Vithangor">
-              {(['anziano', 'mercante', 'guerriero', 'devoto'] as const).map((m) => (
-                <li key={m}><img src={MASK_IMG[m]} alt="" loading="lazy" /><span><strong>{VOLTI[m]}</strong><small>{MASK_INFO[m].role}</small></span></li>
-              ))}
-            </ul>
           </div>
         </details>
       )}

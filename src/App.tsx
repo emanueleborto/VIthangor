@@ -8,6 +8,7 @@ import { Sheet } from './components/sheet/Sheet';
 import { PrintSheet } from './components/sheet/PrintSheet';
 import { Toasts } from './components/ui';
 import { Icon, Logo } from './components/art/Icon';
+import { SceneContext, useSettingArt, SceneSwitch } from './components/Woodcut';
 import { DATA_VERSION } from './data';
 
 function TopBar({ route }: { route: Route }) {
@@ -24,7 +25,7 @@ function TopBar({ route }: { route: Route }) {
         <a href="#/" aria-current={cur(['sheet'])}><Icon name="panoramica" size={18} /><span>Scheda</span></a>
         <a href="#/impostazioni" aria-current={cur(['settings'])}><Icon name="regola" size={18} /><span>Impostazioni</span></a>
       </nav>
-      <span className="spacer" />
+      <span className="spacer" /><SceneSwitch />
       <span className={`save-dot ${blocked ? 'off' : saved ? '' : 'pending'}`} title="I dati restano solo su questo dispositivo">
         <span>{blocked ? 'Salvataggio sospeso' : saved ? 'Salvato' : 'Salvataggio…'}</span>
       </span>
@@ -34,6 +35,7 @@ function TopBar({ route }: { route: Route }) {
 
 function Shell() {
   const { active, load } = useStore();
+  const art=useSettingArt();
   const raw = useRoute();
   const [settings, setSettings] = useState<Settings>(() => loadSettings());
   useEffect(() => { applySettings(settings); saveSettings(settings); }, [settings]);
@@ -42,7 +44,7 @@ function Shell() {
   const c=active;
   useEffect(()=>{window.scrollTo(0,0); document.title=route.name==='settings'?'Vithangor · Impostazioni':'Vithangor · Scheda';},[route.name]);
   return (
-    <div className={`app vista-${load.status === 'corrupt' ? 'recupero' : route.name}`}>
+    <SceneContext.Provider value={art}><div className={`app vista-${load.status === 'corrupt' ? 'recupero' : route.name}`}>
       <a className="skip-link" href="#contenuto">Vai al contenuto</a>
       <TopBar route={route} />
       <div id="contenuto" className="no-print" style={{ flex: 1 }}>
@@ -61,7 +63,7 @@ function Shell() {
       )}
       {c && route.name === 'sheet' && <PrintSheet c={c} />}
       <Toasts />
-    </div>
+    </div></SceneContext.Provider>
   );
 }
 

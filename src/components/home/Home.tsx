@@ -7,7 +7,7 @@ import { speciesById, subclassById } from '../../data';
 import { Icon } from '../art/Icon';
 import { Scene } from '../figure/Scene';
 import { Portrait } from '../portrait/Portrait';
-import { MaskPicker } from '../sheet/Sheet';
+
 import type { Character } from '../../types';
 
 const playable = (c: Character) => isPlayable(c).ok;
@@ -39,7 +39,7 @@ export function EmptyArchive() {
 }
 
 export function Home() {
-  const { lib, active, create, updateById } = useStore();
+  const { lib, active, create } = useStore();
   if (lib.characters.length === 0) return <EmptyArchive />;
   const c = active ?? [...lib.characters].sort((a, b) => b.updatedAt - a.updatedAt)[0];
   const d = derive(c);
@@ -70,7 +70,7 @@ export function Home() {
               : `Da completare: ${missing.map((m) => m.title).join(', ')}.`}
           </p>
         </section>
-        <MaskPicker c={c} set={(fn) => updateById(c.id, fn)} />
+
       </Scene>
 
       {recent.length > 0 && (

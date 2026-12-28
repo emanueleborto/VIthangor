@@ -13,7 +13,6 @@ import { Summary } from './StepsA';
 import { navigate } from '../../state/router';
 import type { StepProps } from './Builder';
 import { ABILITIES } from '../../types';
-import { AppearanceEditor } from '../portrait/AppearanceEditor';
 
 export function StepSpells({ c, set }: StepProps) {
   const d = useMemo(() => derive(c), [c]);
@@ -129,7 +128,7 @@ export function StepStory({ c, set }: StepProps) {
   return (
     <div className="stack">
       <h3>Aspetto</h3>
-      <AppearanceEditor c={c} set={set} />
+      <textarea aria-label="Aspetto" value={c.appearance} onChange={e=>{const appearance=e.target.value;set(x=>({...x,appearance}));}} />
       <hr className="divider" />
       <h3>Lingue conosciute</h3>
       <LanguagePicker c={c} set={set} />

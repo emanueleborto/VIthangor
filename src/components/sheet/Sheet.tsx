@@ -6,15 +6,14 @@ import { derive, fmt, ftToM, type Derived } from '../../rules/engine';
 import { applyLongRest, applyShortRest, longRestPlan, shortRestPlan, withLog } from '../../rules/rest';
 import { chooseTempHp, DAMAGE_TYPES, heal, offerTempHp, takeDamage } from '../../rules/combat';
 import { CONDITIONS, speciesById, subclassById } from '../../data';
-import { MASKS, type Character } from '../../types';
+import { type Character } from '../../types';
 import { SECTIONS, formatRoute, type SectionId } from '../../state/router';
 import { Modal, useD20, useExport } from '../ui';
 import { d as die } from '../../rules/dice';
-import { Icon, Relic, type IconName, type RelicName } from '../art/Icon';
+import { Icon, type IconName, type RelicName } from '../art/Icon';
 import { hasIcon } from '../art/icons';
 import { Die } from '../dice/Die';
-import { Scene } from '../figure/Scene';
-import { MASK_IMG, MASK_INFO, BUST } from '../portrait/Portrait';
+import { Woodcut } from '../Woodcut';
 import { Progression } from './Progression';
 import { CombatSection, AbilitiesSection, OverviewSection, ProficienciesSection, ResourcesSection, StorySection } from './sections';
 import { SpellsTab } from './SpellsTab';
@@ -188,22 +187,6 @@ function Vitals({ c, d, set, onRest }: TabProps & { onRest: (k: 'short' | 'long'
   );
 }
 
-/** Le quattro maschere della storia di Vithangor, e il volto. Cambiano solo l'aspetto. */
-export function MaskPicker({ c, set }: { c: Character; set: SetFn }) {
-  if (c.portrait.mode === 'upload' && c.portrait.upload) return null;
-  return (
-    <div className="maschere" role="group" aria-label="Maschera indossata">
-      {MASKS.map((m) => (
-        <button key={m} type="button" className={c.portrait.mask === m ? 'on' : ''} aria-pressed={c.portrait.mask === m} title={`${MASK_INFO[m].name}: ${MASK_INFO[m].role}`}
-          onClick={() => set((x) => ({ ...x, portrait: { ...x.portrait, mask: m } }))}>
-          <img src={m === 'volto' ? BUST.volto : MASK_IMG[m]} alt="" className={m === 'volto' ? 'busto' : ''} draggable={false} />
-          <span className="sr-only">{MASK_INFO[m].name}</span>
-        </button>
-      ))}
-    </div>
-  );
-}
-
 function RestDialog({ kind, c, d, set, onClose }: TabProps & { kind: 'short' | 'long'; onClose: () => void }) {
   const { toast } = useStore();
   const [rolls, setRolls] = useState<number[]>([]);
@@ -271,24 +254,26 @@ export function Sheet({ section }: { section: SectionId }) {
       </aside>
 
       <div className="palco">
-        <Scene c={c} d={d} className="scena-palco">
-          <MaskPicker c={c} set={update} />
+        <div className="scena-palco">
+          <Woodcut />
+          <div className="fregio" aria-hidden="true" />
           <div className="side-id">
-            <span className="name">{c.name}</span>
+            <span className="origin">Gliecia · Noxis</span><span className="name">{c.name}</span>
             <span className="cls">Chierico {d.level}{sc && d.level >= 3 ? `, ${sc.name.it}` : ''}. {speciesById(c.speciesId).name.it}.</span>
             <button className="btn small sali-mobile" onClick={() => setLevelUp(true)}><Icon name="livello" size={16} />Progressione</button>
           </div>
-        </Scene>
+        </div>
         <Vitals {...props} onRest={setRest} />
       </div>
 
       <main className="sheet-main">
         <div className={`section-head ${info.relic ? 'con-oggetto' : ''}`}>
           <div className="grow">
+            <div className="rubrica">Capitolo {['I','II','III','IV','V','VI','VII','VIII'][SECTIONS.findIndex(s=>s.id===section)]}</div>
             <h1>{label}</h1>
             <p>{info.help}</p>
           </div>
-          {info.relic && <Relic key={section} name={info.relic} size={132} />}
+
         </div>
         {d.warnings.length > 0 && section === 'panoramica' && (
           <div className="alert warn" style={{ marginBottom: 'var(--s4)' }}><ul style={{ margin: 0 }}>{d.warnings.map((w) => <li key={w}>{w}</li>)}</ul></div>

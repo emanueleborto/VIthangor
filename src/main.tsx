@@ -4,6 +4,7 @@ import './styles/tokens.css'
 import './styles/base.css'
 import './styles/components.css'
 import './styles/layout.css'
+import './styles/gliecia.css'
 import './print.css'
 import App from './App.tsx'
 

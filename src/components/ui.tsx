@@ -6,9 +6,8 @@ import { d20Test, rollD20Test, type D20Request } from '../rules/checks';
 import { d, rollDice } from '../rules/dice';
 import { exportCharacter, isEmbedded } from '../state/storage';
 import type { Character } from '../types';
-import { Icon, Relic, type IconName, type RelicName } from './art/Icon';
+import { Icon, type IconName, type RelicName } from './art/Icon';
 import { RollCard } from './dice/RollCard';
-import { signalFigure } from './figure/Figure';
 
 export { Icon } from './art/Icon';
 
@@ -65,7 +64,7 @@ export function Modal({ open, onClose, title, children, wide, footer, art }: { o
     <div className="modal-back" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={ref} className={`modal ${wide ? 'wide' : ''}`} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
         <header>
-          {art && <Relic name={art} size={64} />}
+          {art && <Icon name="magia" size={24} />}
           <div id={titleId} className="grow">{typeof title === 'string' ? <h2>{title}</h2> : title}</div>
           <button className="icon-btn" onClick={onClose} aria-label="Chiudi la finestra"><Icon name="chiudi" size={18} /></button>
         </header>
@@ -193,7 +192,6 @@ export function useD20(c: Character, dv: Derived) {
     const crit = peak === 'alto' ? ', 20 naturale' : peak === 'basso' ? ', 1 naturale' : '';
     const dice = [{ sides: 20, value: r.natural }, ...(r.other != null ? [{ sides: 20, value: r.other, dropped: true }] : [])];
     toast(`${label}: **${r.total}**  (${r.text}${crit})${why.length ? `. ${why.join(', ')}` : ''}`, 'roll', { label, total: r.total, dice, detail: r.text.split(', ')[0], note: [peak === 'alto' ? '20 naturale' : peak === 'basso' ? '1 naturale' : '', ...why].filter(Boolean).join('. ') || undefined, peak });
-    if (peak) signalFigure(peak === 'alto' ? 'critico' : 'fallimento');
     return r;
   };
 }

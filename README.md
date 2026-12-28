@@ -2,6 +2,8 @@
 
 Scheda personale per il nano di Gliecia, chierico di Noxis del Dominio dell’Inganno. Regole D&D 2024.
 
+[Confronta le due varianti in pixel art, Gliecia e Noxis](docs/gliecia/README.md)
+
 ## Al tavolo
 
 La scheda si apre direttamente al livello 1. In **Progressione** seleziona un livello da 1 a 20, controlla l’anteprima e conferma. Puoi saltare direttamente al livello della campagna.
