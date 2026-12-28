@@ -1,0 +1,1431 @@
+{
+ "dataVersion": "2026.12.3",
+ "note": "Incantesimi per Chierico, Mago e Druido (trucchetti e 1° livello) pubblicati in manuali 5.5 fuori dall'SRD 5.2.1: solo dati di riferimento (livello, scuola, lancio, gittata, componenti, durata, liste di classe, manuale). Nessun testo: il giocatore lo incolla dal proprio manuale. I nomi italiani sono traduzioni indicative. I campi in \"unverified\" non erano pubblicamente verificabili al dicembre 2026.",
+ "spells": [
+  {
+   "id": "blade-ward",
+   "level": 0,
+   "school": "abjuration",
+   "name": {
+    "it": "Protezione dalle lame",
+    "en": "Blade Ward"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "Incantatore",
+    "en": "Self"
+   },
+   "components": [
+    "V",
+    "S"
+   ],
+   "material": null,
+   "duration": {
+    "it": "Concentrazione, fino a 1 minuto",
+    "en": "Concentration, up to 1 minute"
+   },
+   "concentration": true,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "bard",
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Manuale del Giocatore (2024)",
+   "book": "Manuale del Giocatore (2024)",
+   "textRequired": true
+  },
+  {
+   "id": "friends",
+   "level": 0,
+   "school": "enchantment",
+   "name": {
+    "it": "Amicizia",
+    "en": "Friends"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "3 metri",
+    "en": "10 feet"
+   },
+   "components": [
+    "S",
+    "M"
+   ],
+   "material": {
+    "it": "del trucco per il viso",
+    "en": "some makeup"
+   },
+   "duration": {
+    "it": "Concentrazione, fino a 1 minuto",
+    "en": "Concentration, up to 1 minute"
+   },
+   "concentration": true,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "bard",
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Manuale del Giocatore (2024)",
+   "book": "Manuale del Giocatore (2024)",
+   "textRequired": true
+  },
+  {
+   "id": "mind-sliver",
+   "level": 0,
+   "school": "enchantment",
+   "name": {
+    "it": "Scheggia mentale",
+    "en": "Mind Sliver"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "18 metri",
+    "en": "60 feet"
+   },
+   "components": [
+    "V"
+   ],
+   "material": null,
+   "duration": {
+    "it": "1 round",
+    "en": "1 round"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Manuale del Giocatore (2024)",
+   "book": "Manuale del Giocatore (2024)",
+   "textRequired": true
+  },
+  {
+   "id": "thorn-whip",
+   "level": 0,
+   "school": "transmutation",
+   "name": {
+    "it": "Frusta di spine",
+    "en": "Thorn Whip"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "9 metri",
+    "en": "30 feet"
+   },
+   "components": [
+    "V",
+    "S",
+    "M"
+   ],
+   "material": {
+    "it": "lo stelo di una pianta spinosa",
+    "en": "the stem of a plant with thorns"
+   },
+   "duration": {
+    "it": "Istantanea",
+    "en": "Instantaneous"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "druid"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Manuale del Giocatore (2024)",
+   "book": "Manuale del Giocatore (2024)",
+   "textRequired": true
+  },
+  {
+   "id": "thunderclap",
+   "level": 0,
+   "school": "evocation",
+   "name": {
+    "it": "Battito di tuono",
+    "en": "Thunderclap"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "Incantatore (emanazione di 1,5 metri)",
+    "en": "Self (5-foot Emanation)"
+   },
+   "components": [
+    "S"
+   ],
+   "material": null,
+   "duration": {
+    "it": "Istantanea",
+    "en": "Instantaneous"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "bard",
+    "druid",
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Manuale del Giocatore (2024)",
+   "book": "Manuale del Giocatore (2024)",
+   "textRequired": true,
+   "unverified": [
+    "range"
+   ]
+  },
+  {
+   "id": "toll-the-dead",
+   "level": 0,
+   "school": "necromancy",
+   "name": {
+    "it": "Rintocco dei morti",
+    "en": "Toll the Dead"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "18 metri",
+    "en": "60 feet"
+   },
+   "components": [
+    "V",
+    "S"
+   ],
+   "material": null,
+   "duration": {
+    "it": "Istantanea",
+    "en": "Instantaneous"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "cleric",
+    "warlock",
+    "wizard"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Manuale del Giocatore (2024)",
+   "book": "Manuale del Giocatore (2024)",
+   "textRequired": true
+  },
+  {
+   "id": "word-of-radiance",
+   "level": 0,
+   "school": "evocation",
+   "name": {
+    "it": "Parola radiosa",
+    "en": "Word of Radiance"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "Incantatore",
+    "en": "Self"
+   },
+   "components": [
+    "V",
+    "M"
+   ],
+   "material": {
+    "it": "un gettone a forma di sole",
+    "en": "a sunburst token"
+   },
+   "duration": {
+    "it": "Istantanea",
+    "en": "Instantaneous"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "cleric"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Manuale del Giocatore (2024)",
+   "book": "Manuale del Giocatore (2024)",
+   "textRequired": true
+  },
+  {
+   "id": "shadow-word-pain",
+   "level": 1,
+   "school": "necromancy",
+   "name": {
+    "it": "Parola d'ombra: dolore",
+    "en": "Shadow Word: Pain"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "18 metri",
+    "en": "60 feet"
+   },
+   "components": [],
+   "material": null,
+   "duration": {
+    "it": "1 minuto",
+    "en": "1 minute"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "cleric"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "D&D: World of Warcraft (2026)",
+   "book": "D&D: World of Warcraft (2026)",
+   "textRequired": true,
+   "unverified": [
+    "components",
+    "concentration"
+   ]
+  },
+  {
+   "id": "wardaway",
+   "level": 1,
+   "school": "abjuration",
+   "name": {
+    "it": "Respingi protezioni",
+    "en": "Wardaway"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "18 metri",
+    "en": "60 feet"
+   },
+   "components": [
+    "V",
+    "S",
+    "M"
+   ],
+   "material": {
+    "it": "una piccola mano di argilla",
+    "en": "a miniature clay hand"
+   },
+   "duration": {
+    "it": "Istantanea",
+    "en": "Instantaneous"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "bard",
+    "cleric",
+    "paladin",
+    "wizard"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Heroes of Faerûn (2025)",
+   "book": "Heroes of Faerûn (2025)",
+   "textRequired": true
+  },
+  {
+   "id": "witch-bolt",
+   "level": 1,
+   "school": "evocation",
+   "name": {
+    "it": "Dardo stregato",
+    "en": "Witch Bolt"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "18 metri",
+    "en": "60 feet"
+   },
+   "components": [
+    "V",
+    "S",
+    "M"
+   ],
+   "material": {
+    "it": "un rametto colpito da un fulmine",
+    "en": "a twig that has been struck by lightning"
+   },
+   "duration": {
+    "it": "Concentrazione, fino a 1 minuto",
+    "en": "Concentration, up to 1 minute"
+   },
+   "concentration": true,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Manuale del Giocatore (2024)",
+   "book": "Manuale del Giocatore (2024)",
+   "textRequired": true
+  },
+  {
+   "id": "deryans-helpful-homunculi",
+   "level": 2,
+   "school": "conjuration",
+   "name": {
+    "it": "Utili omuncoli di Deryan",
+    "en": "Deryan's Helpful Homunculi"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": true,
+   "range": {
+    "it": "Incantatore",
+    "en": "Self"
+   },
+   "components": [
+    "V",
+    "S",
+    "M"
+   ],
+   "material": {
+    "it": "gemme in polvere del valore di 100+ mo, consumate, e un set di strumenti da artigiano in cui si ha competenza",
+    "en": "powdered gemstones worth 100+ GP, which the spell consumes, and one set of Artisan's Tools with which you have proficiency"
+   },
+   "duration": {
+    "it": "8 ore",
+    "en": "8 hours"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "cleric",
+    "wizard"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Heroes of Faerûn (2025)",
+   "book": "Heroes of Faerûn (2025)",
+   "textRequired": true
+  },
+  {
+   "id": "dueling-ground",
+   "level": 2,
+   "school": "abjuration",
+   "name": {
+    "it": "Terreno del duello",
+    "en": "Dueling Ground"
+   },
+   "castingTime": {
+    "it": "Da verificare sul manuale",
+    "en": "Check the book"
+   },
+   "ritual": false,
+   "range": {
+    "it": "Da verificare sul manuale",
+    "en": "Check the book"
+   },
+   "components": [],
+   "material": null,
+   "duration": {
+    "it": "Da verificare sul manuale",
+    "en": "Check the book"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "artificer",
+    "bard",
+    "cleric",
+    "druid",
+    "paladin",
+    "ranger",
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Arcana Unleashed (2026)",
+   "book": "Arcana Unleashed (2026)",
+   "textRequired": true,
+   "unverified": [
+    "castingTime",
+    "range",
+    "components",
+    "duration",
+    "concentration"
+   ]
+  },
+  {
+   "id": "aura-of-vitality",
+   "level": 3,
+   "school": "abjuration",
+   "name": {
+    "it": "Aura di vitalità",
+    "en": "Aura of Vitality"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "Incantatore (emanazione di 9 metri)",
+    "en": "Self (30-foot Emanation)"
+   },
+   "components": [
+    "V"
+   ],
+   "material": null,
+   "duration": {
+    "it": "Concentrazione, fino a 1 minuto",
+    "en": "Concentration, up to 1 minute"
+   },
+   "concentration": true,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "cleric",
+    "druid",
+    "paladin"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Manuale del Giocatore (2024)",
+   "book": "Manuale del Giocatore (2024)",
+   "textRequired": true
+  },
+  {
+   "id": "feign-death",
+   "level": 3,
+   "school": "necromancy",
+   "name": {
+    "it": "Morte apparente",
+    "en": "Feign Death"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": true,
+   "range": {
+    "it": "Contatto",
+    "en": "Touch"
+   },
+   "components": [
+    "V",
+    "S",
+    "M"
+   ],
+   "material": {
+    "it": "un pizzico di terra di cimitero",
+    "en": "a pinch of graveyard dirt"
+   },
+   "duration": {
+    "it": "1 ora",
+    "en": "1 hour"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "bard",
+    "cleric",
+    "druid",
+    "wizard"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Manuale del Giocatore (2024)",
+   "book": "Manuale del Giocatore (2024)",
+   "textRequired": true
+  },
+  {
+   "id": "holy-nova",
+   "level": 3,
+   "school": "abjuration",
+   "name": {
+    "it": "Nova sacra",
+    "en": "Holy Nova"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "Incantatore",
+    "en": "Self"
+   },
+   "components": [],
+   "material": null,
+   "duration": {
+    "it": "Istantanea",
+    "en": "Instantaneous"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "cleric"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "D&D: World of Warcraft (2026)",
+   "book": "D&D: World of Warcraft (2026)",
+   "textRequired": true,
+   "unverified": [
+    "components"
+   ]
+  },
+  {
+   "id": "laerals-silver-lance",
+   "level": 3,
+   "school": "evocation",
+   "name": {
+    "it": "Lancia d'argento di Laeral",
+    "en": "Laeral's Silver Lance"
+   },
+   "castingTime": {
+    "it": "Da verificare sul manuale",
+    "en": "Check the book"
+   },
+   "ritual": false,
+   "range": {
+    "it": "Da verificare sul manuale",
+    "en": "Check the book"
+   },
+   "components": [],
+   "material": null,
+   "duration": {
+    "it": "Da verificare sul manuale",
+    "en": "Check the book"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "cleric",
+    "sorcerer",
+    "wizard"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Heroes of Faerûn (2025)",
+   "book": "Heroes of Faerûn (2025)",
+   "textRequired": true,
+   "unverified": [
+    "castingTime",
+    "range",
+    "components",
+    "duration",
+    "concentration"
+   ]
+  },
+  {
+   "id": "prayer-of-mending",
+   "level": 3,
+   "school": "abjuration",
+   "name": {
+    "it": "Preghiera di guarigione",
+    "en": "Prayer of Mending"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "18 metri",
+    "en": "60 feet"
+   },
+   "components": [],
+   "material": null,
+   "duration": {
+    "it": "1 minuto",
+    "en": "1 minute"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "cleric"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "D&D: World of Warcraft (2026)",
+   "book": "D&D: World of Warcraft (2026)",
+   "textRequired": true,
+   "unverified": [
+    "components",
+    "concentration"
+   ]
+  },
+  {
+   "id": "aura-of-purity",
+   "level": 4,
+   "school": "abjuration",
+   "name": {
+    "it": "Aura di purezza",
+    "en": "Aura of Purity"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "Incantatore (emanazione di 9 metri)",
+    "en": "Self (30-foot Emanation)"
+   },
+   "components": [
+    "V"
+   ],
+   "material": null,
+   "duration": {
+    "it": "Concentrazione, fino a 10 minuti",
+    "en": "Concentration, up to 10 minutes"
+   },
+   "concentration": true,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "cleric",
+    "paladin"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Manuale del Giocatore (2024)",
+   "book": "Manuale del Giocatore (2024)",
+   "textRequired": true
+  },
+  {
+   "id": "doomtide",
+   "level": 4,
+   "school": "conjuration",
+   "name": {
+    "it": "Marea del destino",
+    "en": "Doomtide"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "36 metri",
+    "en": "120 feet"
+   },
+   "components": [
+    "V",
+    "S",
+    "M"
+   ],
+   "material": {
+    "it": "fuliggine e cenere",
+    "en": "soot and ash"
+   },
+   "duration": {
+    "it": "Concentrazione, fino a 1 minuto",
+    "en": "Concentration, up to 1 minute"
+   },
+   "concentration": true,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "bard",
+    "cleric",
+    "warlock"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Heroes of Faerûn (2025)",
+   "book": "Heroes of Faerûn (2025)",
+   "textRequired": true
+  },
+  {
+   "id": "psychic-horror",
+   "level": 4,
+   "school": "enchantment",
+   "name": {
+    "it": "Orrore psichico",
+    "en": "Psychic Horror"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "9 metri",
+    "en": "30 feet"
+   },
+   "components": [],
+   "material": null,
+   "duration": {
+    "it": "Istantanea",
+    "en": "Instantaneous"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "cleric"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "D&D: World of Warcraft (2026)",
+   "book": "D&D: World of Warcraft (2026)",
+   "textRequired": true,
+   "unverified": [
+    "components"
+   ]
+  },
+  {
+   "id": "circle-of-power",
+   "level": 5,
+   "school": "abjuration",
+   "name": {
+    "it": "Cerchio di potere",
+    "en": "Circle of Power"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "Incantatore (emanazione di 9 metri)",
+    "en": "Self (30-foot Emanation)"
+   },
+   "components": [
+    "V"
+   ],
+   "material": null,
+   "duration": {
+    "it": "Concentrazione, fino a 10 minuti",
+    "en": "Concentration, up to 10 minutes"
+   },
+   "concentration": true,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "cleric",
+    "paladin",
+    "wizard"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Manuale del Giocatore (2024)",
+   "book": "Manuale del Giocatore (2024)",
+   "textRequired": true
+  },
+  {
+   "id": "grave-ground",
+   "level": 5,
+   "school": "necromancy",
+   "name": {
+    "it": "Terreno sepolcrale",
+    "en": "Grave Ground"
+   },
+   "castingTime": {
+    "it": "Da verificare sul manuale",
+    "en": "Check the book"
+   },
+   "ritual": false,
+   "range": {
+    "it": "Da verificare sul manuale",
+    "en": "Check the book"
+   },
+   "components": [],
+   "material": null,
+   "duration": {
+    "it": "Da verificare sul manuale",
+    "en": "Check the book"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "cleric",
+    "warlock",
+    "wizard"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Arcana Unleashed (2026)",
+   "book": "Arcana Unleashed (2026)",
+   "textRequired": true,
+   "unverified": [
+    "castingTime",
+    "range",
+    "components",
+    "duration",
+    "concentration"
+   ]
+  },
+  {
+   "id": "spirit-lantern",
+   "level": 5,
+   "school": "necromancy",
+   "name": {
+    "it": "Lanterna degli spiriti",
+    "en": "Spirit Lantern"
+   },
+   "castingTime": {
+    "it": "Da verificare sul manuale",
+    "en": "Check the book"
+   },
+   "ritual": false,
+   "range": {
+    "it": "Da verificare sul manuale",
+    "en": "Check the book"
+   },
+   "components": [],
+   "material": null,
+   "duration": {
+    "it": "Da verificare sul manuale",
+    "en": "Check the book"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "artificer",
+    "cleric",
+    "warlock",
+    "wizard"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Arcana Unleashed (2026)",
+   "book": "Arcana Unleashed (2026)",
+   "textRequired": true,
+   "unverified": [
+    "castingTime",
+    "range",
+    "components",
+    "duration",
+    "concentration"
+   ]
+  },
+  {
+   "id": "summon-celestial",
+   "level": 5,
+   "school": "conjuration",
+   "name": {
+    "it": "Evoca celestiale",
+    "en": "Summon Celestial"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "27 metri",
+    "en": "90 feet"
+   },
+   "components": [
+    "V",
+    "S",
+    "M"
+   ],
+   "material": {
+    "it": "un reliquiario del valore di 500+ mo",
+    "en": "a reliquary worth 500+ GP"
+   },
+   "duration": {
+    "it": "Concentrazione, fino a 1 ora",
+    "en": "Concentration, up to 1 hour"
+   },
+   "concentration": true,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "cleric",
+    "paladin"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Manuale del Giocatore (2024)",
+   "book": "Manuale del Giocatore (2024)",
+   "textRequired": true
+  },
+  {
+   "id": "void-eruption",
+   "level": 5,
+   "school": "necromancy",
+   "name": {
+    "it": "Eruzione del vuoto",
+    "en": "Void Eruption"
+   },
+   "castingTime": {
+    "it": "Azione bonus",
+    "en": "Bonus Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "36 metri",
+    "en": "120 feet"
+   },
+   "components": [],
+   "material": null,
+   "duration": {
+    "it": "Concentrazione, fino a 1 minuto",
+    "en": "Concentration, up to 1 minute"
+   },
+   "concentration": true,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "cleric"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "D&D: World of Warcraft (2026)",
+   "book": "D&D: World of Warcraft (2026)",
+   "textRequired": true,
+   "unverified": [
+    "components"
+   ]
+  },
+  {
+   "id": "dirge",
+   "level": 6,
+   "school": "enchantment",
+   "name": {
+    "it": "Canto funebre",
+    "en": "Dirge"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "Incantatore",
+    "en": "Self"
+   },
+   "components": [
+    "V"
+   ],
+   "material": null,
+   "duration": {
+    "it": "Concentrazione, fino a 1 minuto",
+    "en": "Concentration, up to 1 minute"
+   },
+   "concentration": true,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "bard",
+    "cleric"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Heroes of Faerûn (2025)",
+   "book": "Heroes of Faerûn (2025)",
+   "textRequired": true
+  },
+  {
+   "id": "power-word-fortify",
+   "level": 7,
+   "school": "enchantment",
+   "name": {
+    "it": "Parola del potere fortificare",
+    "en": "Power Word Fortify"
+   },
+   "castingTime": {
+    "it": "Azione",
+    "en": "Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "18 metri",
+    "en": "60 feet"
+   },
+   "components": [
+    "V"
+   ],
+   "material": null,
+   "duration": {
+    "it": "Istantanea",
+    "en": "Instantaneous"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "bard",
+    "cleric"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Manuale del Giocatore (2024)",
+   "book": "Manuale del Giocatore (2024)",
+   "textRequired": true
+  },
+  {
+   "id": "reweave-fate",
+   "level": 7,
+   "school": "divination",
+   "name": {
+    "it": "Ritessi il fato",
+    "en": "Reweave Fate"
+   },
+   "castingTime": {
+    "it": "Da verificare sul manuale",
+    "en": "Check the book"
+   },
+   "ritual": false,
+   "range": {
+    "it": "Da verificare sul manuale",
+    "en": "Check the book"
+   },
+   "components": [],
+   "material": null,
+   "duration": {
+    "it": "Da verificare sul manuale",
+    "en": "Check the book"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "bard",
+    "cleric",
+    "warlock",
+    "wizard"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Arcana Unleashed (2026)",
+   "book": "Arcana Unleashed (2026)",
+   "textRequired": true,
+   "unverified": [
+    "castingTime",
+    "range",
+    "components",
+    "duration",
+    "concentration"
+   ]
+  },
+  {
+   "id": "holy-star-of-mystra",
+   "level": 8,
+   "school": "evocation",
+   "name": {
+    "it": "Stella sacra di Mystra",
+    "en": "Holy Star of Mystra"
+   },
+   "castingTime": {
+    "it": "Azione bonus",
+    "en": "Bonus Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "Incantatore",
+    "en": "Self"
+   },
+   "components": [
+    "V",
+    "S"
+   ],
+   "material": null,
+   "duration": {
+    "it": "Concentrazione, fino a 1 minuto",
+    "en": "Concentration, up to 1 minute"
+   },
+   "concentration": true,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "cleric",
+    "wizard"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "Heroes of Faerûn (2025)",
+   "book": "Heroes of Faerûn (2025)",
+   "textRequired": true
+  },
+  {
+   "id": "apotheosis",
+   "level": 9,
+   "school": "transmutation",
+   "name": {
+    "it": "Apoteosi",
+    "en": "Apotheosis"
+   },
+   "castingTime": {
+    "it": "Azione bonus",
+    "en": "Bonus Action"
+   },
+   "ritual": false,
+   "range": {
+    "it": "Incantatore",
+    "en": "Self"
+   },
+   "components": [],
+   "material": null,
+   "duration": {
+    "it": "1 minuto",
+    "en": "1 minute"
+   },
+   "concentration": false,
+   "saves": [],
+   "attack": null,
+   "damage": [],
+   "healing": null,
+   "upcast": null,
+   "cantripScaling": null,
+   "classes": [
+    "cleric"
+   ],
+   "description": {
+    "it": "",
+    "en": ""
+   },
+   "source": "D&D: World of Warcraft (2026)",
+   "book": "D&D: World of Warcraft (2026)",
+   "textRequired": true,
+   "unverified": [
+    "components",
+    "concentration"
+   ]
+  }
+ ]
+}

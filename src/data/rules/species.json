@@ -1,0 +1,122 @@
+{
+ "species": [
+  {
+   "id": "dwarf-2024",
+   "rules": "2024",
+   "source": "SRD 5.2.1",
+   "name": {
+    "it": "Nano",
+    "en": "Dwarf"
+   },
+   "creatureType": {
+    "it": "Umanoide",
+    "en": "Humanoid"
+   },
+   "size": {
+    "it": "Media (altezza di circa 120-150 centimetri)",
+    "en": "Medium (about 4–5 feet tall)"
+   },
+   "speedFt": 30,
+   "darkvisionFt": 120,
+   "hpPerLevel": 1,
+   "resistances": [
+    "poison"
+   ],
+   "languages": {
+    "it": "Nelle regole 2024 la specie non concede lingue: conosci il Comune più due lingue standard a tua scelta (passo «Lingue» delle origini). Il Nanico è una lingua standard.",
+    "en": "In the 2024 rules species don't grant languages: you know Common plus two standard languages of your choice."
+   },
+   "traits": [
+    {
+     "id": "darkvision",
+     "name": {
+      "it": "Scurovisione",
+      "en": "Darkvision"
+     },
+     "text": {
+      "it": "Ha scurovisione fino a un raggio di 36 metri.",
+      "en": "You have Darkvision with a range of 120 feet."
+     },
+     "effect": {
+      "it": "Vedi nella luce fioca entro 36 metri come se fosse luce intensa, e nell'oscurità come se fosse luce fioca (solo in sfumature di grigio).",
+      "en": ""
+     },
+     "conditions": {
+      "it": "Sempre attiva.",
+      "en": ""
+     }
+    },
+    {
+     "id": "dwarven-resilience",
+     "name": {
+      "it": "Resilienza nanica",
+      "en": "Dwarven Resilience"
+     },
+     "text": {
+      "it": "Ha resistenza ai danni da veleno. Dispone di vantaggio sui tiri salvezza eseguiti per evitare o terminare la condizione avvelenato su se stesso.",
+      "en": "You have Resistance to Poison damage. You also have Advantage on saving throws you make to avoid or end the Poisoned condition."
+     },
+     "effect": {
+      "it": "Dimezzi i danni da veleno; vantaggio ai TS contro la condizione avvelenato.",
+      "en": ""
+     },
+     "conditions": {
+      "it": "Sempre attiva.",
+      "en": ""
+     }
+    },
+    {
+     "id": "dwarven-toughness",
+     "name": {
+      "it": "Robustezza nanica",
+      "en": "Dwarven Toughness"
+     },
+     "text": {
+      "it": "I punti ferita massimi di un nano aumentano di 1 e aumentano di nuovo di 1 ogni volta che acquisisce un livello.",
+      "en": "Your Hit Point maximum increases by 1, and it increases by 1 again whenever you gain a level."
+     },
+     "effect": {
+      "it": "+1 PF massimi per livello (calcolato automaticamente).",
+      "en": ""
+     },
+     "conditions": {
+      "it": "Sempre attiva.",
+      "en": ""
+     }
+    },
+    {
+     "id": "stonecunning",
+     "name": {
+      "it": "Esperto minatore",
+      "en": "Stonecunning"
+     },
+     "resource": "stonecunning",
+     "text": {
+      "it": "Come azione bonus, il personaggio ottiene percezione tellurica con un raggio di 18 metri per 10 minuti. Per poterla utilizzare, deve trovarsi su una superficie di pietra o toccarla. La pietra deve essere naturale o lavorata.\n\nIl personaggio può utilizzare questa azione bonus un numero di volte pari al valore del suo bonus di competenza, recuperando tutti gli utilizzi spesi quando completa un riposo lungo.",
+      "en": "As a Bonus Action, you gain Tremorsense with a range of 60 feet for 10 minutes. You must be on a stone surface or touching a stone surface to use this Tremorsense. The stone can be natural or worked.\n\nYou can use this Bonus Action a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
+     },
+     "effect": {
+      "it": "Percezione tellurica 18 metri per 10 minuti.",
+      "en": ""
+     },
+     "action": {
+      "it": "Azione bonus",
+      "en": "Bonus Action"
+     },
+     "uses": {
+      "it": "Pari al bonus di competenza",
+      "en": "Proficiency Bonus"
+     },
+     "recovery": {
+      "it": "Riposo lungo",
+      "en": "Long Rest"
+     },
+     "conditions": {
+      "it": "Devi essere su una superficie di pietra o toccarla.",
+      "en": ""
+     }
+    }
+   ]
+  }
+ ]
+}

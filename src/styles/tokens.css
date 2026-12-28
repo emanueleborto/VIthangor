@@ -1,0 +1,131 @@
+/* Archivio delle Maschere — Obsidian Renaissance. Token a tre livelli: palette → significato → componente. */
+@import './fonts.css';
+
+:root {
+  /* 1. Palette (dal brief) */
+  --obsidian: #111318;
+  --graphite: #1b1e25;
+  --slate: #282d36;
+  --slate-2: #353b46;
+  --ivory: #e8e2d6;
+  --ivory-muted: #b8b1a5;
+  --bronze: #b58a55;
+  --bronze-light: #d2ab78;
+  --copper: #9c694f;
+  --noxis: #74618e;
+  --noxis-light: #a998c4;
+  --teal: #527e7a;
+  --teal-light: #86b5ae;
+  --danger: #b85d59;
+  --danger-light: #e0908b;
+  --success: #78977b;
+  --success-light: #9fbda1;
+
+  /* 2. Significato */
+  --bg: var(--obsidian);
+  --surface: var(--graphite);
+  --surface-raised: #21252d;
+  --surface-sunken: #15171c;
+  --line: var(--slate);
+  --line-strong: var(--slate-2);
+  --text: var(--ivory);
+  --text-muted: var(--ivory-muted);
+  --text-faint: #8f897f;
+  --action: var(--bronze);
+  --action-hover: var(--bronze-light);
+  --on-action: #17120c;
+  --spunta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.8l4.6 4.7L19 7' fill='none' stroke='%2317120c' stroke-width='3.4'/%3E%3C/svg%3E");
+  --magic: var(--noxis);
+  --magic-text: var(--noxis-light);
+  --info: var(--teal);
+  --info-text: var(--teal-light);
+  --bad: var(--danger);
+  --bad-text: var(--danger-light);
+  --good: var(--success);
+  --good-text: var(--success-light);
+  --warn: #c89a4a;
+  --warn-text: #e2be7c;
+  --focus: #e9c58f;
+
+  /* HP: colore che cambia con la salute */
+  --hp-full: var(--success);
+  --hp-mid: #c89a4a;
+  --hp-low: var(--danger);
+  --hp-temp: var(--teal);
+
+  /* Gemme: sei facce della stessa pietra, dalla luce all'ombra */
+  --gem-1: #d3c2ee; --gem-2: #a48cd0; --gem-3: #8068b0; --gem-4: #6b5596; --gem-5: #523f78; --gem-6: #3a2c58;
+  --met-1: #f2d6a8; --met-2: #d9b27a; --met-3: #b98c54; --met-4: #96703f; --met-5: #755530; --met-6: #553d23;
+  /* Tipi di danno: il colore accompagna sempre icona e nome */
+  --d-fire: #e08a4e; --d-cold: #8fb8d8; --d-poison: #93b36a; --d-radiant: #e6c26c; --d-necrotic: #a998c4; --d-psychic: #d08fb4; --d-force: #a998c4; --d-lightning: #8fb0e0; --d-thunder: #9db4c0; --d-acid: #b3bd5e; --d-physical: #c4bcae;
+
+  /* Tipografia */
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-ui: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-num: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --text-base: 1rem;
+  --step--1: .875rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: 1.375rem;
+  --step-3: 1.75rem;
+  --step-4: 2.375rem;
+  --step-5: 3.25rem;
+
+  /* Spaziatura (scala di 4) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+
+  /* Il taglio: un solo gesto di forma, due spigoli opposti smussati come pietra lavorata */
+  --cut-s: 5px;
+  --cut-m: 8px;
+  --cut-l: 14px;
+  --cut-xl: 22px;
+
+  /* 3. Componenti */
+  --btn-h: 40px;
+  --btn-h-small: 34px;
+  --panel-pad: var(--s5);
+  --rail-w: 102px;
+  --bar-h: 60px;
+  --shadow-overlay: drop-shadow(0 22px 34px rgba(0, 0, 0, .55));
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  color-scheme: dark;
+}
+
+/* Tema Avorio (chiaro): stessa identità, valori invertiti */
+:root[data-theme='ivory'] {
+  --bg: #efe9dd;
+  --surface: #f8f4ec;
+  --surface-raised: #ffffff;
+  --surface-sunken: #e6dfd1;
+  --line: #d6cdbd;
+  --line-strong: #bfb4a1;
+  --text: #1b1e25;
+  --text-muted: #4f4a42;
+  --text-faint: #6c665c;
+  --action: #8a6232;
+  --action-hover: #6f4e26;
+  --on-action: #fffaf1;
+  --spunta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.8l4.6 4.7L19 7' fill='none' stroke='%23fffaf1' stroke-width='3.4'/%3E%3C/svg%3E");
+  --magic: #5c4a76;
+  --magic-text: #5c4a76;
+  --info: #3c6662;
+  --info-text: #335a56;
+  --bad: #a3433f;
+  --bad-text: #9a3c38;
+  --good: #4e7552;
+  --good-text: #3f6443;
+  --warn: #8f6a22;
+  --warn-text: #7a5a1c;
+  --focus: #8a6232;
+  --hp-full: #4e7552;
+  --hp-mid: #9a7428;
+  --hp-low: #a3433f;
+  --hp-temp: #3c6662;
+  --d-fire: #a34f1a; --d-cold: #356a90; --d-poison: #55722c; --d-radiant: #7d5f12; --d-necrotic: #5c4a76; --d-psychic: #8f4470; --d-force: #5c4a76; --d-lightning: #3f5f9c; --d-thunder: #4a6270; --d-acid: #666e1c; --d-physical: #5a5348;
+  --shadow-overlay: drop-shadow(0 20px 30px rgba(60, 45, 20, .28));
+  color-scheme: light;
+}
+
+:root[data-text='large'] { --text-base: 1.125rem; }

@@ -1,0 +1,564 @@
+{
+ "dataVersion": "2026.12.1",
+ "abilities": [
+  {
+   "id": "str",
+   "it": "Forza",
+   "short": "FOR",
+   "en": "Strength"
+  },
+  {
+   "id": "dex",
+   "it": "Destrezza",
+   "short": "DES",
+   "en": "Dexterity"
+  },
+  {
+   "id": "con",
+   "it": "Costituzione",
+   "short": "COS",
+   "en": "Constitution"
+  },
+  {
+   "id": "int",
+   "it": "Intelligenza",
+   "short": "INT",
+   "en": "Intelligence"
+  },
+  {
+   "id": "wis",
+   "it": "Saggezza",
+   "short": "SAG",
+   "en": "Wisdom"
+  },
+  {
+   "id": "cha",
+   "it": "Carisma",
+   "short": "CAR",
+   "en": "Charisma"
+  }
+ ],
+ "skills": [
+  {
+   "id": "acrobatics",
+   "ability": "dex",
+   "it": "Acrobazia",
+   "en": "Acrobatics",
+   "desc": "Rimani in piedi in una situazione difficile o esegui un'acrobazia."
+  },
+  {
+   "id": "animal-handling",
+   "ability": "wis",
+   "it": "Addestrare animali",
+   "en": "Animal Handling",
+   "desc": "Calma o addestra un animale, o fallo comportare in una certa maniera."
+  },
+  {
+   "id": "arcana",
+   "ability": "int",
+   "it": "Arcano",
+   "en": "Arcana",
+   "desc": "Richiama la conoscenza su incantesimi, oggetti magici e piani di esistenza."
+  },
+  {
+   "id": "athletics",
+   "ability": "str",
+   "it": "Atletica",
+   "en": "Athletics",
+   "desc": "Salta più lontano del normale, resta a galla in acque agitate o rompi qualcosa."
+  },
+  {
+   "id": "deception",
+   "ability": "cha",
+   "it": "Inganno",
+   "en": "Deception",
+   "desc": "Racconta una bugia convincente o indossa un travestimento credibile."
+  },
+  {
+   "id": "history",
+   "ability": "int",
+   "it": "Storia",
+   "en": "History",
+   "desc": "Ricorda dati e leggende su eventi storici, persone, nazioni e culture."
+  },
+  {
+   "id": "insight",
+   "ability": "wis",
+   "it": "Intuizione",
+   "en": "Insight",
+   "desc": "Discerni l'umore e le intenzioni di una persona."
+  },
+  {
+   "id": "intimidation",
+   "ability": "cha",
+   "it": "Intimidire",
+   "en": "Intimidation",
+   "desc": "Impressiona o minaccia qualcuno facendogli fare quello che vuoi."
+  },
+  {
+   "id": "investigation",
+   "ability": "int",
+   "it": "Indagare",
+   "en": "Investigation",
+   "desc": "Trova informazioni sepolte nei libri o deduci il funzionamento degli oggetti più disparati."
+  },
+  {
+   "id": "medicine",
+   "ability": "wis",
+   "it": "Medicina",
+   "en": "Medicine",
+   "desc": "Diagnostica una malattia o determina cosa abbia recentemente ucciso qualcuno."
+  },
+  {
+   "id": "nature",
+   "ability": "int",
+   "it": "Natura",
+   "en": "Nature",
+   "desc": "Richiama la conoscenza su terreno, piante, animali e tempo."
+  },
+  {
+   "id": "perception",
+   "ability": "wis",
+   "it": "Percezione",
+   "en": "Perception",
+   "desc": "Usando una combinazione di sensi, nota qualcosa che è facile trascurare."
+  },
+  {
+   "id": "performance",
+   "ability": "cha",
+   "it": "Intrattenere",
+   "en": "Performance",
+   "desc": "Recita, narra una storia, suona o danza."
+  },
+  {
+   "id": "persuasion",
+   "ability": "cha",
+   "it": "Persuasione",
+   "en": "Persuasion",
+   "desc": "Convinci qualcuno di qualcosa con onestà e buone maniere."
+  },
+  {
+   "id": "religion",
+   "ability": "int",
+   "it": "Religione",
+   "en": "Religion",
+   "desc": "Richiama la conoscenza su divinità, rituali religiosi e simboli sacri."
+  },
+  {
+   "id": "sleight-of-hand",
+   "ability": "dex",
+   "it": "Rapidità di mano",
+   "en": "Sleight of Hand",
+   "desc": "Svuota le tasche, nascondi un oggetto tenuto in mano o esegui un gioco di prestigio."
+  },
+  {
+   "id": "stealth",
+   "ability": "dex",
+   "it": "Furtività",
+   "en": "Stealth",
+   "desc": "Nascondersi, muoversi senza essere visti né sentiti."
+  },
+  {
+   "id": "survival",
+   "ability": "wis",
+   "it": "Sopravvivenza",
+   "en": "Survival",
+   "desc": "Seguire tracce, cacciare, orientarsi ed evitare i pericoli naturali."
+  }
+ ],
+ "conditions": [
+  {
+   "id": "blinded",
+   "it": "Accecato",
+   "en": "Blinded",
+   "text": {
+    "it": "**Non è in grado di vedere.** Il personaggio non è in grado di vedere e fallisce automaticamente qualsiasi prova di caratteristica che richieda l'uso della vista.\n\n**Influenza sugli attacchi.** I tiri per colpire contro il personaggio dispongono di vantaggio, mentre i suoi tiri per colpire subiscono svantaggio.",
+    "en": "While you have the Blinded condition, you experience the following effects.\n_Can't See._ You can't see and automatically fail any ability check that requires sight.\n_Attacks Affected._ Attack rolls against you have Advantage, and your attack rolls have Disadvantage."
+   }
+  },
+  {
+   "id": "charmed",
+   "it": "Affascinato",
+   "en": "Charmed",
+   "text": {
+    "it": "**Non può attaccare chi lo ha affascinato.** Il personaggio non può attaccare chi lo ha affascinato né bersagliarlo con abilità o effetti magici dannosi.\n\n**Vantaggio sociale.** Chi ha affascinato il personaggio dispone di vantaggio a qualsiasi prova di caratteristica effettuata per interagire socialmente con il personaggio.",
+    "en": "While you have the Charmed condition, you experience the following effects.\n_Can't Harm the Charmer._ You can't attack the charmer or target the charmer with damaging abilities or magical effects.\n_Social Advantage._ The charmer has Advantage on any ability check to interact with you socially."
+   }
+  },
+  {
+   "id": "deafened",
+   "it": "Assordato",
+   "en": "Deafened",
+   "text": {
+    "it": "**Non è in grado di sentire.** Il personaggio non è in grado di sentire e fallisce automaticamente qualsiasi prova di caratteristica che richieda l'uso dell'udito.",
+    "en": "While you have the Deafened condition, you experience the following effect.\n_Can't Hear._ You can't hear and automatically fail any ability check that requires hearing."
+   }
+  },
+  {
+   "id": "exhaustion",
+   "it": "Indebolimento",
+   "en": "Exhaustion",
+   "levels": true,
+   "text": {
+    "it": "**Livelli di indebolimento.** Questa condizione è cumulativa. Ogni volta che il personaggio la riceve, ottiene 1 livello di indebolimento. Il personaggio muore se il suo livello di indebolimento è pari a 6.\n\n**Influenza sulle prove con d20.** Quando effettui una prova con d20, il risultato ottenuto è ridotto del doppio del livello di indebolimento del personaggio.\n\n**Velocità ridotta.** La velocità del personaggio è ridotta di una quantità di metri pari a 1,5 × il suo livello di indebolimento.\n\n**Rimozione dei livelli di indebolimento.** Terminando un riposo lungo, il personaggio perde 1 livello di indebolimento. Quando l'indebolimento raggiunge il livello 0, la condizione termina.",
+    "en": "While you have the Exhaustion condition, you experience the following effects.\n_Exhaustion Levels._ This condition is cumulative. Each time you receive it, you gain 1 Exhaustion level. You die if your Exhaustion level is 6.\n_D20 Tests Affected._ When you make a D20 Test, the roll is reduced by 2 times your Exhaustion level.\n_Speed Reduced._ Your Speed is reduced by a number of feet equal to 5 times your Exhaustion level.\n_Removing Exhaustion Levels._ Finishing a Long Rest removes 1 of your Exhaustion levels. When your Exhaustion level reaches 0, the condition ends."
+   }
+  },
+  {
+   "id": "frightened",
+   "it": "Spaventato",
+   "en": "Frightened",
+   "text": {
+    "it": "**Influenza sulle prove di caratteristica e sugli attacchi.** Il personaggio subisce svantaggio alle prove di caratteristica e ai tiri per colpire finché la fonte della sua paura è nel suo campo visivo.\n\n**Non è in grado di avvicinarsi.** Il personaggio non è in grado di avvicinarsi volontariamente alla fonte della sua paura.",
+    "en": "While you have the Frightened condition, you experience the following effects.\n_Ability Checks and Attacks Affected._ You have Disadvantage on ability checks and attack rolls while the source of fear is within line of sight.\n_Can't Approach._ You can't willingly move closer to the source of fear."
+   }
+  },
+  {
+   "id": "grappled",
+   "it": "Afferrato",
+   "en": "Grappled",
+   "text": {
+    "it": "**Velocità 0.** La velocità del personaggio è pari a 0 e non può aumentare.\n\n**Influenza sugli attacchi.** Il personaggio subisce svantaggio ai tiri per colpire contro qualsiasi bersaglio che non sia chi lo ha afferrato.\n\n**Movibile.** Chi ha afferrato il personaggio, muovendosi, può trascinarlo o spostarlo, ma ogni 30 centimetri di movimento costano 30 centimetri extra, a meno che il personaggio non sia Minuscolo o più piccolo di due taglie o più rispetto a chi lo ha afferrato.",
+    "en": "While you have the Grappled condition, you experience the following effects.\n_Speed 0._ Your Speed is 0 and can't increase.\n_Attacks Affected._ You have Disadvantage on attack rolls against any target other than the grappler.\n_Movable._ The grappler can drag or carry you when it moves, but every foot of movement costs it 1 extra foot unless you are Tiny or two or more sizes smaller than it."
+   }
+  },
+  {
+   "id": "incapacitated",
+   "it": "Incapacitato",
+   "en": "Incapacitated",
+   "text": {
+    "it": "**Inattività.** Il personaggio non è in grado di effettuare azioni, azioni bonus o reazioni.\n\n**Nessuna concentrazione.** La concentrazione del personaggio è interrotta.\n\n**Senza parole.** Il personaggio non è in grado di parlare.\n\n**Sorpresa.** Se il personaggio è incapacitato quando tira per l'iniziativa, subisce svantaggio al tiro.",
+    "en": "While you have the Incapacitated condition, you experience the following effects.\n_Inactive._ You can't take any action, Bonus Action, or Reaction.\n_No Concentration._ Your Concentration is broken.\n_Speechless._ You can't speak.\n_Surprised._ If you're Incapacitated when you roll Initiative, you have Disadvantage on the roll."
+   }
+  },
+  {
+   "id": "invisible",
+   "it": "Invisibile",
+   "en": "Invisible",
+   "text": {
+    "it": "**Sorpresa.** Se il personaggio è invisibile quando tira per l'iniziativa, dispone di vantaggio al tiro.\n\n**Occultamento.** Il personaggio non è influenzato da alcun effetto che richieda la vista del bersaglio, a meno che il creatore dell'effetto non riesca in qualche modo a vederlo. Anche l'equipaggiamento che il personaggio indossa o trasporta è occultato.\n\n**Influenza sugli attacchi.** I tiri per colpire contro il personaggio subiscono svantaggio, mentre i suoi tiri per colpire dispongono di vantaggio. Se una creatura è in grado di vederlo, il personaggio non ottiene questo beneficio in relazione a quella creatura.",
+    "en": "While you have the Invisible condition, you experience the following effects.\n_Surprise._ If you're Invisible when you roll Initiative, you have Advantage on the roll.\n_Concealed._ You aren't affected by any effect that requires its target to be seen unless the effect's creator can somehow see you. Any equipment you are wearing or carrying is also concealed.\n_Attacks Affected._ Attack rolls against you have Disadvantage, and your attack rolls have Advantage. If a creature can somehow see you, you don't gain this benefit against that creature."
+   }
+  },
+  {
+   "id": "paralyzed",
+   "it": "Paralizzato",
+   "en": "Paralyzed",
+   "text": {
+    "it": "**Incapacitato.** Il personaggio ha la condizione \"incapacitato\".\n\n**Velocità 0.** La velocità del personaggio è pari a 0 e non può aumentare.\n\n**Influenza sui tiri salvezza.** Il personaggio fallisce automaticamente i tiri salvezza su Forza e Destrezza.\n\n**Influenza sugli attacchi.** I tiri per colpire contro il personaggio dispongono di vantaggio.\n\n**Colpi critici automatici.** Ogni tiro per colpire che colpisce il personaggio è un colpo critico se l'attaccante si trova entro 1,5 metri dal personaggio.",
+    "en": "While you have the Paralyzed condition, you experience the following effects.\n_Incapacitated._ You have the Incapacitated condition.\n_Speed 0._ Your Speed is 0 and can't increase.\n_Saving Throws Affected._ You automatically fail Strength and Dexterity saving throws.\n_Attacks Affected._ Attack rolls against you have Advantage.\n_Automatic Critical Hits._ Any attack roll that hits you is a Critical Hit if the attacker is within 5 feet of you."
+   }
+  },
+  {
+   "id": "petrified",
+   "it": "Pietrificato",
+   "en": "Petrified",
+   "text": {
+    "it": "**Trasformazione in sostanza inanimata.** Il personaggio viene trasformato, insieme a tutti gli oggetti non magici che indossa e trasporta, in una sostanza solida inanimata (solitamente in pietra). Il personaggio cessa di invecchiare e il suo peso viene decuplicato.\n\n**Incapacitato.** Il personaggio ha la condizione \"incapacitato\".\n\n**Velocità 0.** La velocità del personaggio è pari a 0 e non può aumentare.\n\n**Influenza sugli attacchi.** I tiri per colpire contro il personaggio dispongono di vantaggio.\n\n**Influenza sui tiri salvezza.** Il personaggio fallisce automaticamente i tiri salvezza su Forza e Destrezza.\n\n**Resistenza ai danni.** Il personaggio è resistente a tutti i danni.\n\n**Immunità ai veleni.** Il personaggio è immune alla condizione \"avvelenato\".",
+    "en": "While you have the Petrified condition, you experience the following effects.\n_Turned to Inanimate Substance._ You are transformed, along with any nonmagical objects you are wearing and carrying, into a solid inanimate substance (usually stone). Your weight increases by a factor of ten, and you cease aging.\n_Incapacitated._ You have the Incapacitated condition.\n_Speed 0._ Your Speed is 0 and can't increase.\n_Attacks Affected._ Attack rolls against you have Advantage.\n_Saving Throws Affected._ You automatically fail Strength and Dexterity saving throws.\n_Resist Damage._ You have Resistance to all damage.\n_Poison Immunity._ You have Immunity to the Poisoned condition."
+   }
+  },
+  {
+   "id": "poisoned",
+   "it": "Avvelenato",
+   "en": "Poisoned",
+   "text": {
+    "it": "**Influenza sulle prove di caratteristica e sugli attacchi.** Il personaggio subisce svantaggio ai tiri per colpire e alle prove di caratteristica.",
+    "en": "While you have the Poisoned condition, you experience the following effect.\n_Ability Checks and Attacks Affected._ You have Disadvantage on attack rolls and ability checks."
+   }
+  },
+  {
+   "id": "prone",
+   "it": "Prono",
+   "en": "Prone",
+   "text": {
+    "it": "**Movimento limitato.** Le uniche possibilità di movimento del personaggio sono strisciare o spendere una quantità di movimento pari alla metà della sua velocità (arrotondata per difetto) per rialzarsi e, quindi, porre fine alla condizione. Se la sua velocità è pari a 0, il personaggio non può rialzarsi.\n\n**Influenza sugli attacchi.** Il personaggio subisce svantaggio ai tiri per colpire. Un tiro per colpire contro il personaggio dispone di vantaggio se l'attaccante si trova entro 1,5 metri dal personaggio. Altrimenti, il tiro per colpire subisce svantaggio.",
+    "en": "While you have the Prone condition, you experience the following effects.\n_Restricted Movement._ Your only movement options are to crawl or to spend an amount of movement equal to half your Speed (round down) to right yourself and thereby end the condition. If your Speed is 0, you can't right yourself.\n_Attacks Affected._ You have Disadvantage on attack rolls. An attack roll against you has Advantage if the attacker is within 5 feet of you. Otherwise, that attack roll has Disadvantage."
+   }
+  },
+  {
+   "id": "restrained",
+   "it": "Trattenuto",
+   "en": "Restrained",
+   "text": {
+    "it": "**Velocità 0.** La velocità del personaggio è pari a 0 e non può aumentare.\n\n**Influenza sugli attacchi.** I tiri per colpire contro il personaggio dispongono di vantaggio, mentre i suoi tiri per colpire subiscono svantaggio.\n\n**Influenza sui tiri salvezza.** Il personaggio subisce svantaggio ai tiri salvezza su Destrezza.",
+    "en": "While you have the Restrained condition, you experience the following effects.\n_Speed 0._ Your Speed is 0 and can't increase.\n_Attacks Affected._ Attack rolls against you have Advantage, and your attack rolls have Disadvantage.\n_Saving Throws Affected._ You have Disadvantage on Dexterity saving throws."
+   }
+  },
+  {
+   "id": "stunned",
+   "it": "Stordito",
+   "en": "Stunned",
+   "text": {
+    "it": "**Incapacitato.** Il personaggio ha la condizione \"incapacitato\".\n\n**Influenza sui tiri salvezza.** Il personaggio fallisce automaticamente i tiri salvezza su Forza e Destrezza.\n\n**Influenza sugli attacchi.** I tiri per colpire contro il personaggio dispongono di vantaggio.",
+    "en": "While you have the Stunned condition, you experience the following effects.\n_Incapacitated._ You have the Incapacitated condition.\n_Saving Throws Affected._ You automatically fail Strength and Dexterity saving throws.\n_Attacks Affected._ Attack rolls against you have Advantage."
+   }
+  },
+  {
+   "id": "unconscious",
+   "it": "Privo di sensi",
+   "en": "Unconscious",
+   "text": {
+    "it": "**Inerte.** Il personaggio ha le condizioni \"incapacitato\" e \"prono\", e lascia cadere qualsiasi cosa stia impugnando. Quando la condizione termina, il personaggio resta prono.\n\n**Velocità 0.** La velocità del personaggio è pari a 0 e non può aumentare.\n\n**Influenza sugli attacchi.** I tiri per colpire contro il personaggio dispongono di vantaggio.\n\n**Influenza sui tiri salvezza.** Il personaggio fallisce automaticamente i tiri salvezza su Forza e Destrezza.\n\n**Colpi critici automatici.** Ogni tiro per colpire che colpisce il personaggio è un colpo critico se l'attaccante si trova entro 1,5 metri dal personaggio.\n\n**Ignaro.** Il personaggio non è consapevole di ciò che lo circonda.",
+    "en": "While you have the Unconscious condition, you experience the following effects.\n_Inert._ You have the Incapacitated and Prone conditions, and you drop whatever you're holding. When this condition ends, you remain Prone.\n_Speed 0._ Your Speed is 0 and can't increase.\n_Attacks Affected._ Attack rolls against you have Advantage.\n_Saving Throws Affected._ You automatically fail Strength and Dexterity saving throws.\n_Automatic Critical Hits._ Any attack roll that hits you is a Critical Hit if the attacker is within 5 feet of you.\n_Unaware._ You're unaware of your surroundings."
+   }
+  }
+ ],
+ "languages": {
+  "standard": [
+   {
+    "id": "common",
+    "it": "Comune",
+    "en": "Common"
+   },
+   {
+    "id": "common-sign",
+    "it": "Lingua dei segni comune",
+    "en": "Common Sign Language"
+   },
+   {
+    "id": "draconic",
+    "it": "Draconico",
+    "en": "Draconic"
+   },
+   {
+    "id": "dwarvish",
+    "it": "Nanico",
+    "en": "Dwarvish"
+   },
+   {
+    "id": "elvish",
+    "it": "Elfico",
+    "en": "Elvish"
+   },
+   {
+    "id": "giant",
+    "it": "Gigante",
+    "en": "Giant"
+   },
+   {
+    "id": "gnomish",
+    "it": "Gnomesco",
+    "en": "Gnomish"
+   },
+   {
+    "id": "goblin",
+    "it": "Goblin",
+    "en": "Goblin"
+   },
+   {
+    "id": "halfling",
+    "it": "Halfling",
+    "en": "Halfling"
+   },
+   {
+    "id": "orc",
+    "it": "Orchesco",
+    "en": "Orc"
+   }
+  ],
+  "rare": [
+   {
+    "id": "abyssal",
+    "it": "Abissale",
+    "en": "Abyssal"
+   },
+   {
+    "id": "celestial",
+    "it": "Celestiale",
+    "en": "Celestial"
+   },
+   {
+    "id": "deep-speech",
+    "it": "Gergo delle profondità",
+    "en": "Deep Speech"
+   },
+   {
+    "id": "druidic",
+    "it": "Druidico",
+    "en": "Druidic"
+   },
+   {
+    "id": "infernal",
+    "it": "Infernale",
+    "en": "Infernal"
+   },
+   {
+    "id": "primordial",
+    "it": "Primordiale",
+    "en": "Primordial"
+   },
+   {
+    "id": "sylvan",
+    "it": "Silvano",
+    "en": "Sylvan"
+   },
+   {
+    "id": "thieves-cant",
+    "it": "Gergo ladresco",
+    "en": "Thieves' Cant"
+   },
+   {
+    "id": "undercommon",
+    "it": "Sottocomune",
+    "en": "Undercommon"
+   }
+  ]
+ },
+ "damageTypes": {
+  "acid": "Acido",
+  "bludgeoning": "Contundente",
+  "cold": "Freddo",
+  "fire": "Fuoco",
+  "force": "Forza",
+  "lightning": "Fulmine",
+  "necrotic": "Necrotico",
+  "piercing": "Perforante",
+  "poison": "Veleno",
+  "psychic": "Psichico",
+  "radiant": "Radioso",
+  "slashing": "Tagliente",
+  "thunder": "Tuono"
+ },
+ "schools": {
+  "abjuration": "Abiurazione",
+  "conjuration": "Evocazione",
+  "divination": "Divinazione",
+  "enchantment": "Ammaliamento",
+  "evocation": "Invocazione",
+  "illusion": "Illusione",
+  "necromancy": "Necromanzia",
+  "transmutation": "Trasmutazione"
+ },
+ "alignments": [
+  "Legale buono",
+  "Neutrale buono",
+  "Caotico buono",
+  "Legale neutrale",
+  "Neutrale",
+  "Caotico neutrale",
+  "Legale malvagio",
+  "Neutrale malvagio",
+  "Caotico malvagio",
+  "Non allineato"
+ ],
+ "actions": [
+  {
+   "id": "attack",
+   "icon": "attacco",
+   "it": "Attacco",
+   "text": {
+    "it": "Quando il personaggio effettua l'azione di Attacco, può effettuare un tiro per colpire con un'arma o con un colpo senz'armi.\n\n**Equipaggiarsi con le armi e riporle.** Quando il personaggio effettua l'azione di Attacco come parte di questa azione, può anche equipaggiarsi con un'arma o riporla, decidendo se farlo prima o dopo l'attacco. Anche se il personaggio si equipaggia con un'arma prima di un attacco, non deve necessariamente usarla per quell'attacco. Equipaggiarsi con un'arma significa estrarla da un fodero o raccoglierla. Riporre un'arma significa rinfoderarla, metterla da parte o lasciarla cadere.\n\n**Muoversi tra un attacco e l'altro.** Se nel suo turno il personaggio si muove e ha un privilegio come, ad esempio, Attacco extra, questo gli fornisce la possibilità di effettuare più di un attacco come parte dell'azione di Attacco: il personaggio può quindi utilizzare (in parte o interamente) il movimento che ha a disposizione per muoversi tra un attacco e l'altro.",
+    "en": ""
+   }
+  },
+  {
+   "id": "magic",
+   "icon": "magia",
+   "it": "Magia",
+   "text": {
+    "it": "Quando il personaggio esegue l'azione di Magia, lancia un incantesimo che ha il tempo di lancio di un'azione, oppure usa un privilegio o un oggetto magico che richiede un'azione di Magia per essere attivato.\n\nSe il personaggio lancia un incantesimo che ha un tempo di lancio di 1 minuto o più, deve effettuare un'azione di Magia in ogni turno del lancio e, allo stesso tempo, deve mantenere la concentrazione. Se la sua concentrazione viene interrotta, l'incantesimo fallisce, ma il personaggio non consuma uno slot incantesimo. _Vedi anche_ \"Concentrazione\".",
+    "en": ""
+   }
+  },
+  {
+   "id": "dash",
+   "icon": "scatto",
+   "it": "Scatto",
+   "text": {
+    "it": "Quando il personaggio effettua l'azione di Scatto, ottiene del movimento extra per il turno in corso. Questo incremento è pari alla sua velocità, dopo avere applicato eventuali modificatori. Per esempio, se il personaggio ha una velocità di 9 metri, nel suo turno può muoversi fino a 18 metri se scatta. Se il personaggio ha una velocità di 9 metri che viene ridotta a 4,5 metri, nel suo turno può muoversi fino a 9 metri se scatta.\n\nSe il personaggio possiede una velocità speciale, come una velocità di volo o di nuoto, può usarla in sostituzione alla sua velocità quando effettua questa azione. Ogni volta che effettua l'azione, può scegliere quale velocità utilizzare. _Vedi anche_ \"Velocità\".",
+    "en": ""
+   }
+  },
+  {
+   "id": "disengage",
+   "icon": "disimpegno",
+   "it": "Disimpegno",
+   "text": {
+    "it": "Se il personaggio effettua un'azione di Disimpegno, il suo movimento non provoca attacchi di opportunità per il resto del turno in corso.",
+    "en": ""
+   }
+  },
+  {
+   "id": "dodge",
+   "icon": "schivata",
+   "it": "Schivata",
+   "text": {
+    "it": "Se il personaggio effettua l'azione di Schivata, ottiene i seguenti benefici: fino all'inizio del suo turno successivo, ogni tiro per colpire effettuato contro il personaggio subisce svantaggio se il personaggio è in grado di vedere l'attaccante, e ogni suo tiro salvezza su Destrezza dispone di vantaggio.\n\nIl personaggio perde questi benefici se è incapacitato o se la sua velocità scende a 0.",
+    "en": ""
+   }
+  },
+  {
+   "id": "help",
+   "icon": "aiuto",
+   "it": "Aiuto",
+   "text": {
+    "it": "Quando il personaggio effettua l'azione di Aiuto, può scegliere di fare una di queste cose.\n\n**Aiuto a una prova di caratteristica.** Il personaggio sceglie una delle competenze in un'abilità (o in uno strumento) e un alleato sufficientemente vicino da poter aiutare verbalmente o fisicamente quando questi effettua una prova di caratteristica. L'alleato dispone di vantaggio alla successiva prova di caratteristica che effettua con l'abilità o lo strumento scelto. Questo beneficio termina se l'alleato non lo utilizza prima dell'inizio del turno successivo del personaggio. Il GM ha l'ultima parola sulla possibilità dell'aiuto da parte del personaggio.\n\n**Aiuto a un tiro per colpire.** Il personaggio distrae momentaneamente un nemico entro 1,5 metri da sé, fornendo vantaggio al tiro per colpire successivo di uno dei suoi alleati contro il nemico. Questo beneficio termina all'inizio del turno successivo del personaggio.",
+    "en": ""
+   }
+  },
+  {
+   "id": "hide",
+   "icon": "nascondersi",
+   "it": "Nascondersi",
+   "text": {
+    "it": "Con l'azione di Nascondersi, il personaggio cerca di nascondersi. Per farlo, deve superare una prova di Destrezza (Furtività) con CD 15 mentre si trova in un'area pesantemente oscurata o dietro tre quarti di copertura o dietro copertura totale; inoltre, deve essere fuori dal campo visivo di qualsiasi nemico. Se il personaggio è in grado di vedere una creatura, può capire se anch'essa è in grado di vederlo.\n\nSe la prova viene superata, il personaggio ha la condizione \"invisibile\" finché resta nascosto. Prendi nota del risultato totale della prova: questo costituisce la CD contro cui la creatura deve superare una prova di Saggezza (Percezione) per trovare il personaggio.\n\nIl personaggio non è più nascosto quando si verifica uno dei seguenti eventi: il personaggio emette un suono più forte di un sussurro, effettua un tiro per colpire, lancia un incantesimo con una componente verbale o viene trovato da un nemico.",
+    "en": ""
+   }
+  },
+  {
+   "id": "ready",
+   "icon": "preparazione",
+   "it": "Prepararsi",
+   "text": {
+    "it": "Il personaggio effettua l'azione di Prepararsi nell'attesa che si verifichi una data circostanza prima di agire. A tale scopo, nel suo turno il personaggio effettua questa azione, che gli consente di agire effettuando la sua reazione prima dell'inizio del suo turno successivo.\n\nPer prima cosa, il giocatore deve decidere quale circostanza percettibile innescherà la sua reazione. Poi deve scegliere quale azione effettuerà in risposta a quell'innesco, oppure può decidere di muoversi al massimo della sua velocità. Alcuni esempi includono: \"Se il cultista passa sopra la botola, tiro la leva che la apre\" e \"Se lo zombi si avvicina a me, mi muovo per allontanarmi\".\n\nQuando l'innesco si verifica, il personaggio può scegliere se eseguire la sua reazione non appena l'innesco si è concluso o se ignorarlo.\n\nQuando il personaggio prepara un incantesimo, lo lancia normalmente (spendendo le risorse utilizzate per lanciarlo) ma trattiene la sua energia, liberandola con la sua reazione quando l'innesco si verifica. Al fine di poter essere preparato, un incantesimo deve avere il tempo di lancio di 1 azione; inoltre, trattenere la magia dell'incantesimo richiede concentrazione, che il personaggio riesce a mantenere fino all'inizio del suo turno successivo. Se la concentrazione viene interrotta, l'incantesimo si dissipa senza avere effetto.",
+    "en": ""
+   }
+  },
+  {
+   "id": "search",
+   "icon": "cercare",
+   "it": "Ricerca",
+   "text": {
+    "it": "Quando il personaggio effettua l'azione di Ricerca, effettua una prova di Saggezza per discernere qualcosa che non sia ovvio. La tabella Cercare indica quali abilità sono applicabili quando si usa questa azione, in base a ciò che il personaggio sta cercando di individuare.\n\n**Ricerca**\n\n| Abilità | Elemento da individuare |\n| Intuizione | Stato mentale di una creatura |\n| Medicina | Malattia o causa di morte di una creatura |\n| Percezione | Creature o oggetti nascosti |\n| Sopravvivenza | Tracce di cibo |",
+    "en": ""
+   }
+  },
+  {
+   "id": "study",
+   "icon": "studiare",
+   "it": "Studio",
+   "text": {
+    "it": "Quando il personaggio effettua l'azione di Studio, effettua una prova di Intelligenza per analizzare la propria memoria, un libro, un indizio o un'altra fonte di conoscenza, richiamando alla mente un'informazione importante a riguardo.\n\nLa tabella Aree di conoscenza indica quali abilità sono applicabili alle varie aree di conoscenza.\n\n**Aree di conoscenza**\n\n| Abilità | Aree |\n| Arcano | Incantesimi, oggetti magici, simboli occulti, tradizioni magiche, piani di esistenza e alcune creature (aberrazioni, costrutti, elementali, folletti e mostruosità) |\n| Indagare | Trappole, cifrari, indovinelli e congegni |\n| Natura | Terreno, flora, tempo atmosferico e alcune creature (bestie, draghi, melme e vegetali) |\n| Religione | Divinità, riti e gerarchie religiose, simboli sacri, culti e alcune creature (celestiali, immondi e non morti) |\n| Storia | Eventi e personaggi storici, antiche civiltà, guerre e alcune creature (giganti e umanoidi) |",
+    "en": ""
+   }
+  },
+  {
+   "id": "influence",
+   "icon": "influenzare",
+   "it": "Influenza",
+   "text": {
+    "it": "Con l'azione di Influenza, il personaggio esorta un mostro a fare qualcosa. Descrivi o interpreta il modo in cui interagisce con il mostro: il personaggio cerca di ingannarlo, intimidirlo, intrattenerlo o persuaderlo gentilmente? Il GM determina se, dopo l'interazione, il mostro si sente ben disposto o meno verso il personaggio, o se è esitante. In base a ciò, si stabilisce se sia necessaria una prova di caratteristica, come spiegato di seguito:\n\n**Ben disposto.** Se l'esortazione del personaggio si allinea con i desideri del mostro, non è necessaria alcuna prova di caratteristica: il mostro soddisfa la richiesta del personaggio nel modo che preferisce.\n\n**Maldisposto.** Se l'esortazione del personaggio è sgradita al mostro o è contraria al suo allineamento, non è necessaria alcuna prova di caratteristica: il mostro si rifiuta di soddisfare la richiesta.\n\n**Esitante.** Se il personaggio esorta il mostro a fare qualcosa ma questo si mostra esitante, il personaggio deve effettuare una prova di caratteristica influenzata dall'atteggiamento del mostro: indifferente, amichevole, ostile (ciascuno dei quali è definito nel glossario). La tabella Prove di influenza indica quali prove di caratteristica effettuare in base all'interazione del personaggio con il mostro. Il GM sceglie la prova da effettuare, la quale ha una CD predefinita pari a 15 o pari al punteggio di Intelligenza del mostro (si sceglie il valore più alto tra i due). Se la prova viene superata, il mostro esegue la richiesta del personaggio. In caso di fallimento, il personaggio deve aspettare 24 ore (o un intervallo di tempo definito dal GM) prima di esortare di nuovo il mostro allo stesso modo.\n\n**Prove di Influenza**\n\n| Prova di caratteristica | Interazione |\n| Carisma (Inganno) | Ingannare un mostro che capisce il personaggio |\n| Carisma (Intimidire) | Intimidire un mostro |\n| Carisma (Intrattenere) | Intrattenere un mostro |\n| Carisma (Persuasione) | Persuadere un mostro che capisce il personaggio |\n| Saggezza (Addestrare animali) | Persuadere gentilmente una bestia o una mostruosità |",
+    "en": ""
+   }
+  },
+  {
+   "id": "utilize",
+   "icon": "utilizzare",
+   "it": "Utilizzo",
+   "text": {
+    "it": "Di norma un personaggio interagisce con un oggetto mentre fa qualcos'altro, come per esempio quando sfodera una spada come parte dell'azione di Attacco. Quando l'utilizzo di un oggetto richiede un'azione, il personaggio effettua l'azione di Utilizzo.",
+    "en": ""
+   }
+  },
+  {
+   "id": "opportunity-attacks",
+   "icon": "opportunita",
+   "it": "Attacchi di opportunità",
+   "text": {
+    "it": "Il personaggio può effettuare un attacco di opportunità quando una creatura che egli è in grado di vedere esce dalla sua portata; la creatura può farlo utilizzando un'azione, un'azione bonus, una reazione o una delle sue velocità. Per sferrare l'attacco di opportunità, il personaggio effettua una reazione per eseguire un attacco in mischia con un'arma o con un colpo senz'armi contro la creatura che l'ha provocato. L'attacco avviene subito prima che la creatura esca dalla portata del personaggio. _Vedi anche_ \"Come si gioca\" (\"Combattimento\").",
+    "en": ""
+   }
+  }
+ ]
+}

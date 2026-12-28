@@ -1,0 +1,2060 @@
+{
+ "dataVersion": "2026.12.1",
+ "source": "SRD 5.2.1 (CC-BY-4.0)",
+ "items": [
+  {
+   "id": "club",
+   "category": "weapon",
+   "name": {
+    "it": "Randello",
+    "en": "Club"
+   },
+   "weightLb": 2.0,
+   "costGp": 0.1,
+   "weapon": {
+    "type": "simple",
+    "kind": "melee",
+    "damage": "1d4",
+    "damageType": "bludgeoning",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Leggera",
+     "en": "Light"
+    },
+    "mastery": {
+     "it": "Lentezza",
+     "en": "Slow"
+    }
+   }
+  },
+  {
+   "id": "dagger",
+   "category": "weapon",
+   "name": {
+    "it": "Pugnale",
+    "en": "Dagger"
+   },
+   "weightLb": 1.0,
+   "costGp": 2.0,
+   "weapon": {
+    "type": "simple",
+    "kind": "melee",
+    "damage": "1d4",
+    "damageType": "piercing",
+    "finesse": true,
+    "versatile": null,
+    "properties": {
+     "it": "Accurata, lancio (gittata 6/18), leggera",
+     "en": "Finesse, Light, Thrown (Range 20/60)"
+    },
+    "mastery": {
+     "it": "Graffio",
+     "en": "Nick"
+    }
+   }
+  },
+  {
+   "id": "greatclub",
+   "category": "weapon",
+   "name": {
+    "it": "Randello pesante",
+    "en": "Greatclub"
+   },
+   "weightLb": 10.0,
+   "costGp": 0.2,
+   "weapon": {
+    "type": "simple",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "bludgeoning",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Due mani",
+     "en": "Two-Handed"
+    },
+    "mastery": {
+     "it": "Spinta",
+     "en": "Push"
+    }
+   }
+  },
+  {
+   "id": "handaxe",
+   "category": "weapon",
+   "name": {
+    "it": "Ascia",
+    "en": "Handaxe"
+   },
+   "weightLb": 2.0,
+   "costGp": 5.0,
+   "weapon": {
+    "type": "simple",
+    "kind": "melee",
+    "damage": "1d6",
+    "damageType": "slashing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Lancio (gittata 6/18), leggera",
+     "en": "Light, Thrown (Range 20/60)"
+    },
+    "mastery": {
+     "it": "Vessazione",
+     "en": "Vex"
+    }
+   }
+  },
+  {
+   "id": "javelin",
+   "category": "weapon",
+   "name": {
+    "it": "Giavellotto",
+    "en": "Javelin"
+   },
+   "weightLb": 2.0,
+   "costGp": 0.5,
+   "weapon": {
+    "type": "simple",
+    "kind": "melee",
+    "damage": "1d6",
+    "damageType": "piercing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Lancio (gittata 9/36)",
+     "en": "Thrown (Range 30/120)"
+    },
+    "mastery": {
+     "it": "Lentezza",
+     "en": "Slow"
+    }
+   }
+  },
+  {
+   "id": "light-hammer",
+   "category": "weapon",
+   "name": {
+    "it": "Martello leggero",
+    "en": "Light Hammer"
+   },
+   "weightLb": 2.0,
+   "costGp": 2.0,
+   "weapon": {
+    "type": "simple",
+    "kind": "melee",
+    "damage": "1d4",
+    "damageType": "bludgeoning",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Lancio (gittata 6/18), leggera",
+     "en": "Light, Thrown (Range 20/60)"
+    },
+    "mastery": {
+     "it": "Graffio",
+     "en": "Nick"
+    }
+   }
+  },
+  {
+   "id": "mace",
+   "category": "weapon",
+   "name": {
+    "it": "Mazza",
+    "en": "Mace"
+   },
+   "weightLb": 4.0,
+   "costGp": 5.0,
+   "weapon": {
+    "type": "simple",
+    "kind": "melee",
+    "damage": "1d6",
+    "damageType": "bludgeoning",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "—",
+     "en": "—"
+    },
+    "mastery": {
+     "it": "Fiaccare",
+     "en": "Sap"
+    }
+   }
+  },
+  {
+   "id": "quarterstaff",
+   "category": "weapon",
+   "name": {
+    "it": "Bastone ferrato",
+    "en": "Quarterstaff"
+   },
+   "weightLb": 4.0,
+   "costGp": 0.2,
+   "weapon": {
+    "type": "simple",
+    "kind": "melee",
+    "damage": "1d6",
+    "damageType": "bludgeoning",
+    "finesse": false,
+    "versatile": "1d8",
+    "properties": {
+     "it": "Versatile (1d8)",
+     "en": "Versatile (1d8)"
+    },
+    "mastery": {
+     "it": "Rovesciamento",
+     "en": "Topple"
+    }
+   }
+  },
+  {
+   "id": "sickle",
+   "category": "weapon",
+   "name": {
+    "it": "Falcetto",
+    "en": "Sickle"
+   },
+   "weightLb": 2.0,
+   "costGp": 1.0,
+   "weapon": {
+    "type": "simple",
+    "kind": "melee",
+    "damage": "1d4",
+    "damageType": "slashing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Leggera",
+     "en": "Light"
+    },
+    "mastery": {
+     "it": "Graffio",
+     "en": "Nick"
+    }
+   }
+  },
+  {
+   "id": "spear",
+   "category": "weapon",
+   "name": {
+    "it": "Lancia",
+    "en": "Spear"
+   },
+   "weightLb": 3.0,
+   "costGp": 1.0,
+   "weapon": {
+    "type": "simple",
+    "kind": "melee",
+    "damage": "1d6",
+    "damageType": "piercing",
+    "finesse": false,
+    "versatile": "1d8",
+    "properties": {
+     "it": "Lancio (gittata 6/18), versatile (1d8)",
+     "en": "Thrown (Range 20/60), Versatile (1d8)"
+    },
+    "mastery": {
+     "it": "Fiaccare",
+     "en": "Sap"
+    }
+   }
+  },
+  {
+   "id": "dart",
+   "category": "weapon",
+   "name": {
+    "it": "Dardo",
+    "en": "Dart"
+   },
+   "weightLb": 0.25,
+   "costGp": 0.05,
+   "weapon": {
+    "type": "simple",
+    "kind": "ranged",
+    "damage": "1d4",
+    "damageType": "piercing",
+    "finesse": true,
+    "versatile": null,
+    "properties": {
+     "it": "Accurata, lancio (gittata 6/18)",
+     "en": "Finesse, Thrown (Range 20/60)"
+    },
+    "mastery": {
+     "it": "Vessazione",
+     "en": "Vex"
+    }
+   }
+  },
+  {
+   "id": "light-crossbow",
+   "category": "weapon",
+   "name": {
+    "it": "Balestra leggera",
+    "en": "Light Crossbow"
+   },
+   "weightLb": 5.0,
+   "costGp": 25.0,
+   "weapon": {
+    "type": "simple",
+    "kind": "ranged",
+    "damage": "1d8",
+    "damageType": "piercing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Due mani, munizioni (gittata 24/96; quadrello), ricarica",
+     "en": "Ammunition (Range 80/320; Bolt), Loading, Two-Handed"
+    },
+    "mastery": {
+     "it": "Lentezza",
+     "en": "Slow"
+    }
+   }
+  },
+  {
+   "id": "shortbow",
+   "category": "weapon",
+   "name": {
+    "it": "Arco corto",
+    "en": "Shortbow"
+   },
+   "weightLb": 2.0,
+   "costGp": 25.0,
+   "weapon": {
+    "type": "simple",
+    "kind": "ranged",
+    "damage": "1d6",
+    "damageType": "piercing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Due mani, munizioni (gittata 24/96; freccia)",
+     "en": "Ammunition (Range 80/320; Arrow), Two-Handed"
+    },
+    "mastery": {
+     "it": "Vessazione",
+     "en": "Vex"
+    }
+   }
+  },
+  {
+   "id": "sling",
+   "category": "weapon",
+   "name": {
+    "it": "Fionda",
+    "en": "Sling"
+   },
+   "weightLb": 0,
+   "costGp": 0.1,
+   "weapon": {
+    "type": "simple",
+    "kind": "ranged",
+    "damage": "1d4",
+    "damageType": "bludgeoning",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Munizioni (gittata 9/36; proiettile)",
+     "en": "Ammunition (Range 30/120; Bullet)"
+    },
+    "mastery": {
+     "it": "Lentezza",
+     "en": "Slow"
+    }
+   }
+  },
+  {
+   "id": "battleaxe",
+   "category": "weapon",
+   "name": {
+    "it": "Ascia da battaglia",
+    "en": "Battleaxe"
+   },
+   "weightLb": 4.0,
+   "costGp": 10.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "slashing",
+    "finesse": false,
+    "versatile": "1d10",
+    "properties": {
+     "it": "Versatile (1d10)",
+     "en": "Versatile (1d10)"
+    },
+    "mastery": {
+     "it": "Rovesciamento",
+     "en": "Topple"
+    }
+   }
+  },
+  {
+   "id": "flail",
+   "category": "weapon",
+   "name": {
+    "it": "Mazzafrusto",
+    "en": "Flail"
+   },
+   "weightLb": 2.0,
+   "costGp": 10.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "bludgeoning",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "—",
+     "en": "—"
+    },
+    "mastery": {
+     "it": "Fiaccare",
+     "en": "Sap"
+    }
+   }
+  },
+  {
+   "id": "glaive",
+   "category": "weapon",
+   "name": {
+    "it": "Falcione",
+    "en": "Glaive"
+   },
+   "weightLb": 6.0,
+   "costGp": 20.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "1d10",
+    "damageType": "slashing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Due mani, pesante, portata",
+     "en": "Heavy, Reach, Two-Handed"
+    },
+    "mastery": {
+     "it": "Colpo di striscio",
+     "en": "Graze"
+    }
+   }
+  },
+  {
+   "id": "greataxe",
+   "category": "weapon",
+   "name": {
+    "it": "Ascia bipenne",
+    "en": "Greataxe"
+   },
+   "weightLb": 7.0,
+   "costGp": 30.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "1d12",
+    "damageType": "slashing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Due mani, pesante",
+     "en": "Heavy, Two-Handed"
+    },
+    "mastery": {
+     "it": "Doppio fendente",
+     "en": "Cleave"
+    }
+   }
+  },
+  {
+   "id": "greatsword",
+   "category": "weapon",
+   "name": {
+    "it": "Spadone",
+    "en": "Greatsword"
+   },
+   "weightLb": 6.0,
+   "costGp": 50.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "2d6",
+    "damageType": "slashing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Due mani, pesante",
+     "en": "Heavy, Two-Handed"
+    },
+    "mastery": {
+     "it": "Colpo di striscio",
+     "en": "Graze"
+    }
+   }
+  },
+  {
+   "id": "halberd",
+   "category": "weapon",
+   "name": {
+    "it": "Alabarda",
+    "en": "Halberd"
+   },
+   "weightLb": 6.0,
+   "costGp": 20.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "1d10",
+    "damageType": "slashing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Due mani, pesante, portata",
+     "en": "Heavy, Reach, Two-Handed"
+    },
+    "mastery": {
+     "it": "Doppio fendente",
+     "en": "Cleave"
+    }
+   }
+  },
+  {
+   "id": "lance",
+   "category": "weapon",
+   "name": {
+    "it": "Lancia da cavaliere",
+    "en": "Lance"
+   },
+   "weightLb": 6.0,
+   "costGp": 10.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "1d10",
+    "damageType": "piercing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Due mani (eccetto in sella), pesante, portata",
+     "en": "Heavy, Reach, Two-Handed (unless mounted)"
+    },
+    "mastery": {
+     "it": "Rovesciamento",
+     "en": "Topple"
+    }
+   }
+  },
+  {
+   "id": "longsword",
+   "category": "weapon",
+   "name": {
+    "it": "Spada lunga",
+    "en": "Longsword"
+   },
+   "weightLb": 3.0,
+   "costGp": 15.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "slashing",
+    "finesse": false,
+    "versatile": "1d10",
+    "properties": {
+     "it": "Versatile (1d10)",
+     "en": "Versatile (1d10)"
+    },
+    "mastery": {
+     "it": "Fiaccare",
+     "en": "Sap"
+    }
+   }
+  },
+  {
+   "id": "maul",
+   "category": "weapon",
+   "name": {
+    "it": "Maglio",
+    "en": "Maul"
+   },
+   "weightLb": 10.0,
+   "costGp": 10.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "2d6",
+    "damageType": "bludgeoning",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Due mani, pesante",
+     "en": "Heavy, Two-Handed"
+    },
+    "mastery": {
+     "it": "Rovesciamento",
+     "en": "Topple"
+    }
+   }
+  },
+  {
+   "id": "morningstar",
+   "category": "weapon",
+   "name": {
+    "it": "Mazza chiodata",
+    "en": "Morningstar"
+   },
+   "weightLb": 4.0,
+   "costGp": 15.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "piercing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "—",
+     "en": "—"
+    },
+    "mastery": {
+     "it": "Fiaccare",
+     "en": "Sap"
+    }
+   }
+  },
+  {
+   "id": "pike",
+   "category": "weapon",
+   "name": {
+    "it": "Picca",
+    "en": "Pike"
+   },
+   "weightLb": 18.0,
+   "costGp": 5.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "1d10",
+    "damageType": "piercing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Due mani, pesante, portata",
+     "en": "Heavy, Reach, Two-Handed"
+    },
+    "mastery": {
+     "it": "Spinta",
+     "en": "Push"
+    }
+   }
+  },
+  {
+   "id": "rapier",
+   "category": "weapon",
+   "name": {
+    "it": "Stocco",
+    "en": "Rapier"
+   },
+   "weightLb": 2.0,
+   "costGp": 25.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "piercing",
+    "finesse": true,
+    "versatile": null,
+    "properties": {
+     "it": "Accurata",
+     "en": "Finesse"
+    },
+    "mastery": {
+     "it": "Vessazione",
+     "en": "Vex"
+    }
+   }
+  },
+  {
+   "id": "scimitar",
+   "category": "weapon",
+   "name": {
+    "it": "Scimitarra",
+    "en": "Scimitar"
+   },
+   "weightLb": 3.0,
+   "costGp": 25.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "1d6",
+    "damageType": "slashing",
+    "finesse": true,
+    "versatile": null,
+    "properties": {
+     "it": "Accurata, leggera",
+     "en": "Finesse, Light"
+    },
+    "mastery": {
+     "it": "Graffio",
+     "en": "Nick"
+    }
+   }
+  },
+  {
+   "id": "shortsword",
+   "category": "weapon",
+   "name": {
+    "it": "Spada corta",
+    "en": "Shortsword"
+   },
+   "weightLb": 2.0,
+   "costGp": 10.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "1d6",
+    "damageType": "piercing",
+    "finesse": true,
+    "versatile": null,
+    "properties": {
+     "it": "Accurata, leggera",
+     "en": "Finesse, Light"
+    },
+    "mastery": {
+     "it": "Vessazione",
+     "en": "Vex"
+    }
+   }
+  },
+  {
+   "id": "trident",
+   "category": "weapon",
+   "name": {
+    "it": "Tridente",
+    "en": "Trident"
+   },
+   "weightLb": 4.0,
+   "costGp": 5.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "piercing",
+    "finesse": false,
+    "versatile": "1d10",
+    "properties": {
+     "it": "Lancio (gittata 6/18), versatile (1d10)",
+     "en": "Thrown (Range 20/60), Versatile (1d10)"
+    },
+    "mastery": {
+     "it": "Rovesciamento",
+     "en": "Topple"
+    }
+   }
+  },
+  {
+   "id": "warhammer",
+   "category": "weapon",
+   "name": {
+    "it": "Martello da guerra",
+    "en": "Warhammer"
+   },
+   "weightLb": 5.0,
+   "costGp": 15.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "bludgeoning",
+    "finesse": false,
+    "versatile": "1d10",
+    "properties": {
+     "it": "Versatile (1d10)",
+     "en": "Versatile (1d10)"
+    },
+    "mastery": {
+     "it": "Spinta",
+     "en": "Push"
+    }
+   }
+  },
+  {
+   "id": "war-pick",
+   "category": "weapon",
+   "name": {
+    "it": "Piccone da guerra",
+    "en": "War Pick"
+   },
+   "weightLb": 2.0,
+   "costGp": 5.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "1d8",
+    "damageType": "piercing",
+    "finesse": false,
+    "versatile": "1d10",
+    "properties": {
+     "it": "Versatile (1d10)",
+     "en": "Versatile (1d10)"
+    },
+    "mastery": {
+     "it": "Fiaccare",
+     "en": "Sap"
+    }
+   }
+  },
+  {
+   "id": "whip",
+   "category": "weapon",
+   "name": {
+    "it": "Frusta",
+    "en": "Whip"
+   },
+   "weightLb": 3.0,
+   "costGp": 2.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "melee",
+    "damage": "1d4",
+    "damageType": "slashing",
+    "finesse": true,
+    "versatile": null,
+    "properties": {
+     "it": "Accurata, portata",
+     "en": "Finesse, Reach"
+    },
+    "mastery": {
+     "it": "Lentezza",
+     "en": "Slow"
+    }
+   }
+  },
+  {
+   "id": "blowgun",
+   "category": "weapon",
+   "name": {
+    "it": "Cerbottana",
+    "en": "Blowgun"
+   },
+   "weightLb": 1.0,
+   "costGp": 10.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "ranged",
+    "damage": "1",
+    "damageType": "piercing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Munizioni (gittata 7,5/30; ago), ricarica",
+     "en": "Ammunition (Range 25/100; Needle), Loading"
+    },
+    "mastery": {
+     "it": "Vessazione",
+     "en": "Vex"
+    }
+   }
+  },
+  {
+   "id": "hand-crossbow",
+   "category": "weapon",
+   "name": {
+    "it": "Balestra a mano",
+    "en": "Hand Crossbow"
+   },
+   "weightLb": 3.0,
+   "costGp": 75.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "ranged",
+    "damage": "1d6",
+    "damageType": "piercing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Leggera, munizioni (gittata 9/36; quadrello), ricarica",
+     "en": "Ammunition (Range 30/120; Bolt), Light, Loading"
+    },
+    "mastery": {
+     "it": "Vessazione",
+     "en": "Vex"
+    }
+   }
+  },
+  {
+   "id": "heavy-crossbow",
+   "category": "weapon",
+   "name": {
+    "it": "Balestra pesante",
+    "en": "Heavy Crossbow"
+   },
+   "weightLb": 18.0,
+   "costGp": 50.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "ranged",
+    "damage": "1d10",
+    "damageType": "piercing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Due mani, munizioni (gittata 30/120; quadrello), pesante, ricarica",
+     "en": "Ammunition (Range 100/400; Bolt), Heavy, Loading, Two-Handed"
+    },
+    "mastery": {
+     "it": "Spinta",
+     "en": "Push"
+    }
+   }
+  },
+  {
+   "id": "longbow",
+   "category": "weapon",
+   "name": {
+    "it": "Arco lungo",
+    "en": "Longbow"
+   },
+   "weightLb": 2.0,
+   "costGp": 50.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "ranged",
+    "damage": "1d8",
+    "damageType": "piercing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Due mani, munizioni (gittata 45/180; freccia), pesante",
+     "en": "Ammunition (Range 150/600; Arrow), Heavy, Two-Handed"
+    },
+    "mastery": {
+     "it": "Lentezza",
+     "en": "Slow"
+    }
+   }
+  },
+  {
+   "id": "musket",
+   "category": "weapon",
+   "name": {
+    "it": "Moschetto",
+    "en": "Musket"
+   },
+   "weightLb": 10.0,
+   "costGp": 500.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "ranged",
+    "damage": "1d12",
+    "damageType": "piercing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Due mani, munizioni (gittata 12/36; proiettile), ricarica",
+     "en": "Ammunition (Range 40/120; Bullet), Loading, Two-Handed"
+    },
+    "mastery": {
+     "it": "Lentezza",
+     "en": "Slow"
+    }
+   }
+  },
+  {
+   "id": "pistol",
+   "category": "weapon",
+   "name": {
+    "it": "Pistola",
+    "en": "Pistol"
+   },
+   "weightLb": 3.0,
+   "costGp": 250.0,
+   "weapon": {
+    "type": "martial",
+    "kind": "ranged",
+    "damage": "1d10",
+    "damageType": "piercing",
+    "finesse": false,
+    "versatile": null,
+    "properties": {
+     "it": "Munizioni (gittata 9/27; proiettile), ricarica",
+     "en": "Ammunition (Range 30/90; Bullet), Loading"
+    },
+    "mastery": {
+     "it": "Vessazione",
+     "en": "Vex"
+    }
+   }
+  },
+  {
+   "id": "padded-armor",
+   "category": "armor",
+   "name": {
+    "it": "Armatura imbottita",
+    "en": "Padded Armor"
+   },
+   "weightLb": 8.0,
+   "costGp": 5.0,
+   "armor": {
+    "type": "light",
+    "base": 11,
+    "dex": true,
+    "maxDex": null,
+    "strReq": 0,
+    "stealthDis": true
+   }
+  },
+  {
+   "id": "leather-armor",
+   "category": "armor",
+   "name": {
+    "it": "Armatura di cuoio",
+    "en": "Leather Armor"
+   },
+   "weightLb": 10.0,
+   "costGp": 10.0,
+   "armor": {
+    "type": "light",
+    "base": 11,
+    "dex": true,
+    "maxDex": null,
+    "strReq": 0,
+    "stealthDis": false
+   }
+  },
+  {
+   "id": "studded-leather-armor",
+   "category": "armor",
+   "name": {
+    "it": "Armatura di cuoio borchiato",
+    "en": "Studded Leather Armor"
+   },
+   "weightLb": 13.0,
+   "costGp": 45.0,
+   "armor": {
+    "type": "light",
+    "base": 12,
+    "dex": true,
+    "maxDex": null,
+    "strReq": 0,
+    "stealthDis": false
+   }
+  },
+  {
+   "id": "hide-armor",
+   "category": "armor",
+   "name": {
+    "it": "Armatura di pelle",
+    "en": "Hide Armor"
+   },
+   "weightLb": 12.0,
+   "costGp": 10.0,
+   "armor": {
+    "type": "medium",
+    "base": 12,
+    "dex": true,
+    "maxDex": 2,
+    "strReq": 0,
+    "stealthDis": false
+   }
+  },
+  {
+   "id": "chain-shirt",
+   "category": "armor",
+   "name": {
+    "it": "Giaco di maglia",
+    "en": "Chain Shirt"
+   },
+   "weightLb": 20.0,
+   "costGp": 50.0,
+   "armor": {
+    "type": "medium",
+    "base": 13,
+    "dex": true,
+    "maxDex": 2,
+    "strReq": 0,
+    "stealthDis": false
+   }
+  },
+  {
+   "id": "scale-mail",
+   "category": "armor",
+   "name": {
+    "it": "Corazza a scaglie",
+    "en": "Scale Mail"
+   },
+   "weightLb": 45.0,
+   "costGp": 50.0,
+   "armor": {
+    "type": "medium",
+    "base": 14,
+    "dex": true,
+    "maxDex": 2,
+    "strReq": 0,
+    "stealthDis": true
+   }
+  },
+  {
+   "id": "breastplate",
+   "category": "armor",
+   "name": {
+    "it": "Corazza di piastre",
+    "en": "Breastplate"
+   },
+   "weightLb": 20.0,
+   "costGp": 400.0,
+   "armor": {
+    "type": "medium",
+    "base": 14,
+    "dex": true,
+    "maxDex": 2,
+    "strReq": 0,
+    "stealthDis": false
+   }
+  },
+  {
+   "id": "half-plate-armor",
+   "category": "armor",
+   "name": {
+    "it": "Mezza armatura",
+    "en": "Half Plate Armor"
+   },
+   "weightLb": 40.0,
+   "costGp": 750.0,
+   "armor": {
+    "type": "medium",
+    "base": 15,
+    "dex": true,
+    "maxDex": 2,
+    "strReq": 0,
+    "stealthDis": true
+   }
+  },
+  {
+   "id": "ring-mail",
+   "category": "armor",
+   "name": {
+    "it": "Corazza ad anelli",
+    "en": "Ring Mail"
+   },
+   "weightLb": 40.0,
+   "costGp": 30.0,
+   "armor": {
+    "type": "heavy",
+    "base": 14,
+    "dex": false,
+    "maxDex": null,
+    "strReq": 0,
+    "stealthDis": true
+   }
+  },
+  {
+   "id": "chain-mail",
+   "category": "armor",
+   "name": {
+    "it": "Cotta di maglia",
+    "en": "Chain Mail"
+   },
+   "weightLb": 55.0,
+   "costGp": 75.0,
+   "armor": {
+    "type": "heavy",
+    "base": 16,
+    "dex": false,
+    "maxDex": null,
+    "strReq": 13,
+    "stealthDis": true
+   }
+  },
+  {
+   "id": "splint-armor",
+   "category": "armor",
+   "name": {
+    "it": "Corazza a strisce",
+    "en": "Splint Armor"
+   },
+   "weightLb": 60.0,
+   "costGp": 200.0,
+   "armor": {
+    "type": "heavy",
+    "base": 17,
+    "dex": false,
+    "maxDex": null,
+    "strReq": 15,
+    "stealthDis": true
+   }
+  },
+  {
+   "id": "plate-armor",
+   "category": "armor",
+   "name": {
+    "it": "Armatura a piastre",
+    "en": "Plate Armor"
+   },
+   "weightLb": 65.0,
+   "costGp": 1500.0,
+   "armor": {
+    "type": "heavy",
+    "base": 18,
+    "dex": false,
+    "maxDex": null,
+    "strReq": 15,
+    "stealthDis": true
+   }
+  },
+  {
+   "id": "shield",
+   "category": "shield",
+   "name": {
+    "it": "Scudo",
+    "en": "Shield"
+   },
+   "weightLb": 6.0,
+   "costGp": 10.0,
+   "armor": {
+    "type": "shield",
+    "base": 2,
+    "dex": false,
+    "maxDex": null,
+    "strReq": 0,
+    "stealthDis": false
+   }
+  },
+  {
+   "id": "backpack",
+   "category": "gear",
+   "name": {
+    "it": "Zaino",
+    "en": "Backpack"
+   },
+   "weightLb": 5.0,
+   "costGp": 2.0,
+   "description": {
+    "it": "Uno zaino può contenere fino a 15 chilogrammi all'interno di un cubo con spigolo di 30 centimetri. Può fungere anche da bisaccia.",
+    "en": ""
+   }
+  },
+  {
+   "id": "bedroll",
+   "category": "gear",
+   "name": {
+    "it": "Giaciglio",
+    "en": "Bedroll"
+   },
+   "weightLb": 7.0,
+   "costGp": 1.0,
+   "description": {
+    "it": "Su un giaciglio può dormire una creatura di taglia Piccola o Media. Finché il personaggio si trova in un giaciglio, supera automaticamente i tiri salvezza contro il freddo estremo (vedi \"Strumenti per le modalità di gioco\").",
+    "en": ""
+   }
+  },
+  {
+   "id": "bell",
+   "category": "gear",
+   "name": {
+    "it": "Campana",
+    "en": "Bell"
+   },
+   "weightLb": 0,
+   "costGp": 1.0,
+   "description": {
+    "it": "Come azione di Utilizzo, la campana può essere suonata affinché produca un suono udibile fino a 18 metri di distanza.",
+    "en": ""
+   }
+  },
+  {
+   "id": "blanket",
+   "category": "gear",
+   "name": {
+    "it": "Coperta",
+    "en": "Blanket"
+   },
+   "weightLb": 3.0,
+   "costGp": 0.5,
+   "description": {
+    "it": "Finché il personaggio è avvolto dalla coperta, dispone di vantaggio ai tiri salvezza contro il freddo estremo (vedi \"Strumenti per le modalità di gioco\").",
+    "en": ""
+   }
+  },
+  {
+   "id": "book",
+   "category": "gear",
+   "name": {
+    "it": "Libro",
+    "en": "Book"
+   },
+   "weightLb": 5.0,
+   "costGp": 25.0,
+   "description": {
+    "it": "I libri possono contenere sia opere di finzione che di carattere divulgativo. Se il personaggio ne consulta uno che tratta di un determinato argomento, ottiene un bonus di +5 alle prove di Intelligenza (Arcano, Storia, Natura o Religione) eseguite su tale argomento.",
+    "en": ""
+   }
+  },
+  {
+   "id": "burglars-pack",
+   "category": "gear",
+   "name": {
+    "it": "Dotazione da scassinatore",
+    "en": "Burglar's Pack"
+   },
+   "weightLb": 42.0,
+   "costGp": 16.0,
+   "description": {
+    "it": "Una dotazione da scassinatore comprende i seguenti oggetti: zaino, sfere metalliche, campana, 10 candele, piede di porco, lanterna schermabile, 7 ampolle di olio, 5 razioni giornaliere, corda, acciarino con pietra focaia e un otre.",
+    "en": ""
+   }
+  },
+  {
+   "id": "candle",
+   "category": "gear",
+   "name": {
+    "it": "Candela",
+    "en": "Candle"
+   },
+   "weightLb": 0,
+   "costGp": 0.01,
+   "description": {
+    "it": "Per 1 ora, una candela accesa proietta luce intensa entro un raggio di 1,5 metri e luce fioca per altri 1,5 metri.",
+    "en": ""
+   }
+  },
+  {
+   "id": "chain",
+   "category": "gear",
+   "name": {
+    "it": "Catena",
+    "en": "Chain"
+   },
+   "weightLb": 10.0,
+   "costGp": 5.0,
+   "description": {
+    "it": "Come azione di Utilizzo, se supera una prova di Forza (Atletica) con CD 13, il personaggio può avvolgere la catena attorno a una creatura non consenziente entro 1,5 metri da sé che sia afferrata, incapacitata o trattenuta. Se le vengono legate le gambe, sarà trattenuta finché non riuscirà a scappare. Per liberarsi dalla catena è necessario superare una prova di Destrezza (Acrobazia) con CD 18 con un'azione. Rompere la catena richiede il superamento di una prova di Forza (Atletica) con CD 20 con un'azione.",
+    "en": ""
+   }
+  },
+  {
+   "id": "clothes-fine",
+   "category": "gear",
+   "name": {
+    "it": "Abiti eleganti",
+    "en": "Clothes, Fine"
+   },
+   "weightLb": 6.0,
+   "costGp": 15.0,
+   "description": {
+    "it": "Gli abiti eleganti sono realizzati con stoffe pregiate e decorati con dettagli raffinati. Alcuni eventi e luoghi consentono l'accesso solo a chi li indossa.",
+    "en": ""
+   }
+  },
+  {
+   "id": "clothes-travelers",
+   "category": "gear",
+   "name": {
+    "it": "Abiti da viaggiatore",
+    "en": "Clothes, Traveler's"
+   },
+   "weightLb": 4.0,
+   "costGp": 2.0,
+   "description": {
+    "it": "Gli abiti da viaggiatore sono resistenti e progettati per sopportare svariati ambienti.",
+    "en": ""
+   }
+  },
+  {
+   "id": "component-pouch",
+   "category": "gear",
+   "name": {
+    "it": "Borsa per componenti",
+    "en": "Component Pouch"
+   },
+   "weightLb": 2.0,
+   "costGp": 25.0,
+   "description": {
+    "it": "Una borsa per componenti è impermeabile e piena di scompartimenti in cui sono conservate tutte le componenti materiali sfuse degli incantesimi del personaggio.",
+    "en": ""
+   }
+  },
+  {
+   "id": "costume",
+   "category": "gear",
+   "name": {
+    "it": "Costume",
+    "en": "Costume"
+   },
+   "weightLb": 4.0,
+   "costGp": 5.0,
+   "description": {
+    "it": "Quando il personaggio indossa un costume, dispone di vantaggio a qualsiasi prova di caratteristica effettuata per impersonare qualcuno o una specifica tipologia di persona.",
+    "en": ""
+   }
+  },
+  {
+   "id": "crowbar",
+   "category": "gear",
+   "name": {
+    "it": "Piede di porco",
+    "en": "Crowbar"
+   },
+   "weightLb": 5.0,
+   "costGp": 2.0,
+   "description": {
+    "it": "Utilizzando un piede di porco, il personaggio ottiene vantaggio alle prove di Forza in cui è possibile applicare la sua leva.",
+    "en": ""
+   }
+  },
+  {
+   "id": "diplomats-pack",
+   "category": "gear",
+   "name": {
+    "it": "Dotazione da diplomatico",
+    "en": "Diplomat's Pack"
+   },
+   "weightLb": 39.0,
+   "costGp": 39.0,
+   "description": {
+    "it": "Una dotazione da diplomatico contiene i seguenti oggetti: forziere, abiti eleganti, inchiostro, 5 pennini, lampada, 2 custodie per mappe o pergamene, 4 ampolle di olio, 5 fogli di carta, 5 fogli di pergamena, profumo e acciarino con pietra focaia.",
+    "en": ""
+   }
+  },
+  {
+   "id": "dungeoneers-pack",
+   "category": "gear",
+   "name": {
+    "it": "Dotazione da avventuriero",
+    "en": "Dungeoneer's Pack"
+   },
+   "weightLb": 55.0,
+   "costGp": 12.0,
+   "description": {
+    "it": "Una dotazione da avventuriero contiene i seguenti oggetti: zaino, triboli, piede di porco, 2 ampolle di olio, 10 razioni giornaliere, corda, acciarino con pietra focaia, 10 torce e un otre.",
+    "en": ""
+   }
+  },
+  {
+   "id": "entertainers-pack",
+   "category": "gear",
+   "name": {
+    "it": "Dotazione da intrattenitore",
+    "en": "Entertainer's Pack"
+   },
+   "weightLb": 58.5,
+   "costGp": 40.0,
+   "description": {
+    "it": "Una dotazione da intrattenitore contiene i seguenti oggetti: zaino, giaciglio, campana, lanterna a lente sporgente, 3 costumi, specchio, 8 ampolle di olio, 9 razioni giornaliere, acciarino con pietra focaia e un otre.",
+    "en": ""
+   }
+  },
+  {
+   "id": "explorers-pack",
+   "category": "gear",
+   "name": {
+    "it": "Dotazione da esploratore",
+    "en": "Explorer's Pack"
+   },
+   "weightLb": 55.0,
+   "costGp": 10.0,
+   "description": {
+    "it": "Una dotazione da esploratore contiene i seguenti oggetti: zaino, giaciglio, 2 ampolle di olio, 10 razioni giornaliere, corda, acciarino con pietra focaia, 10 torce e un otre.",
+    "en": ""
+   }
+  },
+  {
+   "id": "flask",
+   "category": "gear",
+   "name": {
+    "it": "Ampolla",
+    "en": "Flask"
+   },
+   "weightLb": 1.0,
+   "costGp": 0.02,
+   "description": {
+    "it": "Un'ampolla ha una capacità di 0,5 litri.",
+    "en": ""
+   }
+  },
+  {
+   "id": "healers-kit",
+   "category": "gear",
+   "name": {
+    "it": "Borsa del guaritore",
+    "en": "Healer's Kit"
+   },
+   "weightLb": 3.0,
+   "costGp": 5.0,
+   "description": {
+    "it": "La borsa del guaritore è utilizzabile dieci volte. Come azione di Utilizzo, il personaggio può consumarne un uso per stabilizzare una creatura priva di sensi con 0 punti ferita senza dover effettuare una prova di Saggezza (Medicina).",
+    "en": ""
+   }
+  },
+  {
+   "id": "holy-water",
+   "category": "gear",
+   "name": {
+    "it": "Acqua santa",
+    "en": "Holy Water"
+   },
+   "weightLb": 1.0,
+   "costGp": 25.0,
+   "description": {
+    "it": "Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di una ampolla di acqua santa verso una creatura che egli è in grado di vedere entro un raggio di 6 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti subirà 2d8 danni radiosi se è un immondo o un non morto.",
+    "en": ""
+   }
+  },
+  {
+   "id": "ink",
+   "category": "gear",
+   "name": {
+    "it": "Inchiostro",
+    "en": "Ink"
+   },
+   "weightLb": 0,
+   "costGp": 10.0,
+   "description": {
+    "it": "L'inchiostro è reperibile in boccette da 30 grammi ciascuna, con abbastanza materiale per scrivere circa 500 pagine.",
+    "en": ""
+   }
+  },
+  {
+   "id": "ink-pen",
+   "category": "gear",
+   "name": {
+    "it": "Pennino",
+    "en": "Ink Pen"
+   },
+   "weightLb": 0,
+   "costGp": 0.02,
+   "description": {
+    "it": "Usando pennino e inchiostro è possibile scrivere o disegnare.",
+    "en": ""
+   }
+  },
+  {
+   "id": "lamp",
+   "category": "gear",
+   "name": {
+    "it": "Lampada",
+    "en": "Lamp"
+   },
+   "weightLb": 1.0,
+   "costGp": 0.5,
+   "description": {
+    "it": "Una lampada brucia olio per proiettare luce intensa in un raggio di 4,5 metri e luce fioca per ulteriori 9 metri.",
+    "en": ""
+   }
+  },
+  {
+   "id": "lantern-hooded",
+   "category": "gear",
+   "name": {
+    "it": "Lanterna schermabile",
+    "en": "Lantern, Hooded"
+   },
+   "weightLb": 2.0,
+   "costGp": 5.0,
+   "description": {
+    "it": "Una lanterna schermabile brucia olio per proiettare luce intensa in un raggio di 9 metri e luce fioca per ulteriori 9 metri. Come azione bonus, un personaggio può schermare la lanterna, riducendo la luce proiettata a luce fioca in un raggio di 1,5 metri o riaprirla.",
+    "en": ""
+   }
+  },
+  {
+   "id": "manacles",
+   "category": "gear",
+   "name": {
+    "it": "Manette",
+    "en": "Manacles"
+   },
+   "weightLb": 6.0,
+   "costGp": 2.0,
+   "description": {
+    "it": "Come azione di Utilizzo, se supera una prova di Destrezza (Rapidità di mano) con CD 13, il personaggio può usare le manette per bloccare una creatura non consenziente di taglia Piccola o Media entro 1,5 metri da sé che sia afferrata, incapacitata o trattenuta. Mentre è ammanettata, la creatura ha svantaggio ai tiri per colpire ed è trattenuta se le manette sono attaccate a una catena o un gancio fissi in posizione. Per liberarsi è necessario superare una prova di Destrezza (Rapidità di mano) con CD 20 con un'azione. Per romperle bisogna invece superare una prova di Forza (Atletica) con CD 25 con un'azione.\n\nOgni coppia di manette ha la sua chiave. Senza di essa, una creatura può scassinarne la serratura utilizzando gli arnesi da scasso e superando una prova di Destrezza (Rapidità di mano) con CD 15.",
+    "en": ""
+   }
+  },
+  {
+   "id": "map",
+   "category": "gear",
+   "name": {
+    "it": "Mappa",
+    "en": "Map"
+   },
+   "weightLb": 0,
+   "costGp": 1.0,
+   "description": {
+    "it": "Se il personaggio consulta una mappa accurata, ottiene un bonus di +5 alle prove di Saggezza (Sopravvivenza) effettuate per tracciare un percorso nel luogo che raffigura.",
+    "en": ""
+   }
+  },
+  {
+   "id": "mirror",
+   "category": "gear",
+   "name": {
+    "it": "Specchio",
+    "en": "Mirror"
+   },
+   "weightLb": 0.5,
+   "costGp": 5.0,
+   "description": {
+    "it": "Uno specchio d'acciaio portatile è utile sia per la cura della persona che per sbirciare dietro gli angoli o riflettere la luce per mandare un segnale a qualcuno.",
+    "en": ""
+   }
+  },
+  {
+   "id": "oil",
+   "category": "gear",
+   "name": {
+    "it": "Olio",
+    "en": "Oil"
+   },
+   "weightLb": 1.0,
+   "costGp": 0.1,
+   "description": {
+    "it": "Il personaggio può gettare olio su una creatura, un oggetto o un'area. In alternativa, può usarlo come combustibile, come descritto sotto.\n\n**Gettare olio su una creatura o un oggetto.** Quando il personaggio effettua un'azione di Attacco, puoi sostituire uno dei suoi attacchi con il lancio di un'ampolla di olio verso una creatura o un oggetto entro 6 metri da sé. Il bersaglio deve superare un tiro salvezza su Destrezza (CD 8 più il modificatore di Destrezza e il bonus di competenza del personaggio), altrimenti sarà coperto di olio. Se il bersaglio subisce danni da fuoco prima che l'olio si asciughi (dopo 1 minuto), subisce 5 danni da fuoco extra a causa dell'olio incendiato.\n\n**Gettare olio su una superficie.** Come azione di Utilizzo, il personaggio può versare un'ampolla di olio su una superficie piana per coprire una zona quadrata con lato di 1,5 metri entro 1,5 metri da sé. Se incendiato, l'olio brucia per 2 round fino al termine del turno (o 12 secondi) e infligge 5 danni da fuoco a qualsiasi creatura entri in quell'area o finisca lì il suo turno. Una creatura può subire questi danni solo una volta per turno.\n\n**Combustibile.** L'olio è utilizzabile come combustibile per lampade e lanterne. Una volta versata un'ampolla di olio in una lampada o una lanterna, questo brucerà per 6 ore. Tale durata non deve necessariamente essere consecutiva: è possibile spegnere il fuoco (come azione di Utilizzo) e riaccenderlo finché la durata totale della combustione non raggiunge le 6 ore.",
+    "en": ""
+   }
+  },
+  {
+   "id": "parchment",
+   "category": "gear",
+   "name": {
+    "it": "Pergamena",
+    "en": "Parchment"
+   },
+   "weightLb": 0,
+   "costGp": 0.1,
+   "description": {
+    "it": "Un foglio di pergamena può contenere circa 250 parole scritte a mano.",
+    "en": ""
+   }
+  },
+  {
+   "id": "potion-of-healing",
+   "category": "magic",
+   "name": {
+    "it": "Pozione di guarigione",
+    "en": "Potion of Healing"
+   },
+   "weightLb": 0.5,
+   "costGp": 50.0,
+   "description": {
+    "it": "Questa pozione è un oggetto magico. Come azione bonus, il personaggio può berne una o somministrarla a un'altra creatura entro 1,5 metri da sé. Chi beve il fluido magico rosso contenuto in questa fiala recupera 2d4 + 2 punti ferita.",
+    "en": ""
+   }
+  },
+  {
+   "id": "pouch",
+   "category": "gear",
+   "name": {
+    "it": "Borsa",
+    "en": "Pouch"
+   },
+   "weightLb": 1.0,
+   "costGp": 0.5,
+   "description": {
+    "it": "Una borsa può contenere fino a 3 chilogrammi e 5 litri.",
+    "en": ""
+   }
+  },
+  {
+   "id": "priests-pack",
+   "category": "gear",
+   "name": {
+    "it": "Dotazione da sacerdote",
+    "en": "Priest's Pack"
+   },
+   "weightLb": 29.0,
+   "costGp": 33.0,
+   "description": {
+    "it": "Una dotazione da sacerdote contiene i seguenti oggetti: zaino, coperta, acqua santa, lampada, 7 razioni giornaliere, tunica e acciarino con pietra focaia.",
+    "en": ""
+   }
+  },
+  {
+   "id": "quiver",
+   "category": "gear",
+   "name": {
+    "it": "Faretra",
+    "en": "Quiver"
+   },
+   "weightLb": 1.0,
+   "costGp": 1.0,
+   "description": {
+    "it": "Una faretra può contenere fino a 20 frecce.",
+    "en": ""
+   }
+  },
+  {
+   "id": "rations",
+   "category": "gear",
+   "name": {
+    "it": "Razioni (1 giorno)",
+    "en": "Rations"
+   },
+   "weightLb": 2.0,
+   "costGp": 0.5,
+   "description": {
+    "it": "Le razioni sono composte da cibo da viaggio, come carne secca, frutta secca, gallette e noci. Per scoprire i rischi del digiuno, consulta la sezione \"Malnutrizione\" nel \"Glossario delle regole\".",
+    "en": ""
+   }
+  },
+  {
+   "id": "robe",
+   "category": "gear",
+   "name": {
+    "it": "Tunica",
+    "en": "Robe"
+   },
+   "weightLb": 4.0,
+   "costGp": 1.0,
+   "description": {
+    "it": "Una tunica può avere un significato cerimoniale o professionale. In alcuni luoghi ed eventi sono ammesse solo persone che indossano una tunica di un determinato colore e recante uno specifico simbolo.",
+    "en": ""
+   }
+  },
+  {
+   "id": "rope",
+   "category": "gear",
+   "name": {
+    "it": "Corda",
+    "en": "Rope"
+   },
+   "weightLb": 5.0,
+   "costGp": 1.0,
+   "description": {
+    "it": "Come azione di Utilizzo, il personaggio può stringere un nodo con la corda se supera una prova di Destrezza (Rapidità di mano) con CD 10. La corda può essere spezzata superando una prova di Forza (Atletica) con CD 20.\n\nIl personaggio può legare una creatura non consenziente con la corda solo se questa è afferrata, incapacitata o trattenuta. Se le vengono legate le gambe, sarà trattenuta finché non riuscirà a scappare. Per liberarsi dalla corda è necessario superare una prova di Destrezza (Acrobazia) con CD 15 con un'azione.",
+    "en": ""
+   }
+  },
+  {
+   "id": "sack",
+   "category": "gear",
+   "name": {
+    "it": "Sacco",
+    "en": "Sack"
+   },
+   "weightLb": 0.5,
+   "costGp": 0.01,
+   "description": {
+    "it": "Un sacco può contenere fino a 15 chilogrammi all'interno di 1 cubo con spigolo di 30 centimetri.",
+    "en": ""
+   }
+  },
+  {
+   "id": "scholars-pack",
+   "category": "gear",
+   "name": {
+    "it": "Dotazione da studioso",
+    "en": "Scholar's Pack"
+   },
+   "weightLb": 22.0,
+   "costGp": 40.0,
+   "description": {
+    "it": "Una dotazione da studioso contiene i seguenti oggetti: zaino, libro, inchiostro, pennino, lampada, 10 ampolle di olio, 10 fogli di pergamena e acciarino con pietra focaia.",
+    "en": ""
+   }
+  },
+  {
+   "id": "shovel",
+   "category": "gear",
+   "name": {
+    "it": "Pala",
+    "en": "Shovel"
+   },
+   "weightLb": 5.0,
+   "costGp": 2.0,
+   "description": {
+    "it": "Se il personaggio impiega 1 ora di lavoro, può usare la pala per scavare una buca nel terreno di 1,5 metri per lato.",
+    "en": ""
+   }
+  },
+  {
+   "id": "signal-whistle",
+   "category": "gear",
+   "name": {
+    "it": "Fischietto da richiamo",
+    "en": "Signal Whistle"
+   },
+   "weightLb": 0,
+   "costGp": 0.05,
+   "description": {
+    "it": "Se il personaggio soffia al suo interno con un'azione di Utilizzo, il fischietto da richiamo produce un suono udibile fino a 180 metri di distanza.",
+    "en": ""
+   }
+  },
+  {
+   "id": "spell-scroll-cantrip",
+   "category": "gear",
+   "name": {
+    "it": "Pergamena magica (trucchetto)",
+    "en": "Spell Scroll (Cantrip)"
+   },
+   "weightLb": 0,
+   "costGp": 30.0
+  },
+  {
+   "id": "spell-scroll-level-1",
+   "category": "gear",
+   "name": {
+    "it": "Pergamena magica (1º livello)",
+    "en": "Spell Scroll (Level 1)"
+   },
+   "weightLb": 0,
+   "costGp": 50.0
+  },
+  {
+   "id": "tent",
+   "category": "gear",
+   "name": {
+    "it": "Tenda",
+    "en": "Tent"
+   },
+   "weightLb": 20.0,
+   "costGp": 2.0,
+   "description": {
+    "it": "In una tenda possono dormire un massimo di due creature di taglia Piccola o Media.",
+    "en": ""
+   }
+  },
+  {
+   "id": "tinderbox",
+   "category": "gear",
+   "name": {
+    "it": "Acciarino con pietra focaia",
+    "en": "Tinderbox"
+   },
+   "weightLb": 1.0,
+   "costGp": 0.5,
+   "description": {
+    "it": "Si tratta di un piccolo contenitore usato per accendere il fuoco, che contiene acciarino, pietra focaia e materiale combustibile (solitamente stracci essiccati e bagnati d'olio). Utilizzarlo per accendere una candela, una lampada, una lanterna, una torcia o qualunque altra cosa con sopra materiale infiammabile richiede un'azione bonus. Per accendere un fuoco di qualsiasi altro tipo è richiesto 1 minuto.",
+    "en": ""
+   }
+  },
+  {
+   "id": "torch",
+   "category": "gear",
+   "name": {
+    "it": "Torcia",
+    "en": "Torch"
+   },
+   "weightLb": 1.0,
+   "costGp": 0.01,
+   "description": {
+    "it": "Una torcia arde per 1 ora e proietta luce intensa in un raggio di 6 metri e luce fioca per ulteriori 6 metri. Quando il personaggio effettua l'azione di Attacco, può farlo con la torcia usandola come arma da mischia semplice. Se il colpo va a segno, il bersaglio subisce 1 danno da fuoco.",
+    "en": ""
+   }
+  },
+  {
+   "id": "vial",
+   "category": "gear",
+   "name": {
+    "it": "Fiala",
+    "en": "Vial"
+   },
+   "weightLb": 0,
+   "costGp": 1.0,
+   "description": {
+    "it": "Una fiala ha una capacità di 120 millilitri.",
+    "en": ""
+   }
+  },
+  {
+   "id": "waterskin",
+   "category": "gear",
+   "name": {
+    "it": "Otre",
+    "en": "Waterskin"
+   },
+   "weightLb": 5.0,
+   "costGp": 0.2,
+   "description": {
+    "it": "Un otre ha una capacità di 2 litri. Se il personaggio non beve abbastanza acqua, corre il rischio di disidratazione (vedi \"Glossario delle regole\").",
+    "en": ""
+   }
+  },
+  {
+   "id": "arrows",
+   "category": "gear",
+   "name": {
+    "it": "Frecce (20)",
+    "en": "Arrows"
+   },
+   "weightLb": 20.0,
+   "costGp": 0
+  },
+  {
+   "id": "bolts",
+   "category": "gear",
+   "name": {
+    "it": "Quadrelli (20)",
+    "en": "Bolts"
+   },
+   "weightLb": 20.0,
+   "costGp": 0
+  },
+  {
+   "id": "bullets-sling",
+   "category": "gear",
+   "name": {
+    "it": "Proiettili da fionda (20)",
+    "en": "Bullets, Sling"
+   },
+   "weightLb": 20.0,
+   "costGp": 0
+  },
+  {
+   "id": "holy-symbol-amulet",
+   "category": "gear",
+   "name": {
+    "it": "Simbolo sacro: amuleto",
+    "en": "Amulet (worn or held)"
+   },
+   "weightLb": 1.0,
+   "costGp": 5.0,
+   "description": {
+    "it": "Simbolo sacro: focus da incantatore per Chierici e Paladini.",
+    "en": ""
+   }
+  },
+  {
+   "id": "holy-symbol-emblem",
+   "category": "gear",
+   "name": {
+    "it": "Simbolo sacro: emblema",
+    "en": "Emblem (borne on fabric or a Shield)"
+   },
+   "weightLb": 0,
+   "costGp": 5.0,
+   "description": {
+    "it": "Simbolo sacro: focus da incantatore per Chierici e Paladini.",
+    "en": ""
+   }
+  },
+  {
+   "id": "holy-symbol-reliquary",
+   "category": "gear",
+   "name": {
+    "it": "Simbolo sacro: reliquiario",
+    "en": "Reliquary (held)"
+   },
+   "weightLb": 2.0,
+   "costGp": 5.0,
+   "description": {
+    "it": "Simbolo sacro: focus da incantatore per Chierici e Paladini.",
+    "en": ""
+   }
+  },
+  {
+   "id": "calligraphers-supplies",
+   "category": "gear",
+   "tool": true,
+   "name": {
+    "it": "Scorte da calligrafo",
+    "en": "Calligrapher's Supplies"
+   },
+   "weightLb": 5.0,
+   "costGp": 10.0
+  },
+  {
+   "id": "thieves-tools",
+   "category": "gear",
+   "tool": true,
+   "name": {
+    "it": "Arnesi da scasso",
+    "en": "Thieves' Tools"
+   },
+   "weightLb": 1.0,
+   "costGp": 25.0
+  },
+  {
+   "id": "forgery-kit",
+   "category": "gear",
+   "tool": true,
+   "name": {
+    "it": "Arnesi da falsario",
+    "en": "Forgery Kit"
+   },
+   "weightLb": 5.0,
+   "costGp": 15.0
+  },
+  {
+   "id": "smiths-tools",
+   "category": "gear",
+   "tool": true,
+   "name": {
+    "it": "Strumenti da fabbro",
+    "en": "Smith's Tools"
+   },
+   "weightLb": 8.0,
+   "costGp": 20.0
+  },
+  {
+   "id": "brewers-supplies",
+   "category": "gear",
+   "tool": true,
+   "name": {
+    "it": "Scorte da birraio",
+    "en": "Brewer's Supplies"
+   },
+   "weightLb": 9.0,
+   "costGp": 20.0
+  },
+  {
+   "id": "masons-tools",
+   "category": "gear",
+   "tool": true,
+   "name": {
+    "it": "Strumenti da muratore",
+    "en": "Mason's Tools"
+   },
+   "weightLb": 8.0,
+   "costGp": 10.0
+  },
+  {
+   "id": "herbalism-kit",
+   "category": "gear",
+   "tool": true,
+   "name": {
+    "it": "Borsa da erborista",
+    "en": "Herbalism Kit"
+   },
+   "weightLb": 3.0,
+   "costGp": 5.0
+  },
+  {
+   "id": "disguise-kit",
+   "category": "gear",
+   "tool": true,
+   "name": {
+    "it": "Trucchi per il camuffamento",
+    "en": "Disguise Kit"
+   },
+   "weightLb": 3.0,
+   "costGp": 25.0
+  },
+  {
+   "id": "gaming-set-dice",
+   "category": "gear",
+   "tool": true,
+   "name": {
+    "it": "Gioco: dadi",
+    "en": "Gaming Set (Dice)"
+   },
+   "weightLb": 0,
+   "costGp": 0.1
+  },
+  {
+   "id": "gaming-set-playing-cards",
+   "category": "gear",
+   "tool": true,
+   "name": {
+    "it": "Gioco: carte da gioco",
+    "en": "Gaming Set (Playing cards)"
+   },
+   "weightLb": 0,
+   "costGp": 0.5
+  }
+ ]
+}

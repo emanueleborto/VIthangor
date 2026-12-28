@@ -1,0 +1,295 @@
+{
+ "dataVersion": "2026.12.1",
+ "feats": [
+  {
+   "id": "alert",
+   "category": "origin",
+   "source": "SRD 5.2.1",
+   "name": {
+    "it": "Allerta",
+    "en": "Alert"
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Competenza in iniziativa.** Quando tiri per l'iniziativa, puoi aggiungere il bonus di competenza del personaggio al risultato del tiro.\n\n**Scambio di iniziativa.** Subito dopo aver tirato per l'iniziativa, puoi scambiare il risultato ottenuto con quello di un alleato consenziente durante il medesimo combattimento. Se il tuo personaggio o il suo alleato è incapacitato, non è possibile eseguire lo scambio.",
+    "en": "You gain the following benefits.\n\n_Initiative Proficiency._ When you roll Initiative, you can add your Proficiency Bonus to the roll.\n\n_Initiative Swap._ Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can't make this swap if you or the ally has the Incapacitated condition."
+   },
+   "effects": {
+    "initiativePb": true
+   }
+  },
+  {
+   "id": "magic-initiate",
+   "category": "origin",
+   "source": "SRD 5.2.1",
+   "name": {
+    "it": "Iniziato alla magia",
+    "en": "Magic Initiate"
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Due trucchetti.** Il personaggio apprende due trucchetti a scelta tratti dalla lista degli incantesimi da chierico, druido o mago. La caratteristica da incantatore per gli incantesimi di questo talento può essere Intelligenza, Saggezza o Carisma (scegli la caratteristica quando ottieni questo talento).\n\n**Incantesimo di 1º livello.** Scegli un incantesimo di 1º livello dalla stessa lista da cui hai selezionato i trucchetti forniti da questo talento. Tale incantesimo è sempre considerato come preparato. Il personaggio può lanciarlo una volta senza consumare uno slot incantesimo e ne recupera l'utilizzo in questo modo dopo aver completato un riposo lungo. Può anche lanciare l'incantesimo usando uno qualsiasi degli slot incantesimo a sua disposizione.\n\n**Cambio incantesimo.** Quando il personaggio ottiene un nuovo livello, puoi sostituire uno degli incantesimi scelti per questo talento con un altro dello stesso livello dalla lista prescelta.\n\n**Ripetibile.** Questo talento è ottenibile più di una volta, ma devi scegliere una lista degli incantesimi diversa a ogni selezione.",
+    "en": "You gain the following benefits.\n\n_Two Cantrips._ You learn two cantrips of your choice from the Cleric, Druid, or Wizard spell list. Intelligence, Wisdom, or Charisma is your spellcasting ability for this feat's spells (choose when you select this feat).\n\n_Level 1 Spell._ Choose a level 1 spell from the same list you selected for this feat's cantrips. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have.\n\n_Spell Change._ Whenever you gain a new level, you can replace one of the spells you chose for this feat with a different spell of the same level from the chosen spell list.\n\n_Repeatable._ You can take this feat more than once, but you must choose a different spell list each time."
+   },
+   "effects": {
+    "magicInitiate": true
+   }
+  },
+  {
+   "id": "savage-attacker",
+   "category": "origin",
+   "source": "SRD 5.2.1",
+   "name": {
+    "it": "Aggressore selvaggio",
+    "en": "Savage Attacker"
+   },
+   "text": {
+    "it": "Il personaggio si è allenato per sferrare colpi particolarmente letali. Una volta per turno, quando colpisce un bersaglio con un'arma, puoi tirare due volte per i danni dell'arma e scegliere il risultato che preferisci.",
+    "en": "You've trained to deal particularly damaging strikes. Once per turn when you hit a target with a weapon, you can roll the weapon's damage dice twice and use either roll against the target."
+   },
+   "effects": {}
+  },
+  {
+   "id": "skilled",
+   "category": "origin",
+   "source": "SRD 5.2.1",
+   "name": {
+    "it": "Abile",
+    "en": "Skilled"
+   },
+   "text": {
+    "it": "Il personaggio ottiene competenza in una combinazione di tre abilità o strumenti a scelta.\n\n**Ripetibile.** Questo talento è ottenibile più di una volta.",
+    "en": "You gain proficiency in any combination of three skills or tools of your choice.\n\n_Repeatable._ You can take this feat more than once."
+   },
+   "effects": {
+    "skilledChoices": 3
+   }
+  },
+  {
+   "id": "ability-score-improvement",
+   "category": "general",
+   "source": "SRD 5.2.1",
+   "prerequisite": {
+    "level": 4
+   },
+   "name": {
+    "it": "Aumento dei punteggi di caratteristica",
+    "en": "Ability Score Improvement"
+   },
+   "text": {
+    "it": "Aumenta un punteggio di caratteristica a sua scelta di 2, oppure aumenta due punteggi di caratteristica di 1. Questo talento non può incrementare un punteggio di caratteristica oltre il 20.\n\n**Ripetibile.** Questo talento è ottenibile più di una volta.",
+    "en": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20.\n\n_Repeatable._ You can take this feat more than once."
+   },
+   "effects": {
+    "asi": "plus2-or-1-1"
+   }
+  },
+  {
+   "id": "grappler",
+   "category": "general",
+   "source": "SRD 5.2.1",
+   "prerequisite": {
+    "level": 4,
+    "anyOf": {
+     "str": 13,
+     "dex": 13
+    }
+   },
+   "name": {
+    "it": "Lottatore",
+    "en": "Grappler"
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il suo punteggio di Forza o Destrezza aumenta di 1, fino a un massimo di 20.\n\n**Colpisci e afferra.** Quando il personaggio colpisce una creatura con un colpo senz'armi come parte di un'azione di Attacco nel proprio turno, può usare sia l'opzione Danni che Presa. Questo beneficio è utilizzabile una sola volta per turno.\n\n**Attacco con vantaggio.** Dispone di vantaggio ai tiri per colpire contro le creature che ha afferrato.\n\n**Lottatore rapido.** Il personaggio non deve spendere alcun movimento extra se sposta una creatura che ha afferrato che sia della sua stessa categoria di taglia o inferiore.",
+    "en": "You gain the following benefits.\n\n_Ability Score Increase._ Increase your Strength or Dexterity score by 1, to a maximum of 20.\n\n_Punch and Grab._ When you hit a creature with an Unarmed Strike as part of the Attack action on your turn, you can use both the Damage and the Grapple option. You can use this benefit only once per turn.\n\n_Attack Advantage._ You have Advantage on attack rolls against a creature Grappled by you.\n\n_Fast Wrestler._ You don't have to spend extra movement to move a creature Grappled by you if the creature is your size or smaller."
+   },
+   "effects": {
+    "asiOne": [
+     "str",
+     "dex"
+    ]
+   }
+  },
+  {
+   "id": "boon-of-combat-prowess",
+   "category": "epic",
+   "source": "SRD 5.2.1",
+   "prerequisite": {
+    "level": 19
+   },
+   "name": {
+    "it": "Dono delle abilità di combattimento",
+    "en": "Boon of Combat Prowess"
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30.\n\n**Mira impareggiabile.** Quando il tiro per colpire del personaggio non va a segno, è possibile colpire comunque il bersaglio. Una volta sfruttato questo beneficio, non può essere riutilizzato fino all'inizio del turno successivo del personaggio.",
+    "en": "You gain the following benefits.\n_Ability Score Increase._ Increase one ability score of your choice by 1, to a maximum of 30.\n_Peerless Aim._ When you miss with an attack roll, you can hit instead. Once you use this benefit, you can't use it again until the start of your next turn."
+   },
+   "effects": {
+    "asiOne": [
+     "str",
+     "dex",
+     "con",
+     "int",
+     "wis",
+     "cha"
+    ],
+    "max": 30
+   }
+  },
+  {
+   "id": "boon-of-dimensional-travel",
+   "category": "epic",
+   "source": "SRD 5.2.1",
+   "prerequisite": {
+    "level": 19
+   },
+   "name": {
+    "it": "Dono del viaggio dimensionale",
+    "en": "Boon of Dimensional Travel"
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30.\n\n**Passi fulminei.** Subito dopo che il personaggio effettua un'azione di Attacco o Magia, può teletrasportarsi di massimo 9 metri in uno spazio libero che è in grado di vedere.",
+    "en": "You gain the following benefits.\n_Ability Score Increase._ Increase one ability score of your choice by 1, to a maximum of 30.\n_Blink Steps._ Immediately after you take the Attack action or the Magic action, you can teleport up to 30 feet to an unoccupied space you can see."
+   },
+   "effects": {
+    "asiOne": [
+     "str",
+     "dex",
+     "con",
+     "int",
+     "wis",
+     "cha"
+    ],
+    "max": 30
+   }
+  },
+  {
+   "id": "boon-of-fate",
+   "category": "epic",
+   "source": "SRD 5.2.1",
+   "prerequisite": {
+    "level": 19
+   },
+   "name": {
+    "it": "Dono del fato",
+    "en": "Boon of Fate"
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30.\n\n**Fato migliorato.** Quando il personaggio o un'altra creatura entro 18 metri da sé supera o fallisce una prova con d20, può tirare 2d4 e applicare il risultato ottenuto come bonus o penalità a tale prova con d20. Una volta utilizzato questo beneficio, non può più utilizzarlo finché non tira per l'iniziativa o non completa un riposo breve o lungo.",
+    "en": "You gain the following benefits.\n_Ability Score Increase._ Increase one ability score of your choice by 1, to a maximum of 30.\n_Improve Fate._ When you or another creature within 60 feet of you succeeds on or fails a D20 Test, you can roll 2d4 and apply the total rolled as a bonus or penalty to the d20 roll. Once you use this benefit, you can't use it again until you roll Initiative or finish a Short or Long Rest."
+   },
+   "effects": {
+    "asiOne": [
+     "str",
+     "dex",
+     "con",
+     "int",
+     "wis",
+     "cha"
+    ],
+    "max": 30
+   }
+  },
+  {
+   "id": "boon-of-irresistible-offense",
+   "category": "epic",
+   "source": "SRD 5.2.1",
+   "prerequisite": {
+    "level": 19
+   },
+   "name": {
+    "it": "Dono dell'offensiva irresistibile",
+    "en": "Boon of Irresistible Offense"
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il suo punteggio di Forza o Destrezza aumenta di 1, fino a un massimo di 30.\n\n**Ignora difese.** I danni contundenti, perforanti e taglienti inflitti dal personaggio ignorano sempre la resistenza.\n\n**Colpo soverchiante.** Quando tira per colpire con il d20 e ottiene un 20, il personaggio può infliggere una quantità di danni extra al bersaglio pari al punteggio di caratteristica incrementato da questo talento. Il danno aggiuntivo è dello stesso tipo di quello dell'attacco.",
+    "en": "You gain the following benefits.\n_Ability Score Increase._ Increase your Strength or Dexterity score by 1, to a maximum of 30.\n_Overcome Defenses._ The Bludgeoning, Piercing, and Slashing damage you deal always ignores Resistance.\n_Overwhelming Strike._ When you roll a 20 on the d20 for an attack roll, you can deal extra damage to the target equal to the ability score increased by this feat. The extra damage's type is the same as the attack's type."
+   },
+   "effects": {
+    "asiOne": [
+     "str",
+     "dex"
+    ],
+    "max": 30
+   }
+  },
+  {
+   "id": "boon-of-spell-recall",
+   "category": "epic",
+   "source": "SRD 5.2.1",
+   "prerequisite": {
+    "level": 19,
+    "spellcasting": true
+   },
+   "name": {
+    "it": "Dono del richiamo degli incantesimi",
+    "en": "Boon of Spell Recall"
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il suo punteggio di Intelligenza, Saggezza o Carisma aumenta di 1, fino a un massimo di 30.\n\n**Lancio libero.** Quando lancia un incantesimo con uno slot di livello da 1 a 4, tira 1d4. Se il risultato corrisponde al livello dello slot, questo non verrà consumato.",
+    "en": "You gain the following benefits.\n_Ability Score Increase._ Increase your Intelligence, Wisdom, or Charisma score by 1, to a maximum of 30.\n_Free Casting._ Whenever you cast a spell with a level 1–4 spell slot, roll 1d4. If the number you roll is the same as the slot's level, the slot isn't expended."
+   },
+   "effects": {
+    "asiOne": [
+     "int",
+     "wis",
+     "cha"
+    ],
+    "max": 30
+   }
+  },
+  {
+   "id": "boon-of-the-night-spirit",
+   "category": "epic",
+   "source": "SRD 5.2.1",
+   "prerequisite": {
+    "level": 19
+   },
+   "name": {
+    "it": "Dono dello spirito notturno",
+    "en": "Boon of the Night Spirit"
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30.\n\n**Fusione con le ombre.** Finché si trova in un'area di oscurità o luce fioca, può diventare invisibile come azione bonus. Tale condizione termina subito dopo che il personaggio effettua un'azione, un'azione bonus o una reazione.\n\n**Forma d'ombra.** Finché si trova in un'area di oscurità o luce fioca, ha resistenza a tutti i tipi di danno, tranne quelli psichici e radiosi.",
+    "en": "You gain the following benefits.\n_Ability Score Increase._ Increase one ability score of your choice by 1, to a maximum of 30.\n_Merge with Shadows._ While within Dim Light or Darkness, you can give yourself the Invisible condition as a Bonus Action. The condition ends on you immediately after you take an action, a Bonus Action, or a Reaction.\n_Shadowy Form._ While within Dim Light or Darkness, you have Resistance to all damage except Psychic and Radiant."
+   },
+   "effects": {
+    "asiOne": [
+     "str",
+     "dex",
+     "con",
+     "int",
+     "wis",
+     "cha"
+    ],
+    "max": 30
+   }
+  },
+  {
+   "id": "boon-of-truesight",
+   "category": "epic",
+   "source": "SRD 5.2.1",
+   "prerequisite": {
+    "level": 19
+   },
+   "name": {
+    "it": "Dono della vista pura",
+    "en": "Boon of Truesight"
+   },
+   "text": {
+    "it": "Il personaggio ottiene i seguenti benefici.\n\n**Incremento dei punteggi di caratteristica.** Il punteggio di una sua caratteristica a scelta aumenta di 1, fino a un massimo di 30.\n\n**Vista pura.** Il personaggio ottiene vista pura con un raggio di 18 metri.",
+    "en": "You gain the following benefits.\n_Ability Score Increase._ Increase one ability score of your choice by 1, to a maximum of 30.\n_Truesight._ You have Truesight with a range of 60 feet."
+   },
+   "effects": {
+    "asiOne": [
+     "str",
+     "dex",
+     "con",
+     "int",
+     "wis",
+     "cha"
+    ],
+    "max": 30
+   }
+  }
+ ]
+}

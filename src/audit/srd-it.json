@@ -1,0 +1,1070 @@
+{
+ "fonte": "Quest'opera include materiale tratto dal System Reference Document 5.2.1 (\"SRD 5.2.1\") di Wizards of the Coast LLC, disponibile all'indirizzo https://www.dndbeyond.com/srd. Il SRD 5.2.1 è concesso in licenza ai sensi della licenza di attribuzione 4.0 Internazionale di Creative Commons, disponibile all'indirizzo https://creativecommons.org/licenses/by/4.0/legalcode.",
+ "incantesimi": {
+  "acid-splash": [
+   "Fiotto acido",
+   "azione",
+   "18 metri",
+   "istantanea"
+  ],
+  "chill-touch": [
+   "Tocco gelido",
+   "azione",
+   "contatto",
+   "istantanea"
+  ],
+  "dancing-lights": [
+   "Luci danzanti",
+   "azione",
+   "36 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "druidcraft": [
+   "Artificio druidico",
+   "azione",
+   "9 metri",
+   "istantanea"
+  ],
+  "elementalism": [
+   "Elementalismo",
+   "azione",
+   "9 metri",
+   "istantanea"
+  ],
+  "fire-bolt": [
+   "Dardo di fuoco",
+   "azione",
+   "36 metri",
+   "istantanea"
+  ],
+  "guidance": [
+   "Guida",
+   "azione",
+   "contatto",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "light": [
+   "Luce",
+   "azione",
+   "contatto",
+   "1 ora"
+  ],
+  "mage-hand": [
+   "Mano magica",
+   "azione",
+   "9 metri",
+   "1 minuto"
+  ],
+  "mending": [
+   "Riparare",
+   "1 minuto",
+   "contatto",
+   "Istantanea"
+  ],
+  "message": [
+   "Messaggio",
+   "azione",
+   "36 metri",
+   "1 round"
+  ],
+  "minor-illusion": [
+   "Illusione minore",
+   "azione",
+   "9 metri",
+   "1 minuto"
+  ],
+  "poison-spray": [
+   "Spruzzo velenoso",
+   "azione",
+   "9 metri",
+   "istantanea"
+  ],
+  "prestidigitation": [
+   "Prestidigitazione",
+   "azione",
+   "3 metri",
+   "fino a 1 ora"
+  ],
+  "produce-flame": [
+   "Produrre fiamma",
+   "azione bonus",
+   "incantatore",
+   "10 minuti"
+  ],
+  "ray-of-frost": [
+   "Raggio di gelo",
+   "azione",
+   "18 metri",
+   "Istantanea"
+  ],
+  "resistance": [
+   "Resistenza",
+   "azione",
+   "contatto",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "sacred-flame": [
+   "Fiamma sacra",
+   "azione",
+   "18 metri",
+   "istantanea"
+  ],
+  "shillelagh": [
+   "Randello incantato",
+   "azione bonus",
+   "incantatore",
+   "1 minuto"
+  ],
+  "shocking-grasp": [
+   "Stretta folgorante",
+   "azione",
+   "contatto",
+   "istantanea"
+  ],
+  "spare-the-dying": [
+   "Salvare i morenti",
+   "azione",
+   "4,5 metri",
+   "istantanea"
+  ],
+  "starry-wisp": [
+   "Luce splendente",
+   "azione",
+   "18 metri",
+   "istantanea"
+  ],
+  "thaumaturgy": [
+   "Taumaturgia",
+   "azione",
+   "9 metri",
+   "Fino a 1 minuto"
+  ],
+  "true-strike": [
+   "Colpo accurato",
+   "azione",
+   "incantatore",
+   "istantanea"
+  ],
+  "alarm": [
+   "Allarme",
+   "1 minuto o rituale",
+   "9 metri",
+   "8 ore"
+  ],
+  "animal-friendship": [
+   "Amicizia con gli animali",
+   "azione",
+   "9 metri",
+   "24 ore"
+  ],
+  "bane": [
+   "Anatema",
+   "azione",
+   "9 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "bless": [
+   "Benedizione",
+   "azione",
+   "9 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "burning-hands": [
+   "Mani brucianti",
+   "azione",
+   "incantatore",
+   "istantanea"
+  ],
+  "charm-person": [
+   "Charme su persone",
+   "azione",
+   "9 metri",
+   "1 ora"
+  ],
+  "chromatic-orb": [
+   "Globo cromatico",
+   "azione",
+   "27 metri",
+   "istantanea"
+  ],
+  "color-spray": [
+   "Spruzzo colorato",
+   "azione",
+   "incantatore",
+   "istantanea"
+  ],
+  "command": [
+   "Comando",
+   "azione",
+   "18 metri",
+   "istantanea"
+  ],
+  "comprehend-languages": [
+   "Comprensione dei linguaggi",
+   "azione o rituale",
+   "incantatore",
+   "1 ora"
+  ],
+  "create-or-destroy-water": [
+   "Creare o distruggere acqua",
+   "azione",
+   "9 metri",
+   "istantanea"
+  ],
+  "cure-wounds": [
+   "Cura ferite",
+   "azione",
+   "contatto",
+   "istantanea"
+  ],
+  "detect-evil-and-good": [
+   "Individuazione del bene e del male",
+   "azione",
+   "incantatore",
+   "concentrazione, fino a 10 minuti"
+  ],
+  "detect-magic": [
+   "Individuazione del magico",
+   "azione o rituale",
+   "incantatore",
+   "concentrazione, fino a 10 minuti"
+  ],
+  "detect-poison-and-disease": [
+   "Individuazione delle malattie e dei veleni",
+   "azione o rituale",
+   "incantatore",
+   "concentrazione, fino a 10 minuti"
+  ],
+  "disguise-self": [
+   "Camuffare se stesso",
+   "azione",
+   "incantatore",
+   "1 ora"
+  ],
+  "entangle": [
+   "Intralciare",
+   "azione",
+   "27 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "expeditious-retreat": [
+   "Ritirata rapida",
+   "azione bonus",
+   "incantatore",
+   "concentrazione, fino a 10 minuti"
+  ],
+  "faerie-fire": [
+   "Luminescenza",
+   "azione",
+   "18 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "false-life": [
+   "Vita falsata",
+   "azione",
+   "incantatore",
+   "istantanea"
+  ],
+  "feather-fall": [
+   "Caduta morbida",
+   "reazione, che l'incantatore può effettuare quando egli stesso o una creatura entro 18 metri da lui che egli è in grado di vedere cade",
+   "18 metri",
+   "1 minuto"
+  ],
+  "find-familiar": [
+   "Trova famiglio",
+   "1 ora o rituale",
+   "3 metri",
+   "istantanea"
+  ],
+  "floating-disk": [
+   "Disco fluttuante",
+   "azione o rituale",
+   "9 metri",
+   "1 ora"
+  ],
+  "fog-cloud": [
+   "Nube di nebbia",
+   "azione",
+   "36 metri",
+   "concentrazione, fino a 1 ora"
+  ],
+  "goodberry": [
+   "Bacche benefiche",
+   "azione",
+   "incantatore",
+   "24 ore"
+  ],
+  "grease": [
+   "Unto",
+   "azione",
+   "18 metri",
+   "1 minuto"
+  ],
+  "guiding-bolt": [
+   "Dardo tracciante",
+   "azione",
+   "36 metri",
+   "1 round"
+  ],
+  "healing-word": [
+   "Parola guaritrice",
+   "azione bonus",
+   "18 metri",
+   "istantanea"
+  ],
+  "hideous-laughter": [
+   "Risata incontenibile",
+   "azione",
+   "9 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "ice-knife": [
+   "Coltello di ghiaccio",
+   "azione",
+   "18 metri",
+   "istantanea"
+  ],
+  "identify": [
+   "Identificare",
+   "1 minuto o rituale",
+   "contatto",
+   "istantanea"
+  ],
+  "illusory-script": [
+   "Scritto illusorio",
+   "1 minuto o rituale",
+   "contatto",
+   "10 giorni"
+  ],
+  "inflict-wounds": [
+   "Infliggi ferite",
+   "azione",
+   "contatto",
+   "istantanea"
+  ],
+  "jump": [
+   "Salto",
+   "azione bonus",
+   "contatto",
+   "1 minuto"
+  ],
+  "longstrider": [
+   "Passo veloce",
+   "azione",
+   "contatto",
+   "1 ora"
+  ],
+  "mage-armor": [
+   "Armatura magica",
+   "azione",
+   "contatto",
+   "8 ore"
+  ],
+  "magic-missile": [
+   "Dardo incantato",
+   "azione",
+   "36 metri",
+   "istantanea"
+  ],
+  "protection-from-evil-and-good": [
+   "Protezione dal bene e dal male",
+   "azione",
+   "contatto",
+   "concentrazione, fino a 10 minuti"
+  ],
+  "purify-food-and-drink": [
+   "Purificare cibo e bevande",
+   "azione o rituale",
+   "3 metri",
+   "istantanea"
+  ],
+  "ray-of-sickness": [
+   "Raggio di infermità",
+   "azione",
+   "18 metri",
+   "istantanea"
+  ],
+  "sanctuary": [
+   "Santuario",
+   "azione bonus",
+   "9 metri",
+   "1 minuto"
+  ],
+  "shield": [
+   "Scudo",
+   "reazione, che l'incantatore effettua quando è colpito da un tiro per colpire o bersagliato dall'incantesimo dardo incantato",
+   "incantatore",
+   "1 round"
+  ],
+  "shield-of-faith": [
+   "Scudo della fede",
+   "azione bonus",
+   "18 metri",
+   "concentrazione, fino a 10 minuti"
+  ],
+  "silent-image": [
+   "Immagine silenziosa",
+   "azione",
+   "18 metri",
+   "concentrazione, fino a 10 minuti"
+  ],
+  "sleep": [
+   "Sonno",
+   "azione",
+   "18 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "speak-with-animals": [
+   "Parlare con gli animali",
+   "azione o rituale",
+   "incantatore",
+   "10 minuti"
+  ],
+  "thunderwave": [
+   "Onda tonante",
+   "azione",
+   "incantatore",
+   "istantanea"
+  ],
+  "unseen-servant": [
+   "Servitore inosservato",
+   "azione o rituale",
+   "18 metri",
+   "1 ora"
+  ],
+  "aid": [
+   "Aiuto",
+   "azione",
+   "9 metri",
+   "8 ore"
+  ],
+  "augury": [
+   "Presagio",
+   "1 minuto o rituale",
+   "incantatore",
+   "istantanea"
+  ],
+  "blindness-deafness": [
+   "Cecità/sordità",
+   "azione",
+   "36 metri",
+   "1 minuto"
+  ],
+  "calm-emotions": [
+   "Calmare emozioni",
+   "azione",
+   "18 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "continual-flame": [
+   "Fiamma perenne",
+   "azione",
+   "contatto",
+   "finché non viene dissolto"
+  ],
+  "enhance-ability": [
+   "Caratteristica potenziata",
+   "azione",
+   "contatto",
+   "concentrazione, fino a 1 ora"
+  ],
+  "find-traps": [
+   "Scopri trappole",
+   "azione",
+   "36 metri",
+   "istantanea"
+  ],
+  "gentle-repose": [
+   "Riposo inviolato",
+   "azione o rituale",
+   "contatto",
+   "10 giorni"
+  ],
+  "hold-person": [
+   "Blocca persone",
+   "azione",
+   "18 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "invisibility": [
+   "Invisibilità",
+   "azione",
+   "contatto",
+   "concentrazione, fino a 1 ora"
+  ],
+  "lesser-restoration": [
+   "Ristorare inferiore",
+   "azione bonus",
+   "contatto",
+   "istantanea"
+  ],
+  "locate-object": [
+   "Localizza oggetto",
+   "azione",
+   "incantatore",
+   "concentrazione, fino a 10 minuti"
+  ],
+  "mirror-image": [
+   "Immagine speculare",
+   "azione",
+   "incantatore",
+   "1 minuto"
+  ],
+  "pass-without-trace": [
+   "Passare senza tracce",
+   "azione",
+   "incantatore",
+   "concentrazione, fino a 1 ora"
+  ],
+  "prayer-of-healing": [
+   "Preghiera di guarigione",
+   "10 minuti",
+   "9 metri",
+   "istantanea"
+  ],
+  "protection-from-poison": [
+   "Protezione dai veleni",
+   "azione",
+   "contatto",
+   "1 ora"
+  ],
+  "silence": [
+   "Silenzio",
+   "azione o rituale",
+   "36 metri",
+   "concentrazione, fino a 10 minuti"
+  ],
+  "spiritual-weapon": [
+   "Arma spirituale",
+   "azione bonus",
+   "18 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "warding-bond": [
+   "Vincolo di interdizione",
+   "azione",
+   "contatto",
+   "1 ora"
+  ],
+  "zone-of-truth": [
+   "Zona di verità",
+   "azione",
+   "18 metri",
+   "10 minuti"
+  ],
+  "animate-dead": [
+   "Animare morti",
+   "1 minuto",
+   "3 metri",
+   "istantanea"
+  ],
+  "beacon-of-hope": [
+   "Faro di speranza",
+   "azione",
+   "9 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "bestow-curse": [
+   "Scagliare maledizione",
+   "azione",
+   "contatto",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "blink": [
+   "Intermittenza",
+   "azione",
+   "incantatore",
+   "1 minuto"
+  ],
+  "clairvoyance": [
+   "Chiaroveggenza",
+   "10 minuti",
+   "1,5 chilometri",
+   "concentrazione, fino a 10 minuti"
+  ],
+  "create-food-and-water": [
+   "Creare cibo e acqua",
+   "azione",
+   "9 metri",
+   "istantanea"
+  ],
+  "daylight": [
+   "Luce diurna",
+   "azione",
+   "18 metri",
+   "1 ora"
+  ],
+  "dispel-magic": [
+   "Dissolvi magie",
+   "azione",
+   "36 metri",
+   "Istantanea"
+  ],
+  "glyph-of-warding": [
+   "Glifo di interdizione",
+   "1 ora",
+   "contatto",
+   "finché non viene dissolto o innescato"
+  ],
+  "hypnotic-pattern": [
+   "Trama ipnotica",
+   "azione",
+   "36 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "magic-circle": [
+   "Cerchio magico",
+   "1 minuto",
+   "3 metri",
+   "1 ora"
+  ],
+  "mass-healing-word": [
+   "Parola guaritrice di massa",
+   "azione bonus",
+   "18 metri",
+   "istantanea"
+  ],
+  "meld-into-stone": [
+   "Fondersi nella pietra",
+   "azione o rituale",
+   "contatto",
+   "8 ore"
+  ],
+  "nondetection": [
+   "Anti-individuazione",
+   "azione",
+   "contatto",
+   "8 ore"
+  ],
+  "protection-from-energy": [
+   "Protezione dall'energia",
+   "azione",
+   "contatto",
+   "concentrazione, fino a 1 ora"
+  ],
+  "remove-curse": [
+   "Rimuovi maledizione",
+   "azione",
+   "contatto",
+   "Istantanea"
+  ],
+  "revivify": [
+   "Rinascita",
+   "azione",
+   "contatto",
+   "istantanea"
+  ],
+  "sending": [
+   "Inviare",
+   "azione",
+   "Illimitata",
+   "istantanea"
+  ],
+  "speak-with-dead": [
+   "Parlare con i morti",
+   "azione",
+   "3 metri",
+   "10 minuti"
+  ],
+  "spirit-guardians": [
+   "Guardiani spirituali",
+   "azione",
+   "incantatore",
+   "concentrazione, fino a 10 minuti"
+  ],
+  "tongues": [
+   "Linguaggi",
+   "azione",
+   "contatto",
+   "1 ora"
+  ],
+  "water-walk": [
+   "Camminare sull'acqua",
+   "azione o rituale",
+   "9 metri",
+   "1 ora"
+  ],
+  "aura-of-life": [
+   "Aura di vita",
+   "azione",
+   "incantatore",
+   "concentrazione, fino a 10 minuti"
+  ],
+  "banishment": [
+   "Esilio",
+   "azione",
+   "9 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "confusion": [
+   "Confusione",
+   "azione",
+   "27 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "control-water": [
+   "Controllare acqua",
+   "azione",
+   "90 metri",
+   "concentrazione, fino a 10 minuti"
+  ],
+  "death-ward": [
+   "Interdizione alla morte",
+   "azione",
+   "contatto",
+   "8 ore"
+  ],
+  "dimension-door": [
+   "Porta dimensionale",
+   "azione",
+   "150 metri",
+   "istantanea"
+  ],
+  "divination": [
+   "Divinazione",
+   "azione o rituale",
+   "incantatore",
+   "istantanea"
+  ],
+  "freedom-of-movement": [
+   "Libertà di movimento",
+   "azione",
+   "contatto",
+   "1 ora"
+  ],
+  "guardian-of-faith": [
+   "Guardiano della fede",
+   "azione",
+   "9 metri",
+   "8 ore"
+  ],
+  "locate-creature": [
+   "Localizza creatura",
+   "azione",
+   "incantatore",
+   "concentrazione, fino a 1 ora"
+  ],
+  "polymorph": [
+   "Metamorfosi",
+   "azione",
+   "18 metri",
+   "concentrazione, fino a 1 ora"
+  ],
+  "stone-shape": [
+   "Scolpire pietra",
+   "azione",
+   "contatto",
+   "istantanea"
+  ],
+  "commune": [
+   "Comunione",
+   "1 minuto o rituale",
+   "incantatore",
+   "1 minuto"
+  ],
+  "contagion": [
+   "Contagio",
+   "azione",
+   "contatto",
+   "7 giorni"
+  ],
+  "dispel-evil-and-good": [
+   "Dissolvi il bene e il male",
+   "azione",
+   "incantatore",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "dominate-person": [
+   "Dominare persone",
+   "azione",
+   "18 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "flame-strike": [
+   "Colpo infuocato",
+   "azione",
+   "18 metri",
+   "istantanea"
+  ],
+  "geas": [
+   "Costrizione",
+   "1 minuto",
+   "18 metri",
+   "30 giorni"
+  ],
+  "greater-restoration": [
+   "Ristorare superiore",
+   "azione",
+   "contatto",
+   "istantanea"
+  ],
+  "hallow": [
+   "Santificare",
+   "24 ore",
+   "contatto",
+   "finché non viene dissolto"
+  ],
+  "insect-plague": [
+   "Piaga degli insetti",
+   "azione",
+   "90 metri",
+   "concentrazione, fino a 10 minuti"
+  ],
+  "legend-lore": [
+   "Conoscenza delle leggende",
+   "10 minuti",
+   "incantatore",
+   "istantanea"
+  ],
+  "mass-cure-wounds": [
+   "Cura ferite di massa",
+   "azione",
+   "18 metri",
+   "istantanea"
+  ],
+  "modify-memory": [
+   "Modificare memoria",
+   "azione",
+   "9 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "planar-binding": [
+   "Legame planare",
+   "1 ora",
+   "18 metri",
+   "24 ore"
+  ],
+  "raise-dead": [
+   "Rianimare morti",
+   "1 ora",
+   "contatto",
+   "istantanea"
+  ],
+  "scrying": [
+   "Scrutare",
+   "10 minuti",
+   "incantatore",
+   "concentrazione, fino a 10 minuti"
+  ],
+  "blade-barrier": [
+   "Barriera di lame",
+   "azione",
+   "27 metri",
+   "concentrazione, fino a 10 minuti"
+  ],
+  "create-undead": [
+   "Creare non morti",
+   "1 minuto",
+   "3 metri",
+   "istantanea"
+  ],
+  "find-the-path": [
+   "Scopri il percorso",
+   "1 minuto",
+   "incantatore",
+   "concentrazione, fino a 1 giorno"
+  ],
+  "forbiddance": [
+   "Proibizione",
+   "10 minuti o rituale",
+   "contatto",
+   "1 giorno"
+  ],
+  "harm": [
+   "Ferire",
+   "azione",
+   "18 metri",
+   "istantanea"
+  ],
+  "heal": [
+   "Guarigione",
+   "azione",
+   "18 metri",
+   "istantanea"
+  ],
+  "heroes-feast": [
+   "Banchetto degli eroi",
+   "10 minuti",
+   "incantatore",
+   "istantanea"
+  ],
+  "planar-ally": [
+   "Alleato planare",
+   "10 minuti",
+   "18 metri",
+   "istantanea"
+  ],
+  "sunbeam": [
+   "Bagliore solare",
+   "azione",
+   "incantatore",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "true-seeing": [
+   "Visione del vero",
+   "azione",
+   "contatto",
+   "1 ora"
+  ],
+  "word-of-recall": [
+   "Parola del ritiro",
+   "azione",
+   "1,5 metri",
+   "istantanea"
+  ],
+  "conjure-celestial": [
+   "Evoca celestiale",
+   "azione",
+   "27 metri",
+   "concentrazione, fino a 10 minuti"
+  ],
+  "divine-word": [
+   "Parola divina",
+   "azione bonus",
+   "9 metri",
+   "istantanea"
+  ],
+  "etherealness": [
+   "Forma eterea",
+   "azione",
+   "incantatore",
+   "Fino a 8 ore"
+  ],
+  "fire-storm": [
+   "Tempesta di fuoco",
+   "azione",
+   "45 metri",
+   "istantanea"
+  ],
+  "plane-shift": [
+   "Spostamento planare",
+   "azione",
+   "contatto",
+   "istantanea"
+  ],
+  "regenerate": [
+   "Rigenerazione",
+   "1 minuto",
+   "contatto",
+   "1 ora"
+  ],
+  "resurrection": [
+   "Resurrezione",
+   "1 ora",
+   "contatto",
+   "istantanea"
+  ],
+  "symbol": [
+   "Simbolo",
+   "1 minuto",
+   "contatto",
+   "finché non viene dissolto o innescato"
+  ],
+  "antimagic-field": [
+   "Campo anti-magia",
+   "azione",
+   "incantatore",
+   "concentrazione, fino a 1 ora"
+  ],
+  "control-weather": [
+   "Controllare tempo atmosferico",
+   "10 minuti",
+   "incantatore",
+   "concentrazione, fino a 8 ore"
+  ],
+  "earthquake": [
+   "Terremoto",
+   "azione",
+   "150 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "holy-aura": [
+   "Aura sacra",
+   "azione",
+   "incantatore",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "sunburst": [
+   "Esplosione solare",
+   "azione",
+   "45 metri",
+   "istantanea"
+  ],
+  "astral-projection": [
+   "Proiezione astrale",
+   "1 ora",
+   "3 metri",
+   "finché non viene dissolto"
+  ],
+  "gate": [
+   "Portale",
+   "azione",
+   "18 metri",
+   "concentrazione, fino a 1 minuto"
+  ],
+  "mass-heal": [
+   "Guarigione di massa",
+   "azione",
+   "18 metri",
+   "istantanea"
+  ],
+  "power-word-heal": [
+   "Parola del potere guarire",
+   "azione",
+   "18 metri",
+   "istantanea"
+  ],
+  "true-resurrection": [
+   "Resurrezione pura",
+   "1 ora",
+   "contatto",
+   "istantanea"
+  ]
+ },
+ "condizioni": {
+  "blinded": "Accecato",
+  "charmed": "Affascinato",
+  "deafened": "Assordato",
+  "exhaustion": "Indebolimento",
+  "frightened": "Spaventato",
+  "grappled": "Afferrato",
+  "incapacitated": "Incapacitato",
+  "invisible": "Invisibile",
+  "paralyzed": "Paralizzato",
+  "petrified": "Pietrificato",
+  "poisoned": "Avvelenato",
+  "prone": "Prono",
+  "restrained": "Trattenuto",
+  "stunned": "Stordito",
+  "unconscious": "Privo di sensi"
+ },
+ "talenti": {
+  "alert": "Allerta",
+  "magic-initiate": "Iniziato alla magia",
+  "savage-attacker": "Aggressore selvaggio",
+  "skilled": "Abile",
+  "ability-score-improvement": "Aumento dei punteggi di caratteristica",
+  "grappler": "Lottatore",
+  "boon-of-combat-prowess": "Dono delle abilità di combattimento",
+  "boon-of-dimensional-travel": "Dono del viaggio dimensionale",
+  "boon-of-fate": "Dono del fato",
+  "boon-of-irresistible-offense": "Dono dell'offensiva irresistibile",
+  "boon-of-spell-recall": "Dono del richiamo degli incantesimi",
+  "boon-of-the-night-spirit": "Dono dello spirito notturno",
+  "boon-of-truesight": "Dono della vista pura"
+ },
+ "chierico": {
+  "spellcasting": "Incantesimi",
+  "divine-order": "Ordine divino",
+  "channel-divinity": "Incanalare divinità",
+  "cleric-subclass": "Sottoclasse del chierico",
+  "asi": "Aumento dei punteggi di caratteristica",
+  "sear-undead": "Bruciare i non morti",
+  "blessed-strikes": "Colpi benedetti",
+  "divine-intervention": "Intervento divino",
+  "improved-blessed-strikes": "Colpi benedetti migliorati",
+  "epic-boon": "Dono epico",
+  "greater-divine-intervention": "Intervento divino superiore"
+ }
+}

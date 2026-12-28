@@ -1,0 +1,298 @@
+{
+ "dataVersion": "2026.12.1",
+ "backgrounds": [
+  {
+   "id": "acolyte",
+   "source": "SRD 5.2.1",
+   "rules": "2024",
+   "name": {
+    "it": "Accolito",
+    "en": "Acolyte"
+   },
+   "description": {
+    "it": "Hai servito in un tempio, studiando i riti e le preghiere della tua fede e assistendo i sacerdoti nelle loro funzioni.",
+    "en": ""
+   },
+   "abilityOptions": [
+    "int",
+    "wis",
+    "cha"
+   ],
+   "feat": {
+    "id": "magic-initiate",
+    "list": "cleric",
+    "label": {
+     "it": "Iniziato alla magia (chierico)",
+     "en": "Magic Initiate (Cleric)"
+    }
+   },
+   "skills": [
+    "insight",
+    "religion"
+   ],
+   "tools": [
+    {
+     "id": "calligraphers-supplies"
+    }
+   ],
+   "toolChoice": null,
+   "equipment": {
+    "A": {
+     "label": {
+      "it": "Scorte da calligrafo, libro (preghiere), simbolo sacro, pergamena (10 fogli), tunica, 8 mo",
+      "en": "Calligrapher's Supplies, Book (prayers), Holy Symbol, Parchment (10 sheets), Robe, 8 GP"
+     },
+     "items": [
+      {
+       "id": "calligraphers-supplies"
+      },
+      {
+       "id": "book",
+       "note": "preghiere"
+      },
+      {
+       "id": "holy-symbol-amulet"
+      },
+      {
+       "id": "parchment",
+       "qty": 10
+      },
+      {
+       "id": "robe"
+      }
+     ],
+     "gp": 8
+    },
+    "B": {
+     "label": {
+      "it": "50 mo",
+      "en": "50 GP"
+     },
+     "items": [],
+     "gp": 50
+    }
+   },
+   "equipmentEn": "**Ability Scores:** Intelligence, Wisdom, Charisma\n**Feat:** Magic Initiate (Cleric) (see \"Feats\")\n**Skill Proficiencies:** Insight and Religion\n**Tool Proficiency:** Calligrapher's Supplies\n**Equipment:** _Choose A or B:_ (A) Calligrapher's Supplies, Book (prayers), Holy Symbol, Parchment (10 sheets), Robe, 8 GP; or (B) 50 GP"
+  },
+  {
+   "id": "criminal",
+   "source": "SRD 5.2.1",
+   "rules": "2024",
+   "name": {
+    "it": "Criminale",
+    "en": "Criminal"
+   },
+   "description": {
+    "it": "Hai vissuto ai margini della legge, tra vicoli, furti e affari loschi, imparando a muoverti senza farti notare.",
+    "en": ""
+   },
+   "abilityOptions": [
+    "dex",
+    "con",
+    "int"
+   ],
+   "feat": {
+    "id": "alert",
+    "label": {
+     "it": "Allerta",
+     "en": "Alert"
+    }
+   },
+   "skills": [
+    "sleight-of-hand",
+    "stealth"
+   ],
+   "tools": [
+    {
+     "id": "thieves-tools"
+    }
+   ],
+   "toolChoice": null,
+   "equipment": {
+    "A": {
+     "label": {
+      "it": "2 pugnali, arnesi da scasso, piede di porco, 2 borse, abiti da viaggiatore, 16 mo",
+      "en": "2 Daggers, Thieves' Tools, Crowbar, 2 Pouches, Traveler's Clothes, 16 GP"
+     },
+     "items": [
+      {
+       "id": "dagger",
+       "qty": 2
+      },
+      {
+       "id": "thieves-tools"
+      },
+      {
+       "id": "crowbar"
+      },
+      {
+       "id": "pouch",
+       "qty": 2
+      },
+      {
+       "id": "clothes-travelers"
+      }
+     ],
+     "gp": 16
+    },
+    "B": {
+     "label": {
+      "it": "50 mo",
+      "en": "50 GP"
+     },
+     "items": [],
+     "gp": 50
+    }
+   },
+   "equipmentEn": "**Ability Scores:** Dexterity, Constitution, Intelligence\n**Feat:** Alert (see \"Feats\")\n**Skill Proficiencies:** Sleight of Hand and Stealth\n**Tool Proficiency:** Thieves' Tools\n**Equipment:** _Choose A or B:_ (A) 2 Daggers, Thieves' Tools, Crowbar, 2 Pouches, Traveler's Clothes, 16 GP; or (B) 50 GP"
+  },
+  {
+   "id": "sage",
+   "source": "SRD 5.2.1",
+   "rules": "2024",
+   "name": {
+    "it": "Sapiente",
+    "en": "Sage"
+   },
+   "description": {
+    "it": "Hai trascorso anni tra biblioteche e maestri, studiando la storia e i segreti della magia.",
+    "en": ""
+   },
+   "abilityOptions": [
+    "con",
+    "int",
+    "wis"
+   ],
+   "feat": {
+    "id": "magic-initiate",
+    "list": "wizard",
+    "label": {
+     "it": "Iniziato alla magia (mago)",
+     "en": "Magic Initiate (Wizard)"
+    }
+   },
+   "skills": [
+    "arcana",
+    "history"
+   ],
+   "tools": [
+    {
+     "id": "calligraphers-supplies"
+    }
+   ],
+   "toolChoice": null,
+   "equipment": {
+    "A": {
+     "label": {
+      "it": "Bastone ferrato, scorte da calligrafo, libro (storia), pergamena (8 fogli), tunica, 8 mo",
+      "en": "Quarterstaff, Calligrapher's Supplies, Book (history), Parchment (8 sheets), Robe, 8 GP"
+     },
+     "items": [
+      {
+       "id": "quarterstaff"
+      },
+      {
+       "id": "calligraphers-supplies"
+      },
+      {
+       "id": "book",
+       "note": "storia"
+      },
+      {
+       "id": "parchment",
+       "qty": 8
+      },
+      {
+       "id": "robe"
+      }
+     ],
+     "gp": 8
+    },
+    "B": {
+     "label": {
+      "it": "50 mo",
+      "en": "50 GP"
+     },
+     "items": [],
+     "gp": 50
+    }
+   },
+   "equipmentEn": "**Ability Scores:** Constitution, Intelligence, Wisdom\n**Feat:** Magic Initiate (Wizard) (see \"Feats\")\n**Skill Proficiencies:** Arcana and History\n**Tool Proficiency:** Calligrapher's Supplies\n**Equipment:** _Choose A or B:_ (A) Quarterstaff, Calligrapher's Supplies, Book (history), Parchment (8 sheets), Robe, 8 GP; or (B) 50 GP"
+  },
+  {
+   "id": "soldier",
+   "source": "SRD 5.2.1",
+   "rules": "2024",
+   "name": {
+    "it": "Soldato",
+    "en": "Soldier"
+   },
+   "description": {
+    "it": "Hai militato in un esercito o in una compagnia armata, addestrandoti alla disciplina e al combattimento.",
+    "en": ""
+   },
+   "abilityOptions": [
+    "str",
+    "dex",
+    "con"
+   ],
+   "feat": {
+    "id": "savage-attacker",
+    "label": {
+     "it": "Aggressore selvaggio",
+     "en": "Savage Attacker"
+    }
+   },
+   "skills": [
+    "athletics",
+    "intimidation"
+   ],
+   "tools": [],
+   "toolChoice": [
+    "gaming-set-dice",
+    "gaming-set-playing-cards"
+   ],
+   "equipment": {
+    "A": {
+     "label": {
+      "it": "Lancia, arco corto, 20 frecce, gioco (lo stesso scelto sopra), borsa del guaritore, faretra, abiti da viaggiatore, 14 mo",
+      "en": "Spear, Shortbow, 20 Arrows, Gaming Set, Healer's Kit, Quiver, Traveler's Clothes, 14 GP"
+     },
+     "items": [
+      {
+       "id": "spear"
+      },
+      {
+       "id": "shortbow"
+      },
+      {
+       "id": "arrows"
+      },
+      {
+       "id": "@toolChoice"
+      },
+      {
+       "id": "healers-kit"
+      },
+      {
+       "id": "quiver"
+      },
+      {
+       "id": "clothes-travelers"
+      }
+     ],
+     "gp": 14
+    },
+    "B": {
+     "label": {
+      "it": "50 mo",
+      "en": "50 GP"
+     },
+     "items": [],
+     "gp": 50
+    }
+   },
+   "equipmentEn": "**Ability Scores:** Strength, Dexterity, Constitution\n**Feat:** Savage Attacker (see \"Feats\")\n**Skill Proficiencies:** Athletics and Intimidation\n**Tool Proficiency:** _Choose one kind of_ Gaming Set (see \"Equipment\")\n**Equipment:** _Choose A or B:_ (A) Spear, Shortbow, 20 Arrows, Gaming Set (same as above), Healer's Kit, Quiver, Traveler's Clothes, 14 GP; or (B) 50 GP\n\n## Character Species\n\nWhen you choose your character's species, you determine whether your character is a human or a member of a fantastical species, such as dragonborn or gnome.\n\nThe peoples of the multiverse hail from different worlds and include many kinds of sapient life forms. A player character's species is the set of game traits that an adventurer gains from being one of those life forms.\n\nSome species can trace their origin to a single world, plane of existence, or god, while other species first appeared in multiple realms at once. Whatever a species' genesis, its members have spread across the multiverse and contribute to many different cultures.\n\nMembers of most species live for about 80 years, with exceptions noted in the text about the species in \"Character Origins.\" Regardless of life span, members of all species reach physical maturity at about the same age. Your character can be any age that isn't beyond their species' normal life span."
+  }
+ ]
+}

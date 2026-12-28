@@ -1,0 +1,24 @@
+@media print {
+  @page { size: A4; margin: 12mm; }
+  :root { color-scheme: light !important; }
+  html, body { background: #fff !important; color: #1a1a1f !important; font-size: 10.5pt; }
+  .no-print, .toasts, .modal-back { display: none !important; }
+  .print-only { display: block !important; }
+  .print-sheet { font-family: 'Manrope', system-ui, sans-serif; color: #1a1a1f; }
+  .print-sheet h1, .print-sheet .p-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20pt; margin: 0; color: #111318; }
+  .print-sheet h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 10.5pt; color: #6f4e26; border-bottom: 1px solid #d2ab78; margin: 10px 0 4px; padding-bottom: 2px; break-after: avoid; }
+  .print-sheet p { margin: 2px 0; }
+  .p-portrait { width: 30mm; height: 37mm; overflow: hidden; border: 1px solid #b58a55; object-fit: cover; object-position: 50% 15%; margin-right: 10px; }
+  .p-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #6f4e26; padding-bottom: 6px; margin-bottom: 8px; }
+  .p-stats { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: 6px; }
+  .p-box { border: 1px solid #b58a55; text-align: center; padding: 3px; }
+  .p-box small { display: block; font-size: 7pt; color: #555; }
+  .p-box b { font-size: 12pt; }
+  .p-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .print-sheet table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  .print-sheet td, .print-sheet th { border-bottom: 1px solid #ddd; padding: 1px 4px; text-align: left; }
+  .p-spells { break-inside: auto; }
+  .p-spells tr { break-inside: avoid; }
+  .p-feat { columns: 2; font-size: 9pt; margin: 0; padding-left: 16px; }
+  .rich table td, .rich table th { border: 1px solid #ccc; }
+}

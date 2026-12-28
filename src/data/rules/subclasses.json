@@ -1,0 +1,360 @@
+{
+ "subclasses": [
+  {
+   "id": "trickery-2024",
+   "classId": "cleric",
+   "rules": "2024",
+   "srd": false,
+   "source": "Manuale del Giocatore 2024 (non incluso nell'SRD)",
+   "name": {
+    "it": "Dominio dell'Inganno",
+    "en": "Trickery Domain"
+   },
+   "note": {
+    "it": "Questa sottoclasse non fa parte dell'SRD 5.2.1. Nomi, livelli e meccaniche sono riassunti in parole nostre per il gioco al tavolo: verificali sul tuo Manuale del Giocatore 2024 e, se vuoi, incolla il testo ufficiale nel campo «Testo del manuale» di ogni capacità.",
+    "en": ""
+   },
+   "domainSpells": {
+    "3": [
+     "charm-person",
+     "disguise-self",
+     "invisibility",
+     "pass-without-trace"
+    ],
+    "5": [
+     "hypnotic-pattern",
+     "nondetection"
+    ],
+    "7": [
+     "confusion",
+     "dimension-door"
+    ],
+    "9": [
+     "dominate-person",
+     "modify-memory"
+    ]
+   },
+   "features": [
+    {
+     "id": "trickery-spells",
+     "level": 3,
+     "name": {
+      "it": "Incantesimi del Dominio dell'Inganno",
+      "en": "Trickery Domain Spells"
+     },
+     "summary": {
+      "it": "Dal 3º livello hai sempre preparati gli incantesimi del dominio indicati per il tuo livello da chierico. Non contano nel numero di incantesimi che puoi preparare.",
+      "en": ""
+     },
+     "action": {
+      "it": "—",
+      "en": ""
+     },
+     "uses": {
+      "it": "—",
+      "en": ""
+     },
+     "recovery": {
+      "it": "—",
+      "en": ""
+     },
+     "limits": {
+      "it": "3º: charme su persone, camuffare se stesso, invisibilità, passare senza tracce · 5º: trama ipnotica, anti-individuazione · 7º: confusione, porta dimensionale · 9º: dominare persone, modificare memoria",
+      "en": ""
+     }
+    },
+    {
+     "id": "blessing-of-the-trickster-2024",
+     "level": 3,
+     "name": {
+      "it": "Benedizione dell'ingannatore",
+      "en": "Blessing of the Trickster"
+     },
+     "summary": {
+      "it": "Scegli te stesso o una creatura consenziente entro 9 metri: ha vantaggio alle prove di Destrezza (Furtività).",
+      "en": ""
+     },
+     "action": {
+      "it": "Azione di Magia",
+      "en": ""
+     },
+     "uses": {
+      "it": "Illimitati (un solo bersaglio alla volta)",
+      "en": ""
+     },
+     "recovery": {
+      "it": "—",
+      "en": ""
+     },
+     "limits": {
+      "it": "La benedizione dura finché non termini un riposo lungo o finché non usi di nuovo questo privilegio.",
+      "en": ""
+     }
+    },
+    {
+     "id": "invoke-duplicity-2024",
+     "level": 3,
+     "resource": "channelDivinity",
+     "name": {
+      "it": "Invocare duplicità",
+      "en": "Invoke Duplicity"
+     },
+     "summary": {
+      "it": "Spendi un uso di Incanalare divinità per creare un'illusione visiva perfetta di te stesso in uno spazio libero che puoi vedere entro 9 metri. L'illusione è intangibile e non occupa il suo spazio; dura 1 minuto. Mentre persiste:\n- **Lanciare incantesimi:** puoi lanciare incantesimi come se ti trovassi nello spazio dell'illusione, ma usando i tuoi sensi.\n- **Distrarre:** quando tu e l'illusione siete entrambi entro 1,5 metri da una creatura che può vedere l'illusione, hai vantaggio ai tiri per colpire contro quella creatura.\n- **Muovere:** con un'azione bonus puoi spostare l'illusione fino a 9 metri, in uno spazio libero che puoi vedere entro 36 metri da te.",
+      "en": ""
+     },
+     "action": {
+      "it": "Azione bonus (creare) · Azione bonus (muovere)",
+      "en": ""
+     },
+     "uses": {
+      "it": "1 uso di Incanalare divinità",
+      "en": ""
+     },
+     "recovery": {
+      "it": "Come Incanalare divinità (1 uso con riposo breve, tutti con riposo lungo)",
+      "en": ""
+     },
+     "limits": {
+      "it": "Termina dopo 1 minuto, se la congedi (nessuna azione richiesta) o se hai la condizione incapacitato. Non richiede concentrazione.",
+      "en": ""
+     }
+    },
+    {
+     "id": "tricksters-transposition-2024",
+     "level": 6,
+     "name": {
+      "it": "Trasposizione dell'ingannatore",
+      "en": "Trickster's Transposition"
+     },
+     "summary": {
+      "it": "Ogni volta che usi l'azione bonus per creare o muovere l'illusione di Invocare duplicità, puoi teletrasportarti scambiandoti di posto con l'illusione.",
+      "en": ""
+     },
+     "action": {
+      "it": "Parte dell'azione bonus di Invocare duplicità",
+      "en": ""
+     },
+     "uses": {
+      "it": "Ogni volta che crei o muovi l'illusione",
+      "en": ""
+     },
+     "recovery": {
+      "it": "—",
+      "en": ""
+     },
+     "limits": {
+      "it": "Richiede che Invocare duplicità sia attiva o venga creata in quel momento.",
+      "en": ""
+     }
+    },
+    {
+     "id": "improved-duplicity-2024",
+     "level": 17,
+     "name": {
+      "it": "Duplicità migliorata",
+      "en": "Improved Duplicity"
+     },
+     "summary": {
+      "it": "L'illusione di Invocare duplicità diventa più potente:\n- **Distrazione condivisa:** quando tu e i tuoi alleati effettuate tiri per colpire contro una creatura entro 1,5 metri dall'illusione, i tiri per colpire hanno vantaggio.\n- **Illusione guaritrice:** quando l'illusione termina, tu o una creatura a tua scelta entro 1,5 metri da essa recupera punti ferita pari al tuo livello da chierico.",
+      "en": ""
+     },
+     "action": {
+      "it": "—",
+      "en": ""
+     },
+     "uses": {
+      "it": "Ogni uso di Invocare duplicità",
+      "en": ""
+     },
+     "recovery": {
+      "it": "—",
+      "en": ""
+     },
+     "limits": {
+      "it": "Si applica solo mentre l'illusione esiste / quando termina.",
+      "en": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "life-2024",
+   "classId": "cleric",
+   "rules": "2024",
+   "srd": true,
+   "source": "SRD 5.2.1",
+   "name": {
+    "it": "Dominio della Vita",
+    "en": "Life Domain"
+   },
+   "note": {
+    "it": "Sottoclasse completa dell'SRD 5.2.1, inclusa come seconda opzione di esempio.",
+    "en": ""
+   },
+   "domainSpells": {
+    "3": [
+     "aid",
+     "bless",
+     "cure-wounds",
+     "lesser-restoration"
+    ],
+    "5": [
+     "mass-healing-word",
+     "revivify"
+    ],
+    "7": [
+     "aura-of-life",
+     "death-ward"
+    ],
+    "9": [
+     "greater-restoration",
+     "mass-cure-wounds"
+    ]
+   },
+   "features": [
+    {
+     "id": "disciple-of-life",
+     "level": 3,
+     "name": {
+      "it": "Discepolo della vita",
+      "en": "Disciple of Life"
+     },
+     "summary": {
+      "it": "Quando un incantesimo lanciato dal chierico con uno slot incantesimo ripristina i punti ferita di una creatura, quella creatura recupera un ammontare di punti ferita aggiuntivi nel turno in cui l'incantesimo viene lanciato. I punti ferita aggiuntivi sono pari a 2 più il livello dello slot incantesimo.",
+      "en": "When a spell you cast with a spell slot restores Hit Points to a creature, that creature regains additional Hit Points on the turn you cast the spell. The additional Hit Points equal 2 plus the spell slot's level."
+     },
+     "action": {
+      "it": "—",
+      "en": ""
+     },
+     "uses": {
+      "it": "Ogni incantesimo di guarigione con slot",
+      "en": ""
+     },
+     "recovery": {
+      "it": "—",
+      "en": ""
+     },
+     "limits": {
+      "it": "Solo incantesimi lanciati con uno slot.",
+      "en": ""
+     }
+    },
+    {
+     "id": "life-spells",
+     "level": 3,
+     "name": {
+      "it": "Incantesimi del Dominio della Vita",
+      "en": "Life Domain Spells"
+     },
+     "summary": {
+      "it": "La connessione con questo dominio divino permette al chierico di avere sempre pronti alcuni incantesimi. Quando il chierico raggiunge un livello specificato nella tabella Incantesimi del Dominio della Vita, gli incantesimi lì elencati sono considerati come preparati.",
+      "en": "Your connection to this divine domain ensures you always have certain spells ready. When you reach a Cleric level specified in the Life Domain Spells table, you thereafter always have the listed spells prepared.\n\n**Life Domain Spells**\n\n| Cleric Level | Prepared Spells | \n\n| 3 | Aid, Bless, Cure Wounds, Lesser Restoration | \n| 5 | Mass Healing Word, Revivify | \n| 7 | Aura of Life, Death Ward | \n| 9 | Greater Restoration, Mass Cure Wounds |"
+     },
+     "action": {
+      "it": "—",
+      "en": ""
+     },
+     "uses": {
+      "it": "—",
+      "en": ""
+     },
+     "recovery": {
+      "it": "—",
+      "en": ""
+     },
+     "limits": {
+      "it": "3º: aiuto, benedizione, cura ferite, ristorare inferiore · 5º: parola guaritrice di massa, rinascita · 7º: aura di vita, interdizione alla morte · 9º: ristorare superiore, cura ferite di massa",
+      "en": ""
+     }
+    },
+    {
+     "id": "preserve-life",
+     "level": 3,
+     "resource": "channelDivinity",
+     "name": {
+      "it": "Preservare vita",
+      "en": "Preserve Life"
+     },
+     "summary": {
+      "it": "Come azione di Magia, il chierico brandisce il suo simbolo sacro e spende un utilizzo di Incanalare divinità per evocare un flusso di energia curativa che può ripristinare un numero di punti ferita pari a cinque volte il suo livello da chierico. Il personaggio sceglie delle creature sanguinanti entro 9 metri da sé (incluso se stesso) e divide quei punti ferita tra loro. Questo privilegio può ripristinare un ammontare di punti ferita di una creatura che la riporti a non più della metà dei suoi punti ferita massimi.",
+      "en": "As a Magic action, you present your Holy Symbol and expend a use of your Channel Divinity to evoke healing energy that can restore a number of Hit Points equal to five times your Cleric level. Choose Bloodied creatures within 30 feet of yourself (which can include you), and divide those Hit Points among them. This feature can restore a creature to no more than half its Hit Point maximum."
+     },
+     "action": {
+      "it": "Azione di Magia",
+      "en": ""
+     },
+     "uses": {
+      "it": "1 uso di Incanalare divinità",
+      "en": ""
+     },
+     "recovery": {
+      "it": "Come Incanalare divinità",
+      "en": ""
+     },
+     "limits": {
+      "it": "Solo creature sanguinanti; massimo metà dei PF massimi.",
+      "en": ""
+     }
+    },
+    {
+     "id": "blessed-healer",
+     "level": 6,
+     "name": {
+      "it": "Guaritore benedetto",
+      "en": "Blessed Healer"
+     },
+     "summary": {
+      "it": "Gli incantesimi curativi che il chierico lancia sugli altri guariscono anche il chierico stesso. Subito dopo aver lanciato un incantesimo con uno slot incantesimo che ripristina i punti ferita di una o più creature diverse da se stesso, il chierico recupera punti ferita pari a 2 più il livello dello slot incantesimo.",
+      "en": "The healing spells you cast on others heal you as well. Immediately after you cast a spell with a spell slot that restores Hit Points to one or more creatures other than yourself, you regain Hit Points equal to 2 plus the spell slot's level."
+     },
+     "action": {
+      "it": "—",
+      "en": ""
+     },
+     "uses": {
+      "it": "—",
+      "en": ""
+     },
+     "recovery": {
+      "it": "—",
+      "en": ""
+     },
+     "limits": {
+      "it": "Deve curare almeno una creatura diversa da te.",
+      "en": ""
+     }
+    },
+    {
+     "id": "supreme-healing",
+     "level": 17,
+     "name": {
+      "it": "Guarigione suprema",
+      "en": "Supreme Healing"
+     },
+     "summary": {
+      "it": "Quando il chierico sta per lanciare normalmente uno o più dadi per ripristinare i punti ferita di una creatura con un incantesimo o con Incanalare divinità, anziché tirare quei dadi per la guarigione, usa il numero più alto possibile per ogni dado. Ad esempio, invece di ripristinare 2d6 punti ferita di una creatura con un incantesimo, un chierico ne ripristina 12.",
+      "en": "When you would normally roll one or more dice to restore Hit Points to a creature with a spell or Channel Divinity, don't roll those dice for the healing; instead use the highest number possible for each die. For example, instead of restoring 2d6 Hit Points to a creature with a spell, you restore 12."
+     },
+     "action": {
+      "it": "—",
+      "en": ""
+     },
+     "uses": {
+      "it": "—",
+      "en": ""
+     },
+     "recovery": {
+      "it": "—",
+      "en": ""
+     },
+     "limits": {
+      "it": "—",
+      "en": ""
+     }
+    }
+   ]
+  }
+ ]
+}

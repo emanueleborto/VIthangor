@@ -1,0 +1,83 @@
+{
+ "vithangor": {
+  "id": "vithangor-moskar",
+  "homebrew": true,
+  "name": "Vithangor Moskar",
+  "classId": "cleric",
+  "subclassId": "trickery-2024",
+  "speciesId": "dwarf-2024",
+  "alignment": "Neutrale",
+  "level": 3,
+  "personality": "Brillante, intelligente, preparato e carismatico. Si adatta a qualsiasi ambiente e assume il ruolo che la situazione richiede: rispettoso con gli anziani, astuto con i mercanti, sicuro di sé con i guerrieri, devoto con i religiosi. Sa essere divertente, spavaldo e ironico, e si gode le proprie interpretazioni.",
+  "ideals": "Uno, nessuno e centomila: ogni persona conosce una versione diversa di lui. Ogni cosa ha una fine, e forse anche una maschera può morire senza che debba indossarne subito un'altra.",
+  "bonds": "Il culto di Noxis a Gliecia, che lo ha allontanato senza considerarlo un nemico. I poteri che il dio non gli ha tolto, e che ancora non sa spiegarsi.",
+  "flaws": "Ha indossato così tante maschere da non sapere più quale sia il suo vero volto. Mente anche solo per divertimento, e la sua fragilità emerge quando qualcuno prova a conoscerlo davvero.",
+  "backstory": "Nato sotto le montagne di Gliecia, cresciuto tra pietra, ferro e memoria.\n\nFin da giovane, Vithangor dimostrò una mente brillante e una curiosità fuori dal comune. Imparò presto a osservare le persone, a riconoscerne i desideri, le paure e le aspettative. Capì che ogni individuo mostrava un volto diverso a seconda di chi aveva davanti e che, spesso, bastava comprendere quale volto gli altri desiderassero vedere per ottenere la loro fiducia.\n\nCosì imparò ad adattarsi.\n\nCon gli anziani era rispettoso, con i mercanti astuto, con i guerrieri sicuro di sé e con i religiosi devoto. Non erano semplici bugie improvvisate: studiava ogni ambiente, imparava le regole, acquisiva conoscenze e diventava davvero competente in ogni ruolo che sceglieva di interpretare.\n\nMentire gli piaceva. Non sempre per ottenere qualcosa, non sempre per nascondere una verità. A volte lo faceva semplicemente perché era divertente, perché gli permetteva di osservare le reazioni degli altri e perché, in fondo, preferiva essere lui a decidere quale versione della realtà gli altri avrebbero conosciuto.\n\nFu proprio questa curiosità a condurlo verso Noxis, il dio della fine dei cicli.\n\nMentre molti nani di Gliecia rivolgevano le proprie preghiere a Terrak e Ignivar, Vithangor trovò interessante una divinità che non celebrava soltanto la permanenza e la costruzione, ma anche la conclusione, il cambiamento e ciò che viene lasciato indietro.\n\nSi avvicinò al culto con interesse, studiò i suoi testi, imparò i rituali e divenne presto un discepolo stimato. Era preparato, brillante e sapeva parlare della fede con una sicurezza tale da convincere chiunque della profondità della sua devozione.\n\nMa non era mai stato certo di credere davvero.\n\nCol tempo, le sue diverse interpretazioni iniziarono a contraddirsi. Le persone del santuario conoscevano un Vithangor diverso da quello che frequentava le taverne, i mercati e le strade di Gliecia. Le sue maschere erano diventate così numerose da non riuscire più a convivere senza svelarsi a vicenda.\n\nGli anziani del culto finirono per allontanarlo dal santuario. Non lo considerarono un nemico di Noxis, né un individuo malvagio. Semplicemente, pensarono che avesse trascorso troppo tempo a diventare ciò che gli altri volevano vedere, dimenticando di domandarsi chi fosse davvero.\n\nVithangor lasciò Gliecia con molte domande e poche risposte.\n\nEppure, i poteri di Noxis non lo avevano abbandonato.\n\nNon sapeva perché il dio glieli avesse concessi. Non sapeva se fosse un segno di fiducia, un invito, o qualcosa che semplicemente non riusciva ancora a comprendere.\n\nForse Noxis non pretendeva che smettesse di mentire. Forse non gli chiedeva nemmeno di trovare un unico volto da chiamare proprio.\n\nForse, per una divinità che rappresentava la fine dei cicli, anche una maschera poteva avere il diritto di terminare.\n\nOra Vithangor viaggia con la sicurezza di chi sembra sapere sempre cosa fare, con la lingua pronta a trovare una risposta e con un volto adatto a ogni occasione.\n\nMa quando gli altri smettono di guardarlo, non sempre sa quale volto lasciare.\n\n«Ho passato la vita a fingere di essere qualcuno. E adesso un dio mi ha dato il potere di essere chiunque, tranne forse me stesso.»",
+  "languages": [
+   "common",
+   "dwarvish"
+  ]
+ },
+ "scroll": {
+  "title": "VITHANGOR MOSKAR",
+  "tagline": "Nato sotto le montagne di Gliecia, cresciuto tra pietra, ferro e memoria.",
+  "chapters": [
+   {
+    "title": "Pietra, ferro e memoria",
+    "paragraphs": [
+     "Fin da giovane, Vithangor dimostrò una mente brillante e una curiosità fuori dal comune. Imparò presto a osservare le persone, a riconoscerne i desideri, le paure e le aspettative. Capì che ogni individuo mostrava un volto diverso a seconda di chi aveva davanti e che, spesso, bastava comprendere quale volto gli altri desiderassero vedere per ottenere la loro fiducia.",
+     "Così imparò ad adattarsi.",
+     "Con gli anziani era rispettoso, con i mercanti astuto, con i guerrieri sicuro di sé e con i religiosi devoto. Non erano semplici bugie improvvisate: studiava ogni ambiente, imparava le regole, acquisiva conoscenze e diventava davvero competente in ogni ruolo che sceglieva di interpretare.",
+     "Mentire gli piaceva. Non sempre per ottenere qualcosa, non sempre per nascondere una verità. A volte lo faceva semplicemente perché era divertente, perché gli permetteva di osservare le reazioni degli altri e perché, in fondo, preferiva essere lui a decidere quale versione della realtà gli altri avrebbero conosciuto."
+    ]
+   },
+   {
+    "title": "Il dio della fine dei cicli",
+    "paragraphs": [
+     "Fu proprio questa curiosità a condurlo verso Noxis, il dio della fine dei cicli.",
+     "Mentre molti nani di Gliecia rivolgevano le proprie preghiere a Terrak e Ignivar, Vithangor trovò interessante una divinità che non celebrava soltanto la permanenza e la costruzione, ma anche la conclusione, il cambiamento e ciò che viene lasciato indietro.",
+     "Si avvicinò al culto con interesse, studiò i suoi testi, imparò i rituali e divenne presto un discepolo stimato. Era preparato, brillante e sapeva parlare della fede con una sicurezza tale da convincere chiunque della profondità della sua devozione.",
+     "Ma non era mai stato certo di credere davvero."
+    ]
+   },
+   {
+    "title": "Troppe maschere",
+    "paragraphs": [
+     "Col tempo, le sue diverse interpretazioni iniziarono a contraddirsi. Le persone del santuario conoscevano un Vithangor diverso da quello che frequentava le taverne, i mercati e le strade di Gliecia. Le sue maschere erano diventate così numerose da non riuscire più a convivere senza svelarsi a vicenda.",
+     "Gli anziani del culto finirono per allontanarlo dal santuario. Non lo considerarono un nemico di Noxis, né un individuo malvagio. Semplicemente, pensarono che avesse trascorso troppo tempo a diventare ciò che gli altri volevano vedere, dimenticando di domandarsi chi fosse davvero.",
+     "Vithangor lasciò Gliecia con molte domande e poche risposte."
+    ]
+   },
+   {
+    "title": "Ciò che resta",
+    "paragraphs": [
+     "Eppure, i poteri di Noxis non lo avevano abbandonato.",
+     "Non sapeva perché il dio glieli avesse concessi. Non sapeva se fosse un segno di fiducia, un invito, o qualcosa che semplicemente non riusciva ancora a comprendere.",
+     "Forse Noxis non pretendeva che smettesse di mentire. Forse non gli chiedeva nemmeno di trovare un unico volto da chiamare proprio.",
+     "Forse, per una divinità che rappresentava la fine dei cicli, anche una maschera poteva avere il diritto di terminare."
+    ]
+   },
+   {
+    "title": "Un volto per ogni occasione",
+    "paragraphs": [
+     "Ora Vithangor viaggia con la sicurezza di chi sembra sapere sempre cosa fare, con la lingua pronta a trovare una risposta e con un volto adatto a ogni occasione.",
+     "Ma quando gli altri smettono di guardarlo, non sempre sa quale volto lasciare."
+    ]
+   }
+  ],
+  "quote": "«Ho passato la vita a fingere di essere qualcuno. E adesso un dio mi ha dato il potere di essere chiunque, tranne forse me stesso.»",
+  "epithet": "Il nano dalle mille maschere."
+ },
+ "noxis": {
+  "name": "Noxis",
+  "title": "Il Custode della Fine dei Cicli",
+  "symbol": "",
+  "domains": "Fine, passaggio, conclusione, trasformazione, prezzo del potere",
+  "philosophy": "Ogni cosa ha una fine, e ogni potere comporta un prezzo.",
+  "alignment": "",
+  "description": "Noxis non è necessariamente una divinità malvagia. Rappresenta il cambiamento, la fine dei cicli e ciò che viene lasciato indietro: la consapevolezza che ogni cosa ha una fine e che ogni potere comporta un prezzo. A Gliecia la maggior parte dei nani venera Terrak e Ignivar; il culto di Noxis è minoritario.",
+  "relationship": "Vithangor si è avvicinato al culto per curiosità più che per fede. Non sa perché Noxis gli abbia concesso i suoi poteri: un segno di fiducia, un invito, o qualcosa che non riesce ancora a comprendere. Noxis non gli assegna missioni e non gli parla: forse non gli chiede di smettere di mentire, né di trovare un unico volto. Forse, per una divinità della fine dei cicli, anche una maschera può avere il diritto di terminare.",
+  "homebrewRules": "",
+  "homebrew": true
+ }
+}
