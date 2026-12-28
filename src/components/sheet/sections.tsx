@@ -1,8 +1,8 @@
 // Sezioni della scheda. Ogni valore arriva dal motore (derive, checks, combat): la UI non calcola regole.
 import { useState } from 'react';
 import { ABILITIES, type Ability } from '../../types';
-import { CLERIC, COMBAT_ACTIONS, CONDITIONS, DAMAGE_TYPES, SKILLS, SPELL_BY_ID, SUBCLASSES, abilityName, abilityShort, languageName, skillName, subclassById } from '../../data';
-import { backgroundOf, fmt, ftToM, spellNumbers, subclassUnlockLevel } from '../../rules/engine';
+import { CLERIC, COMBAT_ACTIONS, CONDITIONS, SKILLS, SPELL_BY_ID, SUBCLASSES, abilityName, abilityShort, languageName, skillName, subclassById } from '../../data';
+import { fmt, ftToM, spellNumbers, subclassUnlockLevel } from '../../rules/engine';
 import { heal, damagePhrase, deathSave, divineSparkDice, revive, setCondition, setExhaustion, turnUndead } from '../../rules/combat';
 import { castWishWithDivineIntervention } from '../../rules/spells';
 import { miInstances } from '../../rules/magicInitiate';
@@ -18,15 +18,14 @@ import { Modal, Panel, RichText, Stepper, useD20, useDamageRoll } from '../ui';
 import { Icon, type IconName } from '../art/Icon';
 import { hasIcon } from '../art/icons';
 import { d as die } from '../../rules/dice';
-import { ResourcePips, SlotBoard, spendResource } from './actions';
+import { ResourcePips, spendResource } from './actions';
 import { LogTab, NotesTab, StoryTab } from './TabsB';
+import { TurnDesk } from './TurnDesk';
 import type { TabProps } from './Sheet';
 
-const typeIt = (t: string) => (DAMAGE_TYPES[t] ?? t).toLowerCase();
 /** «contundenti», «da veleno»: la frase del manuale senza la parola «danni». */
 const typePl = (t: string) => damagePhrase(t).slice(6);
 const ABILITY_ICON: Record<Ability, IconName> = { str: 'forza', dex: 'destrezza', con: 'costituzione', int: 'intelligenza', wis: 'saggezza', cha: 'carisma' };
-const LOG_ICON: Record<string, IconName> = { spell: 'magia', slot: 'slot', rest: 'riposobreve', feature: 'incanalare', hp: 'pf', resource: 'dadovita', condition: 'attenzione', note: 'registro' };
 const DmgIcon = ({ t, size = 18 }: { t: string; size?: number }) => (hasIcon(t) ? <Icon name={t} size={size} className={`dmg dmg-${t}`} /> : null);
 
 function BlockedNotice({ reason }: { reason: string | null }) {
@@ -36,19 +35,6 @@ function BlockedNotice({ reason }: { reason: string | null }) {
 /* ---------------- Panoramica ---------------- */
 export function OverviewSection({ c, d, set, onRest }: TabProps & { onRest: (k: 'short' | 'long') => void }) {
   const roll = useD20(c, d);
-  const damage = useDamageRoll();
-  const sc = subclassById(c.subclassId);
-  const bg = backgroundOf(c);
-  const cd = d.resources.find((r) => r.key === 'channelDivinity');
-  const skill = (id: string) => d.skills.find((s) => s.id === id)!;
-  const facts: [IconName, string, string][] = [
-    ['classe', 'Dominio', sc ? `${sc.name.it}${d.level < 3 ? ' (dal 3º livello)' : ''}` : 'Inganno dal 3º livello'],
-    ['background', 'Background', bg?.name ?? '—'],
-    ['divinita', 'Divinità', c.deity.name ? `${c.deity.name}${c.deity.title ? `, ${c.deity.title}` : ''}` : '—'],
-    ['transmutation', 'Allineamento', c.alignment],
-    ['percezione', 'Sensi', `Scurovisione ${ftToM(d.darkvisionFt)}, Percezione passiva ${d.passivePerception}`],
-    ['ca', 'Difese', [...d.defenses.resistances.map((t) => `resistenza: ${typeIt(t)}`), ...d.defenses.immunities.map((t) => `immunità: ${typeIt(t)}`), ...d.defenses.vulnerabilities.map((t) => `vulnerabilità: ${typeIt(t)}`)].join(', ') || '—'],
-  ];
   return (
     <div className="stack">
       <BlockedNotice reason={d.actionsBlocked} />
@@ -68,60 +54,7 @@ export function OverviewSection({ c, d, set, onRest }: TabProps & { onRest: (k: 
         ))}
       </div>
 
-      <div className="grid due">
-        <Panel title="Attacchi" icon="attacco">
-          <div className="righe">
-            {d.attacks.map((a) => (
-              <div key={a.key} className="riga">
-                <DmgIcon t={a.damageType} size={22} />
-                <span className="grow"><strong>{a.name}</strong><small>Danni {typePl(a.damageType)}{a.notes.length ? `. ${a.notes[0]}` : ''}</small></span>
-                <button className="btn small" disabled={!!d.actionsBlocked} onClick={() => roll(`Attacco con ${a.name}`, { kind: 'attack', ability: a.ability, bonus: a.bonus })}>Attacca {fmt(a.bonus)}</button>
-                <button className="btn small mono" disabled={!!d.actionsBlocked} onClick={() => damage(a.name, a.damage, damagePhrase(a.damageType))}>{a.damage}<span className="sr-only"> danni con {a.name}</span></button>
-              </div>
-            ))}
-            <div className="riga">
-              <Icon name="magia" size={22} className="viola" />
-              <span className="grow"><strong>Attacco con incantesimo</strong><small>CD dei tiri salvezza {d.spellDc}</small></span>
-              <button className="btn small magic" disabled={!d.canCast.ok} onClick={() => roll('Attacco con incantesimo', { kind: 'attack', ability: 'wis', bonus: d.spellAttack })}>Attacca {fmt(d.spellAttack)}</button>
-            </div>
-          </div>
-        </Panel>
-        <Panel title="Prove frequenti" icon="d20">
-          <div className="prove">
-            {['perception', 'insight', 'stealth', 'deception', 'persuasion', 'religion'].map((id) => (
-              <button key={id} className={skill(id).proficient ? 'pro' : ''} onClick={() => roll(skill(id).name, { kind: 'check', ability: skill(id).ability, skillId: id })}>
-                <span>{skill(id).name}</span><b>{fmt(skill(id).bonus)}</b>
-              </button>
-            ))}
-          </div>
-        </Panel>
-      </div>
-
-      <Panel title="Risorse principali" icon="slot">
-        <div className="row solo-telefono" style={{ marginBottom: 'var(--s4)' }}>
-          <button className="btn small grow" onClick={() => onRest('short')} disabled={d.dead}><Icon name="riposobreve" size={18} />Riposo breve</button>
-          <button className="btn small grow" onClick={() => onRest('long')} disabled={d.dead}><Icon name="riposolungo" size={18} />Riposo lungo</button>
-        </div>
-        <SlotBoard c={c} d={d} set={set} />
-        <div className="righe" style={{ marginTop: 'var(--s4)' }}>
-          {cd && <div className="riga"><Icon name="incanalare" size={22} /><span className="grow"><strong>Incanalare divinità</strong><small>1 uso con il riposo breve, tutti con il lungo</small></span><ResourcePips r={cd} set={set} /></div>}
-          <div className="riga"><Icon name="dadovita" size={22} /><span className="grow"><strong>Dadi Vita</strong><small>d{d.hitDice.die} {fmt(d.mods.con)} ciascuno, si spendono nel riposo breve</small></span><span className="mono grande">{d.hitDice.total - c.state.hitDiceSpent}/{d.hitDice.total}</span></div>
-          <button className={`riga ispira ${c.state.inspiration ? 'on' : ''}`} onClick={() => set((x) => withLog({ ...x, state: { ...x.state, inspiration: !x.state.inspiration } }, { type: 'resource', text: x.state.inspiration ? 'Ispirazione eroica usata.' : 'Ispirazione eroica ottenuta.' }))} aria-pressed={c.state.inspiration}>
-            <Icon name="ispirazione" size={22} /><span className="grow"><strong>Ispirazione eroica</strong><small>{c.state.inspiration ? 'Disponibile: tocca per usarla' : 'Tocca quando la ricevi'}</small></span>
-          </button>
-        </div>
-      </Panel>
-
-      <div className="grid due">
-        <Panel title="Ultime azioni" icon="registro">
-          {c.log.length === 0 ? <p className="muted">Nessuna azione registrata. Lanci, danni e riposi compariranno qui.</p> : (
-            <ol className="cronaca">{c.log.slice(0, 5).map((l) => <li key={l.id}><Icon name={LOG_ICON[l.type] ?? 'registro'} size={18} /><span className="grow">{l.text}</span><time className="mono">{new Date(l.ts).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}</time></li>)}</ol>
-          )}
-        </Panel>
-        <Panel title="Identità" icon="identita">
-          <dl className="fatti">{facts.map(([ic, k, v]) => <div key={k}><dt><Icon name={ic} size={18} />{k}</dt><dd>{v}</dd></div>)}</dl>
-        </Panel>
-      </div>
+      <TurnDesk c={c} d={d} set={set} onRest={onRest}/>
     </div>
   );
 }
@@ -222,7 +155,24 @@ function DeathSaves({ success, fail }: { success: number; fail: number }) {
   return <div className="row ts-morte-tutti">{row(success, 'Successi', 'spunta', 'ok')}{row(fail, 'Fallimenti', 'teschio', 'ko')}</div>;
 }
 
-export function CombatSection({ c, d, set }: TabProps) {
+export function ConditionsPanel({c,d,set}:TabProps){
+  return (
+      <Panel title="Condizioni" icon="attenzione" actions={<div className="row"><span className="muted">Indebolimento</span><Stepper value={c.state.exhaustion} min={0} max={6} label="Indebolimento" onChange={(v) => set((x) => setExhaustion(x, v))} /></div>}>
+        <div className="condizioni">
+          {CONDITIONS.filter((k) => !k.levels).map((k) => {
+            const on = c.state.conditions.includes(k.id);
+            return <button key={k.id} className={on ? 'on' : ''} aria-pressed={on} onClick={() => set((x) => setCondition(x, k.id, !on))}>{hasIcon(k.id) && <Icon name={k.id} size={26} />}<span>{k.it}</span></button>;
+          })}
+        </div>
+        {[...d.conditions, ...(c.state.exhaustion ? ['exhaustion'] : [])].map((id) => {
+          const k = CONDITIONS.find((x) => x.id === id);
+          return k ? <div key={id} className="alert warn cond-testo">{hasIcon(id) && <Icon name={id} size={28} />}<div><strong>{k.it}</strong>{id === 'exhaustion' ? ` (livello ${c.state.exhaustion}: −${d.exhaustion.d20Penalty} alle prove con d20, −${ftToM(5 * c.state.exhaustion)} di velocità)` : ''}<RichText text={k.text.it} /></div></div> : null;
+        })}
+      </Panel>
+  );
+}
+
+export function CombatSection({ c, d, set, emergency=false }: TabProps & {emergency?:boolean}) {
   const roll = useD20(c, d);
   const damage = useDamageRoll();
   const { toast } = useStore();
@@ -257,6 +207,7 @@ export function CombatSection({ c, d, set }: TabProps) {
           <button className="btn" onClick={() => set((x) => revive(x, { hp: 1 }))}>Riporta in vita con 1 PF</button>
         </Panel>
       )}
+      {!emergency && <>
       <Panel title="Attacchi e danni" icon="attacco">
         <div className="scroll-x">
           <table className="tbl attacchi">
@@ -304,18 +255,8 @@ export function CombatSection({ c, d, set }: TabProps) {
         </div>
       </Panel>
 
-      <Panel title="Condizioni" icon="attenzione" actions={<div className="row"><span className="muted">Indebolimento</span><Stepper value={c.state.exhaustion} min={0} max={6} label="Indebolimento" onChange={(v) => set((x) => setExhaustion(x, v))} /></div>}>
-        <div className="condizioni">
-          {CONDITIONS.filter((k) => !k.levels).map((k) => {
-            const on = c.state.conditions.includes(k.id);
-            return <button key={k.id} className={on ? 'on' : ''} aria-pressed={on} onClick={() => set((x) => setCondition(x, k.id, !on))}>{hasIcon(k.id) && <Icon name={k.id} size={26} />}<span>{k.it}</span></button>;
-          })}
-        </div>
-        {[...d.conditions, ...(c.state.exhaustion ? ['exhaustion'] : [])].map((id) => {
-          const k = CONDITIONS.find((x) => x.id === id);
-          return k ? <div key={id} className="alert warn cond-testo">{hasIcon(id) && <Icon name={id} size={28} />}<div><strong>{k.it}</strong>{id === 'exhaustion' ? ` (livello ${c.state.exhaustion}: −${d.exhaustion.d20Penalty} alle prove con d20, −${ftToM(5 * c.state.exhaustion)} di velocità)` : ''}<RichText text={k.text.it} /></div></div> : null;
-        })}
-      </Panel>
+      <ConditionsPanel c={c} d={d} set={set}/>
+      </>}
       <Modal open={!!act} onClose={() => setOpen(null)} title={act?.it ?? ''} wide>{act && <RichText text={act.text.it} />}</Modal>
     </div>
   );

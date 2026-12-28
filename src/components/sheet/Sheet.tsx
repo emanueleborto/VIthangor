@@ -1,5 +1,3 @@
-// Scheda di gioco. Tre zone: la colonna delle sezioni, il palco con la figura e le statistiche vitali, il contenuto.
-// Sotto i 1180 px il palco si riduce alle statistiche (la figura resta in Panoramica); sul telefono le sezioni vanno in basso.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../../state/store';
 import { derive, fmt, ftToM, type Derived } from '../../rules/engine';
@@ -7,7 +5,7 @@ import { applyLongRest, applyShortRest, longRestPlan, shortRestPlan, withLog } f
 import { chooseTempHp, DAMAGE_TYPES, heal, offerTempHp, takeDamage } from '../../rules/combat';
 import { CONDITIONS, speciesById, subclassById } from '../../data';
 import { type Character } from '../../types';
-import { SECTIONS, formatRoute, type SectionId } from '../../state/router';
+import { SECTIONS, type SectionId } from '../../state/router';
 import { Modal, useD20, useExport } from '../ui';
 import { d as die } from '../../rules/dice';
 import { Icon, type IconName, type RelicName } from '../art/Icon';
@@ -32,7 +30,7 @@ const SECTION_INFO: Record<SectionId, { icon: IconName; relic: RelicName | null;
   risorse: { icon: 'riposi', relic: 'fuoco', help: 'Riposi, Dadi Vita, Incanalare divinità e privilegi.' },
   storia: { icon: 'storia', relic: 'tomo', help: 'Aspetto, personalità, divinità e note.' },
 };
-const PRIMARY: SectionId[] = ['panoramica', 'combattimento', 'magia', 'risorse'];
+
 
 /** Scelta sui PF temporanei: mai sommati, mai sostituiti senza consenso. */
 export function TempHpChoice({ c, amount, set, onClose }: { c: Character; amount: number; set: SetFn; onClose: () => void }) {
@@ -233,47 +231,37 @@ export function Sheet({ section }: { section: SectionId }) {
   const d = useMemo(() => derive(c), [c]);
   const [rest, setRest] = useState<'short' | 'long' | null>(null);
   const [levelUp, setLevelUp] = useState(false);
-  const [more, setMore] = useState(false);
+  useEffect(()=>{window.scrollTo(0,0);},[section]);
   const ex = useExport();
   const sc = subclassById(c.subclassId);
   const props: TabProps = { c, d, set: update };
-  const href = (s: SectionId) => formatRoute({ name: 'sheet', id: c.id, section: s });
   const label = SECTIONS.find((s) => s.id === section)!.label;
   const info = SECTION_INFO[section];
   return (
     <div className={`sheet-layout in-${section}`}>
-      <aside className="sidebar" aria-label="Sezioni della scheda">
-        <nav className="side-nav">
-          {SECTIONS.map((s) => <a key={s.id} href={href(s.id)} aria-current={s.id === section ? 'page' : undefined}><Icon name={SECTION_INFO[s.id].icon} size={26} /><span>{s.label}</span></a>)}
-        </nav>
-        <div className="side-actions">
-          <button onClick={() => setLevelUp(true)}><Icon name="livello" size={20} /><span>Progressione</span></button>
-          <button onClick={() => ex.exportJson(c)}><Icon name="scarica" size={20} /><span>JSON<span className="sr-only">: esporta il personaggio</span></span></button>
-          <button onClick={ex.print}><Icon name="stampa" size={20} /><span>Stampa</span></button>
-        </div>
-      </aside>
-
       <div className="palco">
         <div className="scena-palco">
           <Woodcut />
           <div className="side-id">
             <span className="origin">Gliecia · Noxis</span><span className="name">{c.name}</span>
-            <span className="cls">Chierico {d.level}{sc && d.level >= 3 ? `, ${sc.name.it}` : ''}. {speciesById(c.speciesId).name.it}.</span>
+            <span className="cls">Chierico {d.level} · {speciesById(c.speciesId).name.it}{sc && d.level >= 3 ? ` · ${sc.name.it}` : ''}</span>
             <button className="btn small sali-mobile" onClick={() => setLevelUp(true)}><Icon name="livello" size={16} />Progressione</button>
           </div>
         </div>
         <Vitals {...props} onRest={setRest} />
+        <div className="desk-tools">
+          <button onClick={()=>ex.exportJson(c)}><Icon name="scarica" size={16}/>Esporta JSON</button>
+          <button onClick={ex.print}><Icon name="stampa" size={16}/>Stampa</button>
+        </div>
       </div>
 
       <main className="sheet-main">
-        <div className={`section-head ${info.relic ? 'con-oggetto' : ''}`}>
+        {section!=='panoramica' && <div className="section-head">
           <div className="grow">
-            <div className="rubrica">Capitolo {['I','II','III','IV','V','VI','VII','VIII'][SECTIONS.findIndex(s=>s.id===section)]}</div>
-            <h1>{label}</h1>
+            <h1>{section==='magia'?'Grimorio':section==='storia'?'Diario':label}</h1>
             <p>{info.help}</p>
           </div>
-
-        </div>
+        </div>}
         {d.warnings.length > 0 && section === 'panoramica' && (
           <div className="alert warn" style={{ marginBottom: 'var(--s4)' }}><ul style={{ margin: 0 }}>{d.warnings.map((w) => <li key={w}>{w}</li>)}</ul></div>
         )}
@@ -286,17 +274,6 @@ export function Sheet({ section }: { section: SectionId }) {
         {section === 'risorse' && <ResourcesSection {...props} onRest={setRest} />}
         {section === 'storia' && <StorySection {...props} />}
       </main>
-
-      <nav className="bottom-nav no-print" aria-label="Sezioni principali">
-        {PRIMARY.map((s) => <a key={s} href={href(s)} aria-current={s === section ? 'page' : undefined}><Icon name={SECTION_INFO[s].icon} size={24} />{s === 'combattimento' ? 'Combatti' : SECTIONS.find((x) => x.id === s)!.label}</a>)}
-        <button aria-expanded={more} aria-current={!PRIMARY.includes(section) ? 'page' : undefined} onClick={() => setMore(!more)}><Icon name={more ? 'chiudi' : 'altro'} size={24} />Altro</button>
-      </nav>
-      {more && (
-        <nav className="more-menu" aria-label="Altre sezioni" onClick={() => setMore(false)}>
-          {SECTIONS.filter((s) => !PRIMARY.includes(s.id)).map((s) => <a key={s.id} href={href(s.id)} aria-current={s.id === section ? 'page' : undefined}><Icon name={SECTION_INFO[s.id].icon} size={24} />{s.label}</a>)}
-          <button onClick={() => ex.exportJson(c)}><Icon name="scarica" size={24} />Esporta JSON</button>
-        </nav>
-      )}
 
       {rest && <RestDialog kind={rest} {...props} onClose={() => setRest(null)} />}
       {levelUp && <Progression c={c} set={update} onClose={() => setLevelUp(false)} />}

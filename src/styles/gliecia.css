@@ -97,16 +97,6 @@ body{background:var(--bg)}
 .side-id .name{font-size:clamp(2rem,2.7vw,2.7rem);line-height:1;color:var(--text)}
 .side-id .cls{color:var(--text-muted);line-height:1.32}
 .origin{color:var(--action);font-size:.64rem}
-@keyframes breathe{0%,100%{transform:translateY(0)}45%,56%{transform:translateY(-1.5px)}}
-@keyframes settle{0%,100%{transform:translateY(0)}55%{transform:translateY(.7px)}}
-@keyframes blink{0%,62%,66%,100%{opacity:1}63%,65%{opacity:0}}
-@keyframes mantle{0%,100%{transform:skewX(0deg)}50%{transform:skewX(-4deg)}}
-@media (prefers-reduced-motion:no-preference){
-  :root:not([data-motion=reduced]) .dwarf .breath{animation:breathe 3.4s steps(3) infinite}
-  :root:not([data-motion=reduced]) .dwarf .head{animation:settle 3.4s steps(2) infinite}
-  :root:not([data-motion=reduced]) .dwarf .eyes{animation:blink 4.9s steps(1) infinite}
-  :root:not([data-motion=reduced]) .dwarf .cloak{transform-origin:40px 30px;animation:mantle 4s steps(4) infinite}
-}
 @media(min-width:1181px){
  .palco{height:calc(100dvh - var(--bar-h));background:var(--surface-sunken)}
  .vitals{flex:1 0 auto;align-content:start}

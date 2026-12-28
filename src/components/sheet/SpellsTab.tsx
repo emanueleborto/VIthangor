@@ -17,7 +17,7 @@ import { Icon } from '../art/Icon';
 import { hasIcon } from '../art/icons';
 import type { SetFn, TabProps } from './Sheet';
 
-function CastDialog({ s, c, d, set, onClose, miKey }: { s: SpellData; c: Character; d: Derived; set: SetFn; onClose: () => void; miKey?: string }) {
+export function CastDialog({ s, c, d, set, onClose, miKey }: { s: SpellData; c: Character; d: Derived; set: SetFn; onClose: () => void; miKey?: string }) {
   const { toast } = useStore();
   const ctx = miKey ? { mi: miKey } : {};
   const mi = miKey ? d.magicInitiate.find((m) => m.key === miKey) : undefined;

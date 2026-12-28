@@ -11,6 +11,10 @@ import { Icon, Logo } from './components/art/Icon';
 import { SceneContext, useSettingArt, SceneSwitch } from './components/Woodcut';
 import { DATA_VERSION } from './data';
 
+const destinations=[
+  ['panoramica','Gioco','panoramica'], ['magia','Grimorio','magia'],
+  ['inventario','Inventario','equipaggiamento'], ['storia','Diario','storia'],
+] as const;
 function TopBar({ route }: { route: Route }) {
   const { saved, load } = useStore();
   const cur = (n: Route['name'][]) => (n.includes(route.name) ? 'page' : undefined);
@@ -22,7 +26,9 @@ function TopBar({ route }: { route: Route }) {
         <span className="brand-name">Vithangor</span>
       </a>
       <nav className="topnav" aria-label="Navigazione principale">
-        <a href="#/" aria-current={cur(['sheet'])}><Icon name="panoramica" size={18} /><span>Scheda</span></a>
+        {destinations.map(([section,label,icon])=><a key={section} href={formatRoute({name:'sheet',id:'vithangor',section})}
+          aria-current={route.name==='sheet' && (route.section===section || (section==='panoramica' && !destinations.some(([id])=>route.section===id)))?'page':undefined}>
+          <Icon name={icon} size={19}/><span>{label}</span></a>)}
         <a href="#/impostazioni" aria-current={cur(['settings'])}><Icon name="regola" size={18} /><span>Impostazioni</span></a>
       </nav>
       <span className="spacer" /><SceneSwitch />

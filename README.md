@@ -8,6 +8,10 @@ Scheda personale per il nano di Gliecia, chierico di Noxis del Dominio dell’In
 
 ## Al tavolo
 
+[Apri la scheda](https://emanueleborto.github.io/VIthangor/) · [Flusso di lavoro](docs/WORKFLOW.md)
+
+**Gioco** riunisce tiri, attacchi, punti ferita, riposi e magie pronte. Seleziona una magia per leggerla e confermare il lancio. Usa **Tutte le 18** per espandere le abilità senza cambiare pagina.
+
 La scheda si apre direttamente al livello 1. In **Progressione** seleziona un livello da 1 a 20, controlla l’anteprima e conferma. Puoi saltare direttamente al livello della campagna.
 
 | Livello | Scelta |
@@ -22,9 +26,9 @@ La scheda si apre direttamente al livello 1. In **Progressione** seleziona un li
 | 19 | Dono del Fato, SAG 21 |
 | 20 | Intervento divino superiore |
 
-In **Magia** puoi cambiare i preparati giornalieri. Applicare la progressione ripristina le liste consigliate. Il cambio di livello conserva le ferite, i consumi entro i nuovi limiti, l’inventario e le note. A zero PF il personaggio resta a zero.
+In **Grimorio** puoi cambiare i preparati giornalieri. Applicare la progressione ripristina le liste consigliate. Il cambio di livello conserva le ferite, i consumi entro i nuovi limiti, l’inventario e le note. A zero PF il personaggio resta a zero.
 
-In **Risorse** trovi il duplicato, i riposi e il Dono del Fato. Gestisci al tavolo la distanza, il tempo trascorso e gli effetti sugli altri personaggi. Dopo aver subito danni in concentrazione puoi tirare il TS e scegliere se mantenerla dopo eventuali modificatori.
+In **Gioco → Risorse e privilegi** trovi il duplicato, i riposi e il Dono del Fato. Gestisci al tavolo la distanza, il tempo trascorso e gli effetti sugli altri personaggi. Dopo aver subito danni in concentrazione puoi tirare il TS e scegliere se mantenerla dopo eventuali modificatori.
 
 ## Salvataggi
 

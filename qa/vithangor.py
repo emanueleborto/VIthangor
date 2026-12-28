@@ -4,20 +4,35 @@ from playwright.sync_api import sync_playwright
 
 url = os.getenv('APP_URL','http://127.0.0.1:4173/')
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
-    for width in (1400, 390):
+    browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'), args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+    for width in (1440, 390):
         page = browser.new_page(viewport={'width':width,'height':880})
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
-        page.set_default_timeout(7000)
+        page.set_default_timeout(25000)
         page.goto(url+'#/archivio')
         page.locator(".dwarf").wait_for()
-        assert page.locator(".dwarf").evaluate("el=>el.getAnimations({subtree:true}).length") == 4
+        page.locator('.dwarf[data-mode=rig]').wait_for()
+        fx=page.locator('.dwarf canvas').last
+        frame=fx.evaluate("el=>el.toDataURL()")
+        page.wait_for_timeout(300)
+        assert frame!=fx.evaluate("el=>el.toDataURL()")
         page.emulate_media(reduced_motion="reduce")
-        assert page.locator(".dwarf").evaluate("el=>el.getAnimations({subtree:true}).length") == 0
+        page.wait_for_timeout(300)
+        frame=fx.evaluate("el=>el.toDataURL()")
+        page.wait_for_timeout(260)
+        assert frame==fx.evaluate("el=>el.toDataURL()")
+        page.get_by_role('button',name='Condizioni',exact=True).click()
+        page.locator('.modal').wait_for()
+        page.keyboard.press('Escape')
+        page.get_by_role('button',name='Lancia Scudo',exact=True).click()
+        page.locator('.modal footer .primary').click()
+        page.locator('.last-event').filter(has_text='Scudo').wait_for()
+        page.locator('.last-event button').click()
+        assert page.evaluate('document.documentElement.scrollWidth')==width
         page.get_by_role("button",name="Noxis",exact=True).click()
         assert page.locator("html").get_attribute("data-scene")=="noxis"
-        assert page.locator(".dwarf").bounding_box()["height"] <= 232
+        assert page.locator(".dwarf").bounding_box()["height"] > 145
         page.locator('button:visible').filter(has_text='Progressione').first.click()
         page.locator('select:visible').last.select_option('20')
         page.get_by_text('Applica livello 20').click()

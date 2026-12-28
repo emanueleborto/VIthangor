@@ -10,8 +10,8 @@ La scheda usa un unico personaggio animato. Gliecia e Noxis cambiano solo lo sfo
 
 ## Noxis
 
-![Scheda con il santuario di Noxis](noxis-1440.png)
+![Scheda con i colori di Noxis](noxis-1440.png)
 
 [Telefono](noxis-390.png) · [Tablet](noxis-768.png)
 
-Il [personaggio](../../src/components/Vithangor.tsx) è disegnato su una griglia di 80 × 88 unità. Respiro, occhi e mantello si muovono separatamente. Piedi e ombra restano fermi. La clessidra sullo scudo richiama la fine dei cicli.
+Il [personaggio](../../src/components/Vithangor.tsx) indossa un copricapo bordeaux e un poncho ricamato con la clessidra di Noxis. La [scena WebGL](../../src/components/figure/gliecia.ts) anima respiro, occhi, mani, piuma e frange mantenendo gli stivali a terra. Lo sguardo segue il puntatore. Tocca la figura per evocare la luce sul palmo. Danni, cure e magie hanno reazioni dedicate. Senza WebGL rimane la figura ferma con gli effetti di luce.

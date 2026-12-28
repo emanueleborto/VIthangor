@@ -42,6 +42,7 @@ export function Modal({ open, onClose, title, children, wide, footer, art }: { o
     if (!open) return;
     const back = document.activeElement as HTMLElement | null;
     const k = (e: KeyboardEvent) => {
+      if (ref.current !== Array.from(document.querySelectorAll('[role="dialog"]')).at(-1)) return;
       if (e.key === 'Escape') onClose();
       if (e.key === 'Tab' && ref.current) {
         // il focus resta dentro la finestra
