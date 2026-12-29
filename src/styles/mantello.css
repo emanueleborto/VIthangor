@@ -25,12 +25,15 @@
 :is(.panel,.plate,.btn,.stat,.modal,.prove button,.slot-lvl,.mi-card,.free-cast)::after{
   clip-path:polygon(0 5px,5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px))
 }
-.effigy{position:relative;min-height:0;overflow:hidden}
+.effigy{container-type:size;position:relative;min-height:0;overflow:hidden}
 .effigy .stage,.still,.still img{width:100%;height:100%}
 .still,.swap{position:absolute;color:#ffdea4}
-.still{inset:0;padding:0;border:0;background:#160e12}
-.still img{object-fit:cover;object-position:88% 18%}
-.still span{position:absolute;inset:auto 0 0;padding:45px 8px 14px;background:linear-gradient(transparent,#14090af5);font:600 1.24rem var(--font-display)}
+.still{inset:0;padding:0;border:0;overflow:hidden;background:#ffe1c1}
+.still img{position:absolute;inset:0;width:233%;max-width:none;object-fit:cover;object-position:22% top}
+@container (aspect-ratio > 5/4){
+ .still + .swap{inset:auto 5px 5px auto}
+ .still img{width:100%;object-fit:contain;object-position:center}
+}
 .swap{top:10px;left:10px;z-index:4;border:1px solid #e8bb7e99;background:#190e13db;padding:6px 11px;font-size:.78rem}
 .still:focus-visible{outline-offset:-4px}
 .folios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -43,7 +46,6 @@
 .cinema .row{justify-content:center;flex-wrap:wrap}
 @media(max-width:760px){
  .folios{grid-template-columns:1fr}
- .still span{font-size:1rem;padding-bottom:7px}
  .swap{top:4px;left:4px;padding:4px 7px}
 }
 @media(prefers-reduced-motion:no-preference){

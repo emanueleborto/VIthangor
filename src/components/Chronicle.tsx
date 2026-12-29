@@ -1,5 +1,5 @@
-import { useContext, useState } from 'react';
-import { SceneContext, Woodcut } from './Woodcut';
+import { useState } from 'react';
+import { Woodcut } from './Woodcut';
 import { Modal } from './ui';
 
 const works = [
@@ -14,18 +14,17 @@ const asset = (file:string) => (import.meta.env.MODE === 'branch' ? './public/' 
 const preference = 'vithangor:ritratto';
 
 export function Chronicle({ journal = false }) {
-  const {scene} = useContext(SceneContext)!;
   const [selected, select] = useState<number|null>(null);
   const [sprite, setSprite] = useState(()=>{
     try { return !journal && localStorage.getItem(preference)==='sprite'; } catch { return false; }
   });
   const [failed, fail] = useState(false);
   const current = selected===null ? null : works[selected];
-  const index = scene==='gliecia'?0:1;
+  const study = works.findIndex(work => work.poster === 'studio');
   function show(i:number) { fail(false); select(i); }
   function toggle() {
     setSprite(!sprite);
-    try { localStorage.setItem(preference,sprite?'film':'sprite'); } catch { /* Solo per questa sessione */ }
+    try { localStorage.setItem(preference,sprite?'studio':'sprite'); } catch { /* Solo per questa sessione */ }
   }
   return <>
     {journal ? <section className="folios" aria-label="Filmati e bozzetti">
@@ -34,9 +33,8 @@ export function Chronicle({ journal = false }) {
         <small>{work.label}</small>{work.title}
       </button>)}
     </section> : <div className="effigy">
-      {sprite ? <Woodcut/> : <button className="still" onClick={()=>show(index)} aria-label={'Guarda '+works[index].title}>
-        <img key={scene} src={asset(works[index].poster==='gliecia'?'gliecia.webp':'maschere.webp')} alt=""/>
-        <span>▶ &nbsp; {works[index].title}</span>
+      {sprite ? <Woodcut/> : <button className="still" onClick={()=>show(study)} aria-label="Apri lo studio completo di Vithangor">
+        <img src={asset('studio.webp')} alt="Studio di Vithangor con mantello cremisi e cappello piumato"/>
       </button>}
       <button className="swap" onClick={toggle}>{sprite?'Ritratto':'Pixel art'}</button>
     </div>}
