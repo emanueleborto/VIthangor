@@ -1,3 +1,4 @@
+import { Chronicle } from '../Chronicle';
 // Sezioni della scheda. Ogni valore arriva dal motore (derive, checks, combat): la UI non calcola regole.
 import { useState } from 'react';
 import { ABILITIES, type Ability } from '../../types';
@@ -423,6 +424,7 @@ export function StorySection({ c, d, set }: TabProps) {
   const isVithangor = c.backstory.trim().startsWith(SCROLL.tagline);
   return (
     <div className="stack">
+      <Chronicle journal />
       {isVithangor && (
         <details className="panel narrative cronaca-lunga" open>
           <summary><span>Cronaca di {c.name}</span></summary>

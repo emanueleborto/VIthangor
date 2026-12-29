@@ -11,7 +11,7 @@ import { d as die } from '../../rules/dice';
 import { Icon, type IconName, type RelicName } from '../art/Icon';
 import { hasIcon } from '../art/icons';
 import { Die } from '../dice/Die';
-import { Woodcut } from '../Woodcut';
+import { Chronicle } from '../Chronicle';
 import { Progression } from './Progression';
 import { CombatSection, AbilitiesSection, OverviewSection, ProficienciesSection, ResourcesSection, StorySection } from './sections';
 import { SpellsTab } from './SpellsTab';
@@ -241,7 +241,7 @@ export function Sheet({ section }: { section: SectionId }) {
     <div className={`sheet-layout in-${section}`}>
       <div className="palco">
         <div className="scena-palco">
-          <Woodcut />
+          <Chronicle key={section} />
           <div className="side-id">
             <span className="origin">Gliecia · Noxis</span><span className="name">{c.name}</span>
             <span className="cls">Chierico {d.level} · {speciesById(c.speciesId).name.it}{sc && d.level >= 3 ? ` · ${sc.name.it}` : ''}</span>
