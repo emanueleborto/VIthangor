@@ -12,7 +12,8 @@
     "preview": "vite preview --port 4173",
     "e2e": "python3 qa/vithangor.py",
     "audit:ui": "python3 qa/audit-ui.py",
-    "audit:a11y": "python3 qa/audit-axe.py"
+    "audit:a11y": "python3 qa/audit-axe.py",
+    "build:branch": "vite build --mode branch"
   },
   "dependencies": {
     "@fontsource/almendra": "^6.0.0",

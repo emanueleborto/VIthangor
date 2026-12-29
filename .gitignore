@@ -25,3 +25,4 @@ dist-ssr
 .superpowers/
 
 lab*.html
+/web/index.html

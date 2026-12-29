@@ -10,7 +10,7 @@ const works = [
   { title: 'Il mantello cremisi', poster: 'studio', film: '', label: 'Tavola illustrata',
     text: 'La piuma si vede da mezzo miglio. Tutti ricordano il cappello. Quasi nessuno ricorda il mio viso.' },
 ];
-const asset = (file:string) => import.meta.env.BASE_URL+'storia/'+file;
+const asset = (file:string) => (import.meta.env.MODE === 'branch' ? './public/' : import.meta.env.BASE_URL)+'storia/'+file;
 const preference = 'vithangor:ritratto';
 
 export function Chronicle({ journal = false }) {

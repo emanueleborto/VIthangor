@@ -45,3 +45,10 @@ La progressione è definita in `src/state/vithangor.ts`. I dati di gioco sono in
 Quest'opera include materiale tratto dal System Reference Document 5.2.1 (“SRD 5.2.1”) di Wizards of the Coast LLC, disponibile all'indirizzo https://www.dndbeyond.com/srd. L'SRD 5.2.1 è concesso in licenza ai sensi della [Creative Commons Attribuzione 4.0 Internazionale](https://creativecommons.org/licenses/by/4.0/legalcode.it).
 
 Dungeons & Dragons è un marchio di Wizards of the Coast LLC. Questo progetto non è affiliato né approvato da Wizards of the Coast.
+
+### Pubblicazione dalla radice di main
+
+Se GitHub Pages pubblica direttamente il ramo, usa i file compilati in `web/`.
+Dopo modifiche alla scheda esegui `npm run build:branch` e includi
+`web/scheda.js` e `web/scheda.css` nel commit. Per lo sviluppo e per il
+workflow Actions, `npm run dev` e `npm run build` usano sempre i sorgenti.
