@@ -27,3 +27,6 @@ export function rollDice(expr: string): { total: number; detail: string; dice: D
   }
   return { total, detail: det.join(' '), dice };
 }
+
+/** Colpo critico: raddoppiano i dadi, non i modificatori. «1d6-1» diventa «2d6-1». */
+export const criticalDice = (expr: string) => expr.replace(/(\d*)d(\d+)/g, (_, n: string, s: string) => `${Number(n || 1) * 2}d${s}`);

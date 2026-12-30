@@ -27,12 +27,12 @@ export function Recovery() {
         </div>
         <section className="panel stack">
           <div>
-            <h3>1. Conserva i dati originali</h3>
+            <h2>1. Conserva i dati originali</h2>
             <p className="muted">Scarica il file così com'è. Potrai farlo riparare o recuperare i dati a mano.</p>
             <button className="btn" onClick={download}>Scarica i dati originali</button>
           </div>
           <div>
-            <h3>2. Scegli come ripartire</h3>
+            <h2>2. Scegli come ripartire</h2>
             <div className="row">
               <button className="btn primary" disabled={!load.hasBackup} onClick={() => { if (resolveCorrupt('backup')) toast('Ultima copia buona ripristinata.', 'good'); }}>Ripristina l'ultima copia buona</button>
               <button className="btn danger" onClick={() => setConfirmEmpty(true)}>Riparti dal livello 1</button>

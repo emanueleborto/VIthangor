@@ -2,17 +2,21 @@
 
 Scheda personale per il nano di Gliecia, chierico di Noxis del Dominio dell’Inganno. Regole D&D 2024.
 
-![Vithangor a figura intera](docs/gliecia/vithangor.gif)
+![La pagina iniziale](docs/interfaccia/home.webp)
 
-[Vithangor animato a figura intera · anteprime desktop e mobile](docs/gliecia/README.md)
+[Apri la scheda](https://emanueleborto.github.io/VIthangor/). Per chi sviluppa: [flusso di lavoro](docs/WORKFLOW.md) e [progetto dell'interfaccia](docs/superpowers/specs/2026-12-30-interfaccia-inchiostro-design.md).
 
-## Al tavolo
+## Le pagine
 
-[Apri la scheda](https://emanueleborto.github.io/VIthangor/) · [Flusso di lavoro](docs/WORKFLOW.md)
+La pagina iniziale presenta Vithangor a figura intera: tocca un dettaglio del costume per leggerne la storia. Sotto ci sono le quattro sezioni.
 
-**Gioco** riunisce tiri, attacchi, punti ferita, riposi e magie pronte. Seleziona una magia per leggerla e confermare il lancio. Usa **Tutte le 18** per espandere le abilità senza cambiare pagina.
+**Gioco** riunisce tiri, attacchi, punti ferita, riposi e magie pronte. Il bozzetto in alto cambia con la partita: danni, cure, magie, tiri critici e 0 PF hanno il loro disegno.
 
-La scheda si apre direttamente al livello 1. In **Progressione** seleziona un livello da 1 a 20, controlla l’anteprima e conferma. Puoi saltare direttamente al livello della campagna.
+**Background** è l'unica sezione con i video: le 14 tavole che prendono colore, i due filmati interi con l'audio e la cronaca.
+
+Prima di un tiro scegli **Vantaggio** o **Svantaggio**: vale per un solo d20, poi torna Normale. Con un 20 naturale il pulsante dei danni diventa **Critico** e raddoppia i dadi.
+
+La scheda parte dal livello 1. In **Aumenta livello** scegli un livello da 1 a 20, controlla l'anteprima e conferma. Puoi saltare direttamente al livello della campagna.
 
 | Livello | Scelta |
 | --- | --- |
@@ -28,7 +32,7 @@ La scheda si apre direttamente al livello 1. In **Progressione** seleziona un li
 
 In **Grimorio** puoi cambiare i preparati giornalieri. Applicare la progressione ripristina le liste consigliate. Il cambio di livello conserva le ferite, i consumi entro i nuovi limiti, l’inventario e le note. A zero PF il personaggio resta a zero.
 
-In **Gioco → Risorse e privilegi** trovi il duplicato, i riposi e il Dono del Fato. Gestisci al tavolo la distanza, il tempo trascorso e gli effetti sugli altri personaggi. Dopo aver subito danni in concentrazione puoi tirare il TS e scegliere se mantenerla dopo eventuali modificatori.
+In **Gioco → Risorse** trovi il duplicato, i riposi e il Dono del Fato. Gestisci al tavolo la distanza, il tempo trascorso e gli effetti sugli altri personaggi. Dopo aver subito danni in concentrazione puoi tirare il TS e scegliere se mantenerla dopo eventuali modificatori.
 
 ## Salvataggi
 
@@ -36,9 +40,11 @@ La scheda usa la chiave locale `vithangor:scheda:v1`. I vecchi salvataggi dell�
 
 ## Sviluppo
 
-Usa Node 22.12+ e npm. Installa con `npm ci`, avvia con `npm run dev`. Esegui `npm test`, `npm run lint` e `npm run build`. Per la prova su due dimensioni dello schermo, avvia `npm run preview` e lancia `npm run e2e` con Python e Playwright per Chromium. Le altre prove storiche in qa/ si riferiscono alla versione con archivio.
+Usa Node 22.12+ e npm. Installa con `npm ci`, avvia con `npm run dev`. Esegui `npm test`, `npm run lint` e `npm run build`. Per la prova nel browser avvia `npm run preview -- --port 4173` e lancia `npm run e2e`; le istruzioni per Playwright sono in `qa/vithangor.mjs`. Gli altri script in `qa/` riguardano le versioni precedenti.
 
-La progressione è definita in `src/state/vithangor.ts`. I dati di gioco sono in `src/data`, i calcoli in `src/rules`. Le pagine storiche di creazione e archivio non sono raggiungibili dall’app.
+I filmati in `public/film` si rigenerano con `arte-film/taglia.sh`, a partire dai video originali. I disegni in `public/inchiostro` si rigenerano con `arte-film/inchiostro.py`, da storyboard e tavola del costume. Le regole che scelgono il disegno sono in `src/ink`.
+
+La progressione è definita in `src/state/vithangor.ts`. I dati di gioco sono in `src/data`, i calcoli in `src/rules`.
 
 ## Licenza dei contenuti
 

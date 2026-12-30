@@ -15,21 +15,21 @@ export function SettingsPage({ settings, onChange }: { settings: Settings; onCha
       <div className="page-head"><div><h1>Impostazioni</h1><p className="lead">Valgono per questo dispositivo.</p></div></div>
       <div className="stack">
         <section className="panel">
-          <h3>Tema</h3>
-          <p className="muted">Ossidiana è il tema della scheda. Avorio è più chiaro, utile con molta luce.</p>
-          <div className="seg" role="group" aria-label="Tema">{opt('theme', 'obsidian', 'Ossidiana')}{opt('theme', 'ivory', 'Avorio')}</div>
+          <h2>Tema</h2>
+          <p className="muted">Bianco come il foglio dei bozzetti. Nero li mostra in negativo e stanca meno al buio.</p>
+          <div className="seg" role="group" aria-label="Tema">{opt('theme', 'bianco', 'Bianco')}{opt('theme', 'nero', 'Nero')}</div>
         </section>
         <section className="panel">
-          <h3>Dimensione del testo</h3>
+          <h2>Dimensione del testo</h2>
           <div className="seg" role="group" aria-label="Dimensione del testo">{opt('text', 'normal', 'Normale')}{opt('text', 'large', 'Grande')}</div>
         </section>
         <section className="panel">
-          <h3>Animazioni</h3>
-          <p className="muted">Le animazioni sono già ridotte se il sistema lo chiede. Qui puoi ridurle sempre.</p>
+          <h2>Animazioni e filmati</h2>
+          <p className="muted">Con «Ridotte» i filmati diventano immagini ferme. Se lo chiede il sistema, succede già da solo.</p>
           <div className="seg" role="group" aria-label="Animazioni">{opt('motion', 'full', 'Complete')}{opt('motion', 'reduced', 'Ridotte')}</div>
         </section>
         <section className="panel">
-          <h3>Copia di sicurezza</h3>
+          <h2>Copia di sicurezza</h2>
           <p className="muted">I dati restano su questo dispositivo. Esporta la scheda prima di cambiare browser.</p>
           <div className="row">
             {active && <button className="btn small" onClick={()=>ex.exportJson(active)}>Esporta Vithangor</button>}

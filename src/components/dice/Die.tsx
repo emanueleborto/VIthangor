@@ -1,7 +1,7 @@
 // Un dado vero su canvas 2D: rotola e si ferma sulla faccia uscita. Il risultato arriva già deciso dal motore dei tiri.
 import { useEffect, useRef } from 'react';
 import geometry from './dice.json';
-import { isStill } from '../figure/motion';
+import { isStill } from '../../film/motion';
 
 type V3 = [number, number, number];
 interface Solid { v: number[][]; f: number[][]; n: number[] }
@@ -32,10 +32,10 @@ function rest(s: Solid, value: number): M3 {
 }
 
 const SKIN = {
-  normale: { face: [64, 50, 98], edge: '#c79a62', ink: '#f0d6a6' },
-  alto: { face: [150, 108, 54], edge: '#ffe2ae', ink: '#1a120a' },
-  basso: { face: [112, 40, 40], edge: '#e0908b', ink: '#ffe9e4' },
-  spento: { face: [44, 47, 56], edge: '#6b665d', ink: '#a19b90' },
+  normale: { face: [250, 250, 250], edge: '#0b0b0b', ink: '#0b0b0b' },
+  alto: { face: [236, 178, 46], edge: '#0b0b0b', ink: '#0b0b0b' },
+  basso: { face: [200, 24, 48], edge: '#ffffff', ink: '#ffffff' },
+  spento: { face: [70, 70, 70], edge: '#8c8c8c', ink: '#c4c4c4' },
 } as const;
 export type DieSkin = keyof typeof SKIN;
 
@@ -58,7 +58,7 @@ function paint(ctx: CanvasRenderingContext2D, size: number, s: Solid, m: M3, ski
     ctx.save();
     ctx.transform(r[0], -r[1], -u[0], u[1], ox, oy);
     const px = R * ({ 4: .62, 6: .98, 8: .60, 10: .50, 12: .50, 20: .40 }[sides] ?? .4);
-    ctx.font = `600 ${px}px "Cormorant Garamond", Georgia, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `600 ${px}px "Schibsted Grotesk Variable", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = ink; ctx.globalAlpha = Math.min(1, .25 + n[2]);
     const t = String(s.n[i]);
     ctx.fillText(t, 0, px * .06);

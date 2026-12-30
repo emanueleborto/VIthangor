@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { DAMAGE_TYPES } from '../../data';
 import { undoLog } from '../../rules/rest';
-import { DeityEditor, LanguagePicker, StoryFields } from '../builder/StepsC';
+import { DeityEditor, LanguagePicker, StoryFields } from './StoryFields';
 
 import { Field, Icon, Modal, Panel } from '../ui';
 import { hasIcon } from '../art/icons';
@@ -11,7 +11,7 @@ import type { TabProps } from './Sheet';
 function DefenseEditor({ label, value, onChange }: { label: string; value: string[]; onChange: (v: string[]) => void }) {
   return (
     <fieldset className="field" style={{ border: 0, padding: 0, margin: 0 }}>
-      <legend style={{ fontSize: 'var(--step--1)', fontWeight: 600, color: 'var(--text-muted)', marginBottom: 6 }}>{label}</legend>
+      <legend style={{ fontSize: 'var(--t-s)', fontWeight: 600, color: 'var(--muted)', marginBottom: 6 }}>{label}</legend>
       <div className="row" style={{ gap: 6 }}>
         {Object.entries(DAMAGE_TYPES).map(([id, it]) => (
           <button key={id} type="button" className={`btn small ${value.includes(id) ? 'on' : ''}`} aria-pressed={value.includes(id)} onClick={() => onChange(value.includes(id) ? value.filter((x) => x !== id) : [...value, id])}>{hasIcon(id) && <Icon name={id} size={16} />}{it}</button>

@@ -3,6 +3,7 @@ import type { Character, Library } from '../types';
 import { loadLibrary, restoreBackup, saveLibrary, type LoadResult } from './storage';
 import { vithangorTemplate, newCharacter } from './defaults';
 import { uid } from '../rules/rest';
+import type { D20Mode } from '../rules/checks';
 
 /** Un tiro da mostrare con i dadi: i valori sono già decisi, qui si raccontano soltanto. */
 export interface RollView {
@@ -29,6 +30,9 @@ interface Store {
   remove: (id: string) => void;
   addImported: (c: Character) => void;
   resolveCorrupt: (how: 'backup' | 'empty') => boolean;
+  /** Vantaggio o svantaggio dichiarato per il prossimo d20: torna normale dopo un tiro. */
+  rollMode: D20Mode;
+  setRollMode: (m: D20Mode) => void;
   toasts: Toast[];
   toast: (text: string, tone?: Toast['tone'], roll?: RollView) => void;
   dismissToast: (id: string) => void;
@@ -46,6 +50,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [lib, setLib] = useState<Library>(() => single(load.lib));
   const [saved, setSaved] = useState(true);
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const [rollMode, setRollMode] = useState<D20Mode>('normal');
   const dirty = useRef(false);
   const timer = useRef<number | undefined>(undefined);
   const blocked = load.status === 'corrupt';
@@ -85,7 +90,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [mutate]);
 
   const store = useMemo<Store>(() => ({
-    lib, load, saved, update, updateById, toasts, toast, dismissToast,
+    lib, load, saved, update, updateById, rollMode, setRollMode, toasts, toast, dismissToast,
     active: lib.characters.find((c) => c.id === lib.activeId) ?? null,
     setActive: (id) => setLib((l) => (l.activeId === id ? l : { ...l, activeId: id })),
     create: (kind) => {
@@ -121,7 +126,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setLib(single(empty));
       return true;
     },
-  }), [lib, load, saved, update, updateById, toasts, toast, dismissToast, mutate]);
+  }), [lib, load, saved, update, updateById, rollMode, toasts, toast, dismissToast, mutate]);
 
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }

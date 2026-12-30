@@ -1,13 +1,5 @@
-// Marchio, icone e oggetti di scena. Le icone sono una sola famiglia (icons.ts); gli oggetti sono resi in 3D come la figura.
+// Marchio e icone: una sola famiglia vettoriale (icons.ts).
 import { ICONS, type IconName } from './icons';
-import amuleto from '../../assets/arte/amuleto.webp';
-import armi from '../../assets/arte/armi.webp';
-import chiavi from '../../assets/arte/chiavi.webp';
-import dado from '../../assets/arte/dado.webp';
-import fuoco from '../../assets/arte/fuoco.webp';
-import scalpello from '../../assets/arte/scalpello.webp';
-import tomo from '../../assets/arte/tomo.webp';
-import zaino from '../../assets/arte/zaino.webp';
 
 export type { IconName } from './icons';
 
@@ -21,17 +13,11 @@ export function Icon({ name, size = 20, className = '' }: { name: IconName; size
   );
 }
 
-/** La clessidra richiama la fine dei cicli. */
+/** La clessidra appuntata al mantello: la fine dei cicli. */
 export function Logo({ size = 34 }: { size?: number }) {
   return <svg className="brand-mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-    <path fill="var(--action)" fillRule="evenodd" d="M3 3h26v3h-4v4h-3v3h-3v6h3v3h3v4h4v3H3v-3h4v-4h3v-3h3v-6h-3v-3H7V6H3zM10 6v3h3v3h6V9h3V6zM10 26h12v-3h-3v-3h-6v3h-3z" />
+    <path d="M7 4.5h18M7 27.5h18" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+    <path d="M10 6.5c0 5.2 4.6 6.4 4.6 9.5S10 20.300 10 25.500h12c0-5.200-4.600-6.400-4.600-9.500S22 11.700 22 6.500z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+    <path d="M12.600 10.600h6.800c-.9 1.900-2.700 2.900-3.400 4.600-.7-1.700-2.500-2.700-3.400-4.600zM11.600 24.200c.4-2.300 2.600-3 4.400-4.800 1.800 1.800 4 2.500 4.400 4.800z" fill="currentColor" />
   </svg>;
-}
-
-const RELICS = { amuleto, armi, chiavi, dado, fuoco, scalpello, tomo, zaino } as const;
-export type RelicName = keyof typeof RELICS;
-
-/** Oggetto di scena, decorativo. */
-export function Relic({ name, size = 120, className = '' }: { name: RelicName; size?: number; className?: string }) {
-  return <img className={`relic ${className}`} src={RELICS[name]} width={size} height={size} alt="" loading="lazy" decoding="async" draggable={false} />;
 }

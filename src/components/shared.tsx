@@ -65,9 +65,9 @@ export function SpellDetail({ s, d, slotLevel, showEn: showEnInit = false, c, se
           {s.id==='word-of-radiance' && <p>Ogni creatura visibile che scegli entro 1,5 m tira separatamente. Chi supera il tiro evita i danni.</p>}
           {nums?.damage.filter(x=>/^\d+d\d+(?: *[+-]\d+)?$/.test(x.text)).map(x=><div className="row" key={x.type}>
             <button className="btn small" onClick={()=>rollEffect(s.name.it,x.text,damagePhrase(x.type))}>Tira {x.text}</button>
-            {s.id==='toll-the-dead' && <button className="btn small" onClick={()=>rollEffect(s.name.it,x.text.replace('d8','d12'),damagePhrase(x.type))}>Ferito · {x.text.replace('d8','d12')}</button>}
+            {s.id==='toll-the-dead' && <button className="btn small" onClick={()=>rollEffect(s.name.it,x.text.replace('d8','d12'),damagePhrase(x.type))}>Se è ferito: {x.text.replace('d8','d12')}</button>}
           </div>)}
-          {nums?.healing && <button className="btn small" onClick={()=>rollEffect(s.name.it,nums.healing!,'PF')}>Tira cure · {nums.healing} PF</button>}
+          {nums?.healing && <button className="btn small" onClick={()=>rollEffect(s.name.it,nums.healing!,'PF')}>Tira le cure: {nums.healing} PF</button>}
         </div>
       )}
       {s.id==='heal' && <strong>Recupero di {70+10*(lvl-6)} PF</strong>}

@@ -4,9 +4,12 @@ import { loadSettings, saveSettings, SETTINGS_KEY, DEFAULT_SETTINGS } from './th
 const mem = (v: string | null) => ({ getItem: () => v });
 
 describe('impostazioni', () => {
-  it('di base: tema Ossidiana, testo normale, animazioni complete', () => expect(loadSettings(mem(null))).toEqual(DEFAULT_SETTINGS));
+  it('di base: tema Bianco, testo normale, animazioni complete', () => expect(loadSettings(mem(null))).toEqual(DEFAULT_SETTINGS));
   it('legge le scelte salvate', () => {
-    expect(loadSettings(mem(JSON.stringify({ theme: 'ivory', text: 'large', motion: 'reduced' })))).toEqual({ theme: 'ivory', text: 'large', motion: 'reduced' });
+    expect(loadSettings(mem(JSON.stringify({ theme: 'nero', text: 'large', motion: 'reduced' })))).toEqual({ theme: 'nero', text: 'large', motion: 'reduced' });
+  });
+  it('i temi delle versioni precedenti passano al Bianco', () => {
+    for (const theme of ['obsidian', 'ivory']) expect(loadSettings(mem(JSON.stringify({ theme })))).toEqual(DEFAULT_SETTINGS);
   });
   it('ignora valori non validi o corrotti', () => {
     expect(loadSettings(mem(JSON.stringify({ theme: 'blu', text: 7 })))).toEqual(DEFAULT_SETTINGS);
@@ -15,7 +18,7 @@ describe('impostazioni', () => {
   it('regge un LocalStorage che lancia errori', () => expect(loadSettings({ getItem: () => { throw new Error('x'); } })).toEqual(DEFAULT_SETTINGS));
   it('salva con la chiave dell\'app', () => {
     const store: Record<string, string> = {};
-    saveSettings({ ...DEFAULT_SETTINGS, theme: 'ivory' }, { setItem: (k, v) => { store[k] = v; } });
-    expect(JSON.parse(store[SETTINGS_KEY]).theme).toBe('ivory');
+    saveSettings({ ...DEFAULT_SETTINGS, theme: 'nero' }, { setItem: (k, v) => { store[k] = v; } });
+    expect(JSON.parse(store[SETTINGS_KEY]).theme).toBe('nero');
   });
 });

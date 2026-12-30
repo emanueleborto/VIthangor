@@ -26,3 +26,4 @@ dist-ssr
 
 lab*.html
 /web/index.html
+__pycache__

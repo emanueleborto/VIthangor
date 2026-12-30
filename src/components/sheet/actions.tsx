@@ -9,12 +9,15 @@ export function spendResource(c: Character, r: Resource, why: string, amount = 1
   return withLog(next, { type: 'feature', text: `${why} (${r.label}: ${r.max - r.used - amount}/${r.max} rimasti).`, undo: { t: 'resource', key: r.key, amount } });
 }
 
-/** Una gemma tagliata: piena se la risorsa c'è, un incavo vuoto se è spesa. */
-function Gem({ kind }: { kind: 'slot' | 'risorsa' }) {
-  return kind === 'slot' ? (
-    <svg viewBox="0 0 24 28" aria-hidden="true"><path className="gem-back" d="M12 1.5 21 9.5 12 26.5 3 9.5z" /><path className="gem-a" d="M12 1.5 8.5 9.5H3z" /><path className="gem-b" d="M12 1.5l3.5 8h-7z" /><path className="gem-c" d="M12 1.5 21 9.5h-5.5z" /><path className="gem-d" d="M3 9.5h5.5L12 26.5z" /><path className="gem-e" d="M8.5 9.5h7L12 26.5z" /><path className="gem-f" d="M15.5 9.5H21L12 26.5z" /><path className="gem-edge" d="M12 1.5 21 9.5 12 26.5 3 9.5z" /></svg>
-  ) : (
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path className="gem-back" d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" /><path className="gem-a" d="M8 2h8l-2.5 5.5h-3L7.5 10.5 2 8z" /><path className="gem-c" d="M16 2l6 6-5.5 2.5-3-3z" /><path className="gem-b" d="M10.5 7.5h3l3 3v3l-3 3h-3l-3-3v-3z" /><path className="gem-d" d="M2 8l5.5 2.5v3L2 16z" /><path className="gem-e" d="M2 16l5.5-2.5 3 3L8 22z" /><path className="gem-f" d="M22 8v8l-6 6H8l2.5-5.5h3l3-3v-3z" /><path className="gem-edge" d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" /></svg>
+/** Una clessidra: la sabbia sta sopra finché la risorsa c'è, scende quando è spesa. */
+function Sand() {
+  return (
+    <svg viewBox="0 0 20 28" aria-hidden="true">
+      <path className="vetro" d="M4 4c0 5 4.200 6.500 4.200 10S4 19 4 24h12c0-5-4.200-6.500-4.200-10S16 9 16 4z" />
+      <path className="sabbia su" d="M5.700 7.500h8.600c-.8 2.300-3.200 3.600-4.300 6-1.100-2.400-3.500-3.700-4.300-6z" />
+      <path className="sabbia giu" d="M5 23c.4-2.600 3-3.200 5-4.800 2 1.600 4.600 2.200 5 4.800z" />
+      <path className="ottone" d="M2.500 3h15M2.500 25h15" />
+    </svg>
   );
 }
 
@@ -33,7 +36,7 @@ export function ResourcePips({ r, set }: { c?: Character; r: Resource; set: SetF
                 type: 'resource', text: `${r.label}: ${used ? 'ripristinati manualmente' : 'segnati come usati'}, disponibili ${r.max - val}/${r.max}.`,
                 undo: !used && val - cur === 1 ? { t: 'resource', key: r.key, amount: 1 } : undefined,
               });
-            })}><Gem kind="risorsa" /></button>
+            })}><Sand /></button>
         );
       })}
     </span>
@@ -46,7 +49,7 @@ export function SlotPips({ c, d, set, level }: { c: Character; d: Derived; set: 
   return (
     <span className="pips slots" role="group" aria-label={`Slot di ${level}º livello`}>
       {Array.from({ length: max }, (_, i) => {
-        // La gemma n-esima segna n slot spesi, da sinistra; toccare una gemma spesa libera da lì in poi.
+        // La clessidra n-esima segna n slot spesi, da sinistra; toccarne una spesa libera da lì in poi.
         const isUsed = i < used;
         return (
           <button key={i} className={`pip ${isUsed ? 'used' : ''}`} title={isUsed ? 'Ripristina slot' : 'Spendi slot manualmente'} aria-label={`Slot ${level}º ${i + 1}: ${isUsed ? 'speso' : 'disponibile'}`}
@@ -58,14 +61,14 @@ export function SlotPips({ c, d, set, level }: { c: Character; d: Derived; set: 
                 type: 'slot', text: `Slot di ${level}º livello ${isUsed ? 'ripristinati manualmente' : 'spesi manualmente'}: disponibili ${max - arr[level - 1]}/${max}.`,
                 undo: !isUsed && arr[level - 1] - cur === 1 ? { t: 'slot', level } : undefined,
               });
-            })}><Gem kind="slot" /></button>
+            })}><Sand /></button>
         );
       })}
     </span>
   );
 }
 
-/** Le gemme di tutti i livelli, una colonna per livello: lo stato della magia in un colpo d'occhio. */
+/** Gli slot di tutti i livelli, una colonna per livello: lo stato della magia in un colpo d'occhio. */
 export function SlotBoard({ c, d, set }: { c: Character; d: Derived; set: SetFn }) {
   return (
     <div className="slot-board">

@@ -1,7 +1,7 @@
 // Impostazioni dell'interfaccia, ricordate per dispositivo: tema, dimensione del testo, animazioni.
-export interface Settings { theme: 'obsidian' | 'ivory'; text: 'normal' | 'large'; motion: 'full' | 'reduced' }
+export interface Settings { theme: 'bianco' | 'nero'; text: 'normal' | 'large'; motion: 'full' | 'reduced' }
 export const SETTINGS_KEY = 'archivio-delle-maschere:impostazioni';
-export const DEFAULT_SETTINGS: Settings = { theme: 'obsidian', text: 'normal', motion: 'full' };
+export const DEFAULT_SETTINGS: Settings = { theme: 'bianco', text: 'normal', motion: 'full' };
 
 const defaultStorage = (): Storage | undefined => { try { return typeof localStorage === 'undefined' ? undefined : localStorage; } catch { return undefined; } };
 
@@ -10,7 +10,7 @@ export function loadSettings(storage: Pick<Storage, 'getItem'> | undefined = def
     const v = JSON.parse(storage?.getItem(SETTINGS_KEY) ?? 'null');
     if (!v || typeof v !== 'object') return { ...DEFAULT_SETTINGS };
     return {
-      theme: v.theme === 'ivory' ? 'ivory' : 'obsidian',
+      theme: v.theme === 'nero' ? 'nero' : 'bianco',
       text: v.text === 'large' ? 'large' : 'normal',
       motion: v.motion === 'reduced' ? 'reduced' : 'full',
     };

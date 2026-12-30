@@ -4,14 +4,14 @@
   html, body { background: #fff !important; color: #1a1a1f !important; font-size: 10.5pt; }
   .no-print, .toasts, .modal-back { display: none !important; }
   .print-only { display: block !important; }
-  .print-sheet { font-family: 'Manrope', system-ui, sans-serif; color: #1a1a1f; }
-  .print-sheet h1, .print-sheet .p-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20pt; margin: 0; color: #111318; }
-  .print-sheet h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 10.5pt; color: #6f4e26; border-bottom: 1px solid #d2ab78; margin: 10px 0 4px; padding-bottom: 2px; break-after: avoid; }
+  .print-sheet { font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif; color: #1a1a1f; }
+  .print-sheet h1, .print-sheet .p-name { font-family: 'Bodoni Moda Variable', Georgia, serif; font-size: 20pt; margin: 0; color: #111318; }
+  .print-sheet h3 { font-family: 'Bodoni Moda Variable', Georgia, serif; font-size: 10.5pt; color: #111; border-bottom: 1px solid #111; margin: 10px 0 4px; padding-bottom: 2px; break-after: avoid; }
   .print-sheet p { margin: 2px 0; }
-  .p-portrait { width: 30mm; height: 37mm; overflow: hidden; border: 1px solid #b58a55; object-fit: cover; object-position: 50% 15%; margin-right: 10px; }
-  .p-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #6f4e26; padding-bottom: 6px; margin-bottom: 8px; }
+  .p-portrait { width: 30mm; height: 37mm; overflow: hidden; margin-right: 10px; } .p-portrait img { width: 34mm; max-width: none; margin-left: -2mm; }
+  .p-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #111; padding-bottom: 6px; margin-bottom: 8px; }
   .p-stats { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: 6px; }
-  .p-box { border: 1px solid #b58a55; text-align: center; padding: 3px; }
+  .p-box { border: 1px solid #777; text-align: center; padding: 3px; }
   .p-box small { display: block; font-size: 7pt; color: #555; }
   .p-box b { font-size: 12pt; }
   .p-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -22,3 +22,5 @@
   .p-feat { columns: 2; font-size: 9pt; margin: 0; padding-left: 16px; }
   .rich table td, .rich table th { border: 1px solid #ccc; }
 }
+
+@media print { .skip-link, .toasts { display: none !important; } }

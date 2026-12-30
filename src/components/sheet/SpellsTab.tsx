@@ -55,7 +55,7 @@ export function CastDialog({ s, c, d, set, onClose, miKey }: { s: SpellData; c: 
     );
   }
   return (
-    <Modal open onClose={onClose} title={<h2 style={{ margin: 0 }}>Lancia {s.name.it}{mi ? <small className="muted"> ({mi.label})</small> : null}</h2>} wide art="amuleto"
+    <Modal open onClose={onClose} title={<h2 style={{ margin: 0 }}>Lancia {s.name.it}{mi ? <small className="muted"> ({mi.label})</small> : null}</h2>} wide
       footer={<><button className="btn" onClick={onClose}>Annulla</button><button className="btn primary cast" disabled={!chosen?.available} onClick={cast}>Lancia {s.name.it}</button></>}>
       {!d.canCast.ok && <div className="alert err" style={{ marginBottom: 'var(--s3)' }}>{d.canCast.reason}</div>}
       {s.concentration && c.state.concentration && <div className="alert warn" style={{ marginBottom: 'var(--s3)' }}>Mantieni già la concentrazione su {c.state.concentration.name}: lanciando questo incantesimo la perdi.</div>}

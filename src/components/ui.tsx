@@ -6,7 +6,8 @@ import { d20Test, rollD20Test, type D20Request } from '../rules/checks';
 import { d, rollDice } from '../rules/dice';
 import { exportCharacter, isEmbedded } from '../state/storage';
 import type { Character } from '../types';
-import { Icon, type IconName, type RelicName } from './art/Icon';
+import { announceRoll } from '../ink/drawings';
+import { Icon, type IconName } from './art/Icon';
 import { RollCard } from './dice/RollCard';
 
 export { Icon } from './art/Icon';
@@ -35,7 +36,7 @@ export function SourceBadge(_props: { source?: string; homebrew?: boolean; srd?:
 let openModals = 0;
 const lockPage = (on: boolean) => { openModals += on ? 1 : -1; document.getElementById('root')?.toggleAttribute('inert', openModals > 0); };
 
-export function Modal({ open, onClose, title, children, wide, footer, art }: { open: boolean; onClose: () => void; title: ReactNode; children: ReactNode; wide?: boolean; footer?: ReactNode; art?: RelicName }) {
+export function Modal({ open, onClose, title, children, wide, footer }: { open: boolean; onClose: () => void; title: ReactNode; children: ReactNode; wide?: boolean; footer?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
   useEffect(() => {
@@ -65,7 +66,6 @@ export function Modal({ open, onClose, title, children, wide, footer, art }: { o
     <div className="modal-back" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={ref} className={`modal ${wide ? 'wide' : ''}`} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
         <header>
-          {art && <Icon name="magia" size={24} />}
           <div id={titleId} className="grow">{typeof title === 'string' ? <h2>{title}</h2> : title}</div>
           <button className="icon-btn" onClick={onClose} aria-label="Chiudi la finestra"><Icon name="chiudi" size={18} /></button>
         </header>
@@ -183,15 +183,14 @@ export function Voci({ v, className = 'meta' }: { v: (React.ReactNode | false | 
 
 /** Tira una prova con d20 calcolato dal motore delle regole (Indebolimento, Vantaggio/Svantaggio, blocchi) e mostra il risultato. */
 export function useD20(c: Character, dv: Derived) {
-  const { toast } = useStore();
+  const { toast, rollMode, setRollMode } = useStore();
   return (label: string, req: D20Request) => {
-    const plan = d20Test(c, dv, req);
+    const plan = d20Test(c, dv, { userMode: rollMode, ...req });
     if (plan.blocked) { toast(plan.blocked, 'bad'); return null; }
-    if(req.kind==='attack'||req.kind==='initiative'){
-      const detail=req.kind==='initiative'?'guard':req.ability==='wis'?'cast':'attack';
-      window.dispatchEvent(new CustomEvent('vithangor-pose',{detail}));
-    }
     const r = rollD20Test(plan, [d(20), d(20)]);
+    // Il vantaggio scelto a mano vale per un tiro solo.
+    if (rollMode !== 'normal') setRollMode('normal');
+    announceRoll({ kind: req.kind, skillId: req.skillId, natural: r.natural });
     const why = [...plan.advantages.map((x) => `Vantaggio: ${x}`), ...plan.disadvantages.map((x) => `Svantaggio: ${x}`)];
     const peak = r.natural === 20 ? 'alto' as const : r.natural === 1 ? 'basso' as const : undefined;
     const crit = peak === 'alto' ? ', 20 naturale' : peak === 'basso' ? ', 1 naturale' : '';

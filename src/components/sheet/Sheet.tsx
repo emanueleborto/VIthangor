@@ -3,34 +3,35 @@ import { useStore } from '../../state/store';
 import { derive, fmt, ftToM, type Derived } from '../../rules/engine';
 import { applyLongRest, applyShortRest, longRestPlan, shortRestPlan, withLog } from '../../rules/rest';
 import { chooseTempHp, DAMAGE_TYPES, heal, offerTempHp, takeDamage } from '../../rules/combat';
-import { CONDITIONS, speciesById, subclassById } from '../../data';
+import { CONDITIONS, subclassById } from '../../data';
 import { type Character } from '../../types';
-import { SECTIONS, type SectionId } from '../../state/router';
+import { formatRoute, type SectionId } from '../../state/router';
 import { Modal, useD20, useExport } from '../ui';
 import { d as die } from '../../rules/dice';
-import { Icon, type IconName, type RelicName } from '../art/Icon';
+import { Icon } from '../art/Icon';
 import { hasIcon } from '../art/icons';
 import { Die } from '../dice/Die';
-import { Chronicle } from '../Chronicle';
+import { Clip, FilmToggle } from '../../film/Film';
+import { LivingInk } from '../../ink/Ink';
 import { Progression } from './Progression';
-import { CombatSection, AbilitiesSection, OverviewSection, ProficienciesSection, ResourcesSection, StorySection } from './sections';
+import { CombatSection, AbilitiesSection, ProficienciesSection, ResourcesSection, StorySection } from './sections';
+import { GameSection } from './Game';
 import { SpellsTab } from './SpellsTab';
 import { InventoryEditor } from './Inventory';
 
 export type SetFn = (fn: (c: Character) => Character) => void;
 export interface TabProps { c: Character; d: Derived; set: SetFn }
 
-const SECTION_INFO: Record<SectionId, { icon: IconName; relic: RelicName | null; help: string }> = {
-  panoramica: { icon: 'panoramica', relic: null, help: 'Quello che serve in un turno: prove, attacchi, risorse.' },
-  caratteristiche: { icon: 'caratteristiche', relic: 'dado', help: 'Prove, tiri salvezza e abilità collegate. Tocca un valore per tirare.' },
-  competenze: { icon: 'competenze', relic: 'chiavi', help: 'Abilità, armi, armature, strumenti e lingue.' },
-  combattimento: { icon: 'combattimento', relic: 'armi', help: 'Attacchi e danni, azioni del turno, condizioni.' },
-  magia: { icon: 'magia', relic: 'amuleto', help: 'Slot, trucchetti e incantesimi preparati. Apri un incantesimo per leggerlo, lancialo per spendere lo slot.' },
-  inventario: { icon: 'equipaggiamento', relic: 'zaino', help: 'Equipaggiamento, monete e peso trasportato.' },
-  risorse: { icon: 'riposi', relic: 'fuoco', help: 'Riposi, Dadi Vita, Incanalare divinità e privilegi.' },
-  storia: { icon: 'storia', relic: 'tomo', help: 'Aspetto, personalità, divinità e note.' },
+const SECTION_INFO: Record<SectionId, { title: string; help: string }> = {
+  panoramica: { title: 'Gioco', help: '' },
+  caratteristiche: { title: 'Caratteristiche', help: 'Tocca un valore per tirare la prova o il tiro salvezza.' },
+  competenze: { title: 'Competenze', help: 'Abilità, armi, armature, strumenti e lingue.' },
+  combattimento: { title: 'Combattimento', help: 'Attacchi e danni, azioni del turno, condizioni.' },
+  magia: { title: 'Grimorio', help: 'Apri un incantesimo per leggerlo, lancialo per spendere lo slot.' },
+  inventario: { title: 'Inventario', help: 'Equipaggiamento, monete e peso trasportato.' },
+  risorse: { title: 'Risorse', help: 'Riposi, Dadi Vita, Incanalare divinità e privilegi.' },
+  storia: { title: 'Background', help: 'La storia, la divinità, la personalità e le note di sessione.' },
 };
-
 
 /** Scelta sui PF temporanei: mai sommati, mai sostituiti senza consenso. */
 export function TempHpChoice({ c, amount, set, onClose }: { c: Character; amount: number; set: SetFn; onClose: () => void }) {
@@ -54,8 +55,8 @@ function HpDialog({ c, d, set, kind, onClose }: TabProps & { kind: 'damage' | 'h
   const [crit, setCrit] = useState(false);
   const [choice, setChoice] = useState<number | null>(null);
   const n = Math.max(0, Math.floor(Number(amt) || 0));
-  if(dc!==null) return <Modal open onClose={onClose} title={'Concentrazione · CD '+dc}>
-    <p>{c.state.concentration?.name} · TS Costituzione {fmt(d.saves.con.bonus)}{d.level>=4?' con vantaggio':''}</p>
+  if(dc!==null) return <Modal open onClose={onClose} title={'Concentrazione, CD '+dc}>
+    <p>{c.state.concentration?.name}: tiro salvezza su Costituzione {fmt(d.saves.con.bonus)}{d.level>=4?' con vantaggio':''}</p>
     <div className="row"><button className="btn primary" onClick={()=>roll('Concentrazione',{kind:'save',ability:'con',concentration:true})}>Tira il TS</button>
     <button className="btn" onClick={onClose}>Mantieni</button>
     <button className="btn danger" onClick={()=>{set(x=>withLog({...x,state:{...x.state,concentration:null}},{type:'spell',text:'Concentrazione persa.'}));onClose();}}>Interrompi</button></div>
@@ -123,65 +124,68 @@ function HpBar({ cur, max, temp }: { cur: number; max: number; temp: number }) {
   );
 }
 
-function Vitals({ c, d, set, onRest }: TabProps & { onRest: (k: 'short' | 'long') => void }) {
-  const roll = useD20(c, d);
+/** Punti ferita e azioni: sempre in vista, in ogni sezione. */
+function Health({ c, d, set }: TabProps) {
   const [hp, setHp] = useState<'damage' | 'heal' | 'temp' | null>(null);
   const cur = Math.min(c.state.hpCurrent, d.hpMax);
   const last = useRef(cur);
   const [delta, setDelta] = useState<{ n: number; k: number } | null>(null);
   useEffect(() => { if (cur !== last.current) { setDelta({ n: cur - last.current, k: Date.now() }); last.current = cur; } }, [cur]);
+  return (
+    <div className="health" role="group" aria-label="Punti ferita">
+      <div className="hp-top">
+        <span className="hp-num"><span className="sr-only">Punti ferita: </span>{cur}<small> / {d.hpMax}</small></span>
+        {c.state.hpTemp > 0 && <span className="hp-temp">+{c.state.hpTemp} temporanei</span>}
+        {delta && <span key={delta.k} className={`hp-delta ${delta.n < 0 ? 'giu' : 'su'}`} aria-hidden="true">{delta.n > 0 ? `+${delta.n}` : `−${-delta.n}`}</span>}
+        {d.hpIncomplete && <span className="badge warn" title="Manca il tiro del Dado Vita di un livello">PF da completare</span>}
+      </div>
+      <HpBar cur={cur} max={d.hpMax} temp={c.state.hpTemp} />
+      <div className="hp-actions">
+        <button className="btn danger" onClick={() => setHp('damage')} disabled={d.dead}><Icon name="dannosubito" size={18} />Danni</button>
+        <button className="btn heal" onClick={() => setHp('heal')} disabled={d.dead}><Icon name="guarigione" size={18} />Cura</button>
+        <button className="btn temp" onClick={() => setHp('temp')} disabled={d.dead}><Icon name="temporanei" size={18} />PF temp.</button>
+      </div>
+      {hp && <HpDialog c={c} d={d} set={set} kind={hp} onClose={() => setHp(null)} />}
+    </div>
+  );
+}
+
+/** Ciò che è attivo adesso. Vuoto quando non c'è nulla da ricordare. */
+function ActiveEffects({ c, d, set }: TabProps) {
+  const cur = Math.min(c.state.hpCurrent, d.hpMax);
   const flags = [
     ...d.conditions.map((id) => ({ id, icon: id, text: CONDITIONS.find((k) => k.id === id)?.it ?? id, tone: 'warn' })),
     ...(d.exhaustion.level ? [{ id: 'ex', icon: 'exhaustion', text: `Indebolimento ${d.exhaustion.level} (−${d.exhaustion.d20Penalty} ai d20)`, tone: 'warn' }] : []),
-    ...(c.state.stable && cur === 0 ? [{ id: 'st', icon: 'spunta', text: 'Stabile', tone: 'info' }] : []),
+    ...(c.state.stable && cur === 0 ? [{ id: 'st', icon: 'spunta', text: 'Stabile', tone: 'ok' }] : []),
   ];
+  if (!d.dead && !c.state.duplicateActive && !flags.length && !c.state.concentration && !c.state.inspiration) return null;
   return (
-    <section className="vitals" aria-label="Statistiche vitali">
-      {d.dead && <div className="alert err dead-banner"><strong>Il personaggio è morto.</strong> Le azioni sono bloccate. Se il DM lo riporta in vita, usa «Riporta in vita» in Combattimento.</div>}
-      <div className="hp-card">
-        <div className="hp-top">
-          <Icon name="pf" size={26} className="hp-ico" />
-          <span className="hp-num" aria-label={`Punti ferita ${cur} su ${d.hpMax}`}>{cur}<small>/{d.hpMax}</small></span>
-          {delta && <span key={delta.k} className={`hp-delta ${delta.n < 0 ? 'giu' : 'su'}`} aria-hidden="true">{delta.n > 0 ? `+${delta.n}` : `−${-delta.n}`}</span>}
-          {c.state.hpTemp > 0 && <span className="badge info"><Icon name="temporanei" size={14} />+{c.state.hpTemp} temporanei</span>}
-          {d.hpIncomplete && <span className="badge warn" title="Manca il tiro del Dado Vita di un livello">PF da completare</span>}
-        </div>
-        <HpBar cur={cur} max={d.hpMax} temp={c.state.hpTemp} />
-        <div className="hp-actions">
-          <button className="btn small danger" onClick={() => setHp('damage')} disabled={d.dead}><Icon name="dannosubito" size={17} />Danni</button>
-          <button className="btn small heal" onClick={() => setHp('heal')} disabled={d.dead}><Icon name="guarigione" size={17} />Cura</button>
-          <button className="btn small temp" onClick={() => setHp('temp')} disabled={d.dead}><Icon name="temporanei" size={17} />PF temp.</button>
-        </div>
-      </div>
-      <div className="vital-plates">
-        <div className="stat"><Icon name="ca" size={20} /><span className="lbl">CA</span><span className="val">{d.ac}</span><span className="sub" title={d.acNotes.join(', ')}>{d.acNotes[0]?.replace(/ \(.*\)$/, '')}</span></div>
-        <button className="stat clickable" onClick={() => {
-          if(roll('Iniziativa',{kind:'initiative'}) && c.state.resources.fate)
-            set(x=>withLog({...x,state:{...x.state,resources:{...x.state.resources,fate:0}}},{type:'resource',text:'Iniziativa · Dono del Fato recuperato.'}));
-        }}>
-          <Icon name="iniziativa" size={20} /><span className="lbl">Iniziativa</span><span className="val">{fmt(d.initiative)}</span><span className="sub">tocca per tirare</span>
-        </button>
-        <div className="stat"><Icon name="velocita" size={20} /><span className="lbl">Velocità</span><span className="val">{ftToM(d.speedFt)}</span><span className="sub">per turno</span></div>
-        <div className="stat pb-cell"><Icon name="cd" size={20} /><span className="lbl">CD magia</span><span className="val">{d.spellDc}</span><span className="sub">competenza {fmt(d.pb)}</span></div>
-      </div>
-      <div className="rest-cell">
-        <button className="btn small" onClick={() => onRest('short')} disabled={d.dead}><Icon name="riposobreve" size={18} />Riposo breve</button>
-        <button className="btn small" onClick={() => onRest('long')} disabled={d.dead}><Icon name="riposolungo" size={18} />Riposo lungo</button>
-      </div>
-      {(c.state.duplicateActive || flags.length > 0 || c.state.concentration || c.state.inspiration) && (
-        <div className="vital-flags">
-          {c.state.duplicateActive && <a className="badge magic" href="#/p/vithangor/scheda/risorse">Duplicato attivo</a>}
-          {c.state.concentration && (
-            <span className="badge magic"><Icon name="concentrazione" size={14} />Concentrazione: {c.state.concentration.name}
-              <button className="badge-x" onClick={() => set((x) => withLog({ ...x, state: { ...x.state, concentration: null } }, { type: 'spell', text: `Concentrazione su ${x.state.concentration?.name} terminata.` }))} aria-label="Termina la concentrazione"><Icon name="chiudi" size={12} /></button>
-            </span>
-          )}
-          {c.state.inspiration && <span className="badge gold"><Icon name="ispirazione" size={14} />Ispirazione eroica</span>}
-          {flags.map((f) => <span key={f.id} className={`badge ${f.tone}`}>{hasIcon(f.icon) && <Icon name={f.icon} size={14} />}{f.text}</span>)}
-        </div>
+    <div className="effects">
+      {d.dead && <div className="alert err"><strong>Vithangor è morto.</strong> Le azioni sono bloccate. Se il DM lo riporta in vita, usa «Riporta in vita» qui sotto o in Combattimento.</div>}
+      {c.state.duplicateActive && <a className="badge magic" href={formatRoute({ name: 'sheet', id: 'vithangor', section: 'risorse' })}>Duplicato attivo</a>}
+      {c.state.concentration && (
+        <span className="badge magic"><Icon name="concentrazione" size={15} />Concentrazione: {c.state.concentration.name}
+          <button className="badge-x" onClick={() => set((x) => withLog({ ...x, state: { ...x.state, concentration: null } }, { type: 'spell', text: `Concentrazione su ${x.state.concentration?.name} terminata.` }))} aria-label="Termina la concentrazione"><Icon name="chiudi" size={13} /></button>
+        </span>
       )}
-      {hp && <HpDialog c={c} d={d} set={set} kind={hp} onClose={() => setHp(null)} />}
-    </section>
+      {c.state.inspiration && <span className="badge gold"><Icon name="ispirazione" size={15} />Ispirazione eroica</span>}
+      {flags.map((f) => <span key={f.id} className={`badge ${f.tone}`}>{hasIcon(f.icon) && <Icon name={f.icon} size={15} />}{f.text}</span>)}
+    </div>
+  );
+}
+
+function Numbers({ c, d, set }: TabProps) {
+  const roll = useD20(c, d);
+  return (
+    <dl className="numbers">
+      <div title={d.acNotes.join(', ')}><dt>Classe Armatura</dt><dd>{d.ac}</dd></div>
+      <div><dt>Velocità</dt><dd>{ftToM(d.speedFt)}</dd></div>
+      <div><dt>CD magia</dt><dd>{d.spellDc}</dd></div>
+      <div><dt>Iniziativa</dt><dd><button className="btn" onClick={() => {
+        if (roll('Iniziativa', { kind: 'initiative' }) && c.state.resources.fate)
+          set((x) => withLog({ ...x, state: { ...x.state, resources: { ...x.state.resources, fate: 0 } } }, { type: 'resource', text: 'Iniziativa: Dono del Fato recuperato.' }));
+      }}>Tira {fmt(d.initiative)}</button></dd></div>
+    </dl>
   );
 }
 
@@ -195,7 +199,7 @@ function RestDialog({ kind, c, d, set, onClose }: TabProps & { kind: 'short' | '
   const healed = rolls.reduce((s, r) => s + Math.max(1, r + d.mods.con), 0);
   const addManual = () => { const v = Number(manual); if (Number.isInteger(v) && v >= 1 && v <= d.hitDice.die && rolls.length < sp.hdLeft) { setRolls([...rolls, v]); setManual(''); } };
   return (
-    <Modal open onClose={onClose} title={kind === 'short' ? 'Riposo breve (1 ora)' : 'Riposo lungo (8 ore)'} art={kind === 'short' ? 'fuoco' : 'zaino'}
+    <Modal open onClose={onClose} title={kind === 'short' ? 'Riposo breve (1 ora)' : 'Riposo lungo (8 ore)'}
       footer={<>
         <button className="btn" onClick={onClose}>Annulla</button>
         <button className="btn primary" disabled={!can} onClick={() => {
@@ -226,46 +230,36 @@ function RestDialog({ kind, c, d, set, onClose }: TabProps & { kind: 'short' | '
 }
 
 export function Sheet({ section }: { section: SectionId }) {
-  const { active, update } = useStore();
+  const { active, update, setRollMode } = useStore();
   const c = active!;
   const d = useMemo(() => derive(c), [c]);
   const [rest, setRest] = useState<'short' | 'long' | null>(null);
   const [levelUp, setLevelUp] = useState(false);
-  useEffect(()=>{window.scrollTo(0,0);},[section]);
+  useEffect(() => { setRollMode('normal'); }, [section, setRollMode]);
   const ex = useExport();
   const sc = subclassById(c.subclassId);
   const props: TabProps = { c, d, set: update };
-  const label = SECTIONS.find((s) => s.id === section)!.label;
   const info = SECTION_INFO[section];
+  const game = section === 'panoramica';
   return (
-    <div className={`sheet-layout in-${section}`}>
-      <div className="palco">
-        <div className="scena-palco">
-          <Chronicle key={section} />
-          <div className="side-id">
-            <span className="origin">Gliecia · Noxis</span><span className="name">{c.name}</span>
-            <span className="cls">Chierico {d.level} · {speciesById(c.speciesId).name.it}{sc && d.level >= 3 ? ` · ${sc.name.it}` : ''}</span>
-            <button className="btn small sali-mobile" onClick={() => setLevelUp(true)}><Icon name="livello" size={16} />Progressione</button>
+    <main className={`sheet in-${section}`}>
+      <section className={`band ${game ? 'band-game' : 'band-slim'} ${section === 'storia' ? 'band-film' : ''}`} aria-label={game ? 'Vithangor adesso' : info.title}>
+        {section === 'storia' ? <><Clip scene="ritratto" /><FilmToggle /></> : <LivingInk c={c} section={section} />}
+        <div className="band-body">
+          <div className="who">
+            <h1>{game ? <>{c.name.split(' ')[0]} <em>{c.name.split(' ').slice(1).join(' ')}</em></> : info.title}</h1>
+            <p>{game ? <>Chierico di livello {d.level}{sc && d.level >= 3 ? `, ${sc.name.it}` : ''}</> : info.help}</p>
+            {game && <button className="btn on-film" onClick={() => setLevelUp(true)}><Icon name="livello" size={18} />{d.level < 20 ? 'Aumenta livello' : 'Rivedi il livello'}</button>}
           </div>
+          <Health {...props} />
+          {game && <Numbers {...props} />}
         </div>
-        <Vitals {...props} onRest={setRest} />
-        <div className="desk-tools">
-          <button onClick={()=>ex.exportJson(c)}><Icon name="scarica" size={16}/>Esporta JSON</button>
-          <button onClick={ex.print}><Icon name="stampa" size={16}/>Stampa</button>
-        </div>
-      </div>
+      </section>
 
-      <main className="sheet-main">
-        {section!=='panoramica' && <div className="section-head">
-          <div className="grow">
-            <h1>{section==='magia'?'Grimorio':section==='storia'?'Diario':label}</h1>
-            <p>{info.help}</p>
-          </div>
-        </div>}
-        {d.warnings.length > 0 && section === 'panoramica' && (
-          <div className="alert warn" style={{ marginBottom: 'var(--s4)' }}><ul style={{ margin: 0 }}>{d.warnings.map((w) => <li key={w}>{w}</li>)}</ul></div>
-        )}
-        {section === 'panoramica' && <OverviewSection {...props} onRest={setRest} />}
+      <div className="work">
+        <ActiveEffects {...props} />
+        {game && d.warnings.length > 0 && <div className="alert warn"><ul>{d.warnings.map((w) => <li key={w}>{w}</li>)}</ul></div>}
+        {game && <GameSection {...props} onRest={setRest} />}
         {section === 'caratteristiche' && <AbilitiesSection {...props} />}
         {section === 'competenze' && <ProficienciesSection {...props} />}
         {section === 'combattimento' && <CombatSection {...props} />}
@@ -273,10 +267,14 @@ export function Sheet({ section }: { section: SectionId }) {
         {section === 'inventario' && <InventoryEditor c={c} set={update} />}
         {section === 'risorse' && <ResourcesSection {...props} onRest={setRest} />}
         {section === 'storia' && <StorySection {...props} />}
-      </main>
+        {game && <div className="desk-tools">
+          <button className="link" onClick={() => ex.exportJson(c)}>Esporta la scheda</button>
+          <button className="link" onClick={ex.print}>Stampa la scheda</button>
+        </div>}
+      </div>
 
       {rest && <RestDialog kind={rest} {...props} onClose={() => setRest(null)} />}
       {levelUp && <Progression c={c} set={update} onClose={() => setLevelUp(false)} />}
-    </div>
+    </main>
   );
 }
