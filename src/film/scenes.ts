@@ -29,4 +29,5 @@ export const PLATES: { title: string; from: number; to: number }[] = [
   { title: 'Tutti i volti', from: 23.6, to: 25.65 },
   { title: 'Un volto solo', from: 25.8, to: 28.9 },
 ];
-export const plateAt = (t: number) => { let i = PLATES.length - 1; while (i > 0 && PLATES[i].from > t + .05) i--; return i; };
+/** Gli spezzoni durano spesso un secondo: si rallentano, fino a poco meno di metà, per arrivare a tre secondi. */
+export const clipRate = (seconds: number) => Math.min(1, Math.max(.45, seconds / 3));
