@@ -4,7 +4,6 @@ import { SCROLL } from '../../state/defaults';
 import { to, type SectionId } from '../../state/router';
 import type { ArtName } from '../../art/art';
 import { Art, InkReveal, WarpLayer } from '../../art/Art';
-import { GraphiteTrail } from '../../effetti/Graphite';
 import { isStill } from '../../motion/motion';
 import type { PageProps } from './parts';
 
@@ -47,7 +46,6 @@ export function Home({ c, d }: Pick<PageProps, 'c' | 'd'>) {
             <WarpLayer name="vithangor-hero-vapore" axis="x" anchor={1} amp={11} speed={.8} wave={.022} className="vapore" />
           </InkReveal>
         </div>
-        <GraphiteTrail />
         <h1 id="nome" className="hero-nome"><span className="rise"><span>Vithangor</span></span><span className="rise cognome"><span>Moskaar</span></span></h1>
         <div className="hero-dati">
           <p className="hero-chi">{speciesById(c.speciesId).name.it.replace(/ \(.*/, '')} di Gliecia<br />Chierico{sc && d.level >= 3 ? <> del {sc.name.it}</> : ''}<br />Discepolo di {c.deity.name}</p>

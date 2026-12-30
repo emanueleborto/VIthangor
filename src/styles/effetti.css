@@ -10,7 +10,7 @@
 .warp { position: absolute; pointer-events: none; }
 .vapore { left: 26.316%; top: 35.069%; width: 20.335%; height: 25.505%; }
 .piuma { left: 71.77%; top: 0; width: 28.23%; height: 51.01%; }
-.graphite, .snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 .traccia { fill: none; stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 1 2; vector-effect: non-scaling-stroke; animation: traccia .5s var(--ease) both; }
 .traccia.rossa { stroke: var(--accent); stroke-width: 1.5; } .traccia.forte { stroke-width: 2.2; animation-duration: .7s; } .traccia.tenue { opacity: .55; }
