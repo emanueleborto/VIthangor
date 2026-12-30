@@ -20,7 +20,7 @@ La scheda nuova parte dal livello 3; una scheda già salvata mantiene il suo. In
 
 | Livello | Scelta |
 | --- | --- |
-| 1 | Sapiente, Taumaturgo, Iniziato alla Magia da mago con SAG. Scudo, Mano magica e Illusione minore |
+| 1 | Sapiente, Taumaturgo, Iniziato alla Magia da mago con SAG. Scudo, Scheggia mentale e Raggio di gelo |
 | 3 | Dominio dell’Inganno |
 | 4 | Incantatore da Guerra, SAG 18 |
 | 7 | Incantesimi potenti |
@@ -44,7 +44,7 @@ Usa Node 22.12+ e npm. Installa con `npm ci`, avvia con `npm run dev`. Esegui `n
 
 I filmati in `public/film` si rigenerano con `arte-film/taglia.sh`, a partire dai video originali. Le nove illustrazioni originali sono in `arte/originali`; `python3 arte/illustrazioni.py` ne ricava i livelli per il web in `public/illustrazioni`. Gli effetti sono in `src/effetti`, i nomi dei file in `src/art/art.ts`. I limiti noti delle regole sono in [REGOLE-DA-RIVEDERE](docs/REGOLE-DA-RIVEDERE.md).
 
-La progressione è definita in `src/state/vithangor.ts`. I dati di gioco sono in `src/data`, i calcoli in `src/rules`.
+La progressione è definita in `src/state/vithangor.ts`; i motivi delle scelte sono in [PROGRESSIONE](docs/PROGRESSIONE.md). I dati di gioco sono in `src/data`, i calcoli in `src/rules`.
 
 ## Licenza dei contenuti
 

@@ -4,6 +4,7 @@ import { derive,spellNumbers } from '../rules/engine';
 import { isPlayable } from '../rules/validation';
 import { d20Test } from '../rules/checks';
 import { SPELL_BY_ID } from '../data';
+import { migrateCharacter } from './storage';
 import { applyShortRest } from '../rules/rest';
 
 for(let level=1;level<=20;level++) test('Vithangor '+level,()=>{
@@ -66,5 +67,61 @@ describe('scheda predefinita', () => {
     expect([c.height, c.appearance]).toEqual(['1,40 m', 'Mio testo']);
     expect(c.age).not.toBe('');
     expect({ ...c, age: '', weight: '' }).toEqual(old);
+  });
+});
+
+describe('lista di incantesimi della campagna', () => {
+  const wanted: Record<number, string[]> = {
+    0: ['guidance', 'toll-the-dead', 'spare-the-dying', 'thaumaturgy', 'sacred-flame', 'word-of-radiance'],
+    1: ['healing-word', 'bless', 'command', 'detect-magic'],
+    2: ['blindness-deafness', 'aid'],
+    3: ['spirit-guardians', 'revivify', 'dispel-magic'],
+    4: ['banishment', 'death-ward'],
+    5: ['summon-celestial', 'mass-cure-wounds', 'greater-restoration'],
+    6: ['heal', 'heroes-feast'], 7: ['power-word-fortify', 'fire-storm', 'conjure-celestial'], 8: ['sunburst', 'holy-aura'], 9: ['mass-heal'],
+  };
+  const domain: Record<number, string[]> = {
+    3: ['charm-person', 'disguise-self', 'invisibility', 'pass-without-trace'], 5: ['hypnotic-pattern', 'nondetection'],
+    7: ['confusion', 'dimension-door'], 9: ['dominate-person', 'modify-memory'],
+  };
+  it('al 20º livello ci sono tutti, al livello di incantesimo giusto', () => {
+    const c = optimized(20), have = [...c.cantrips, ...c.prepared];
+    for (const [l, ids] of Object.entries(wanted)) for (const id of ids) {
+      expect(have, id).toContain(id);
+      expect(SPELL_BY_ID.get(id)!.level, id).toBe(Number(l));
+    }
+    expect(c.magicInitiate).toMatchObject({ cantrips: ['mind-sliver', 'ray-of-frost'], spell: 'shield' });
+  });
+  it('a ogni livello si prepara solo ciò che si può lanciare e salendo esce solo Dardo tracciante, al 14º', () => {
+    for (let l = 1; l <= 20; l++) {
+      const c = optimized(l), d = derive(c);
+      for (const id of [...c.prepared, ...c.cantrips]) {
+        const s = SPELL_BY_ID.get(id)!;
+        expect(s.level, `${id} al ${l}º`).toBeLessThanOrEqual(d.maxSpellLevel);
+        expect(s.classes, id).toContain('cleric');
+      }
+      expect(new Set(c.prepared).size).toBe(c.prepared.length);
+      const always = d.alwaysPrepared.map((x) => x.id);
+      expect([...always].sort()).toEqual(Object.entries(domain).filter(([at]) => Number(at) <= l).flatMap(([, ids]) => ids).sort());
+      if (l > 1) expect(whatChanges(optimized(l - 1), l).leaving, `${l}º`).toEqual(l === 14 ? ['guiding-bolt'] : []);
+    }
+  });
+  it('Scheggia mentale ha tiro salvezza e danni', () => {
+    const s = SPELL_BY_ID.get('mind-sliver')!;
+    expect(s.saves).toEqual(['int']);
+    expect(spellNumbers(s, 0, 11, 5, false).damage[0].text).toBe('3d6');
+  });
+  const v5 = (extra: object) => ({ ...JSON.parse(JSON.stringify(optimized(4))), schemaVersion: 5,
+    prepared: ['bless', 'healing-word', 'cure-wounds', 'guiding-bolt', 'detect-magic', 'aid', 'lesser-restoration'],
+    cantrips: ['guidance', 'sacred-flame', 'toll-the-dead', 'word-of-radiance', 'light'],
+    magicInitiate: { list: 'wizard', ability: 'wis', cantrips: ['mage-hand', 'minor-illusion'], spell: 'shield' }, ...extra });
+  it('una scheda salvata con le vecchie liste passa a quelle nuove', () => {
+    const c = migrateCharacter(v5({ notes: 'Nota' })), b = optimized(4);
+    expect([c.prepared, c.cantrips, c.magicInitiate, c.notes]).toEqual([b.prepared, b.cantrips, b.magicInitiate, 'Nota']);
+  });
+  it('le scelte fatte a mano restano, e la conversione avviene una volta sola', () => {
+    const mine = ['bless', 'silence'];
+    expect(migrateCharacter(v5({ prepared: mine })).prepared).toEqual(mine);
+    expect(migrateCharacter(v5({ schemaVersion: 6 })).cantrips).toContain('light');
   });
 });

@@ -19,12 +19,18 @@ export const SPELLS: SpellData[] = [
   ...(spellsDb.spells as SpellData[]),
   ...(extraSpellsDb.spells as unknown as SpellData[]),
 ].sort((a, b) => a.level - b.level || a.name.it.localeCompare(b.name.it, 'it'));
+/** Tiro salvezza e danni dei trucchetti fuori SRD usati da Vithangor. */
+const CANTRIP_NUMBERS: Record<string, [Ability, string, string]> = {
+  'toll-the-dead': ['wis', '1d8', 'necrotic'],
+  'word-of-radiance': ['con', '1d6', 'radiant'],
+  'mind-sliver': ['int', '1d6', 'psychic'],
+};
 for (const s of SPELLS) {
-  const toll = s.id === 'toll-the-dead';
-  if (!toll && s.id !== 'word-of-radiance') continue;
-  s.saves = [toll ? 'wis' : 'con'];
-  s.damage = [toll ? {dice:'1d8',type:'necrotic'} : {dice:'1d6',type:'radiant'}];
-  s.cantripScaling = [5,11,17];
+  const n = CANTRIP_NUMBERS[s.id];
+  if (!n) continue;
+  s.saves = [n[0]];
+  s.damage = [{ dice: n[1], type: n[2] }];
+  s.cantripScaling = [5, 11, 17];
 }
 export const SPELL_BY_ID = new Map(SPELLS.map((s) => [s.id, s]));
 
