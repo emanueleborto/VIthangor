@@ -78,7 +78,14 @@ dl.hero-num { display: flex; gap: clamp(20px, 2.6vw, 44px); } .hero-num > div { 
 /* ===== Gioco ===== */
 .gioco { padding-top: var(--s4); } .gioco .chi h1 { font-size: clamp(2.6rem, 4.6vw, 5rem); } .chi p { margin: 6px 0 0; color: var(--muted); font-weight: 600; line-height: 1.35; }
 .scena-gioco { position: relative; margin: calc(-1 * var(--s4)) calc(50% - 50vw) var(--s5); padding: var(--s5) max(var(--gutter), calc(50vw - var(--pag) / 2 + var(--gutter))) var(--s5); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, clamp(470px, 45vw, 780px)); min-height: min(66vh, 720px); align-items: center; border-bottom: 1px solid var(--text); }
-.scena-disegno { position: absolute; left: max(-5vw, calc(50vw - var(--pag) / 2 - 96px)); top: 50%; translate: 0 -50%; width: min(72vw, calc(var(--pag) * .72)); }
+/* La figura intera, mazza e stivale compresi: --spazio arriva alla linea diagonale, l'altezza è quella del riquadro. Lo scudo può sfiorarla: a destra il foglio è bianco. */
+@media (min-width: 761px) {
+  .scena-gioco { --spazio: calc(100vw - max(var(--gutter), calc(50vw - var(--pag) / 2 + var(--gutter))) - clamp(470px, 45vw, 780px) - min(3vw, 58px)); }
+  .scena-disegno { position: absolute; left: 0; top: 10px; bottom: 0; width: var(--spazio); container-type: size; } .scena-disegno > .reveal { position: absolute; left: 0; bottom: 0; width: min(132cqw, 150cqh); }
+}
+@media (min-width: 761px) and (max-width: 1100px) { .scena-disegno > .reveal { bottom: auto; top: 50%; translate: 0 -50%; mask-image: linear-gradient(to top, transparent 0, #000 10%); } }
+@media (min-width: 761px) and (max-height: 520px) { .scena-disegno > .reveal { bottom: auto; top: 0; translate: none; } }
+@media (min-width: 2100px) { .scena-disegno > .reveal { left: auto; right: -5cqw; mask-image: linear-gradient(to right, transparent 0, #000 12%); } }
 .scena-dati { position: relative; grid-column: 2; display: grid; gap: var(--s4); padding-left: clamp(60px, 9vw, 160px); }
 .scena-dati::before, .scena-dati::after { content: ''; position: absolute; z-index: 0; inset: -300px -60vw -300px 0; background: var(--bg); clip-path: polygon(min(12vw, 230px) 0, 100% 0, 100% 100%, max(-3vw, -58px) 100%); } .scena-dati::after { background: var(--text); clip-path: polygon(min(12vw, 230px) 0, calc(min(12vw, 230px) + 3px) 0, calc(max(-3vw, -58px) + 9px) 100%, max(-3vw, -58px) 100%); } .scena-dati > * { position: relative; z-index: 1; }
 .scena-dati .vista { justify-self: end; }
@@ -199,7 +206,7 @@ dl.quattro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); ga
 @media (max-width: 1100px) and (orientation: portrait) {
   .hero { --h: 100svh; --f: calc((100vw - 2 * var(--gutter)) / 3.86); --wa: calc((var(--h) - 150px - var(--bar) - 8px - var(--f) * .92) * 1.79); padding-bottom: 0; } .hero-art { right: auto; left: calc(57vw - var(--wa) * .6); bottom: 150px; }
   .hero-nome .cognome { font-size: .32em; } .hero-chi { font-size: clamp(.86rem, 1.9vw, 1.05rem); } dl.hero-num { gap: clamp(16px, 2.4vw, 30px); } .hero-dati { grid-column: 1 / -1; grid-template-columns: 1fr auto auto; align-items: center; gap: var(--s4) clamp(20px, 3.4vw, 40px); height: 150px; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); background: var(--bg); border-top: 1px solid var(--text); }
-  .porte-scena { left: 0; translate: 0 0; animation: cammino 3s .2s cubic-bezier(.6, 0, .25, 1) both; } .porte-testo > p:last-of-type, .porte-testo h1 + p { animation: apri .5s .3s both; } .scena-disegno { left: -14vw; } .scena-gioco { min-height: 0; }
+  .porte-scena { left: 0; translate: 0 0; animation: cammino 3s .2s cubic-bezier(.6, 0, .25, 1) both; } .porte-testo > p:last-of-type, .porte-testo h1 + p { animation: apri .5s .3s both; } .scena-gioco { min-height: 0; }
 }
 
 /* Monitor molto grandi: cresce tutto insieme, non solo i margini. */
