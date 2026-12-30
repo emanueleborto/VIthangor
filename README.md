@@ -20,7 +20,7 @@ La scheda nuova parte dal livello 3; una scheda già salvata mantiene il suo. In
 
 | Livello | Scelta |
 | --- | --- |
-| 1 | Sapiente, Taumaturgo, Iniziato alla Magia da mago con SAG. Scudo, Mano magica e Illusione minore |
+| 1 | Sapiente, Taumaturgo, Iniziato alla Magia da mago con SAG. Scudo, Scheggia mentale e Raggio di gelo |
 | 3 | Dominio dell’Inganno |
 | 4 | Incantatore da Guerra, SAG 18 |
 | 7 | Incantesimi potenti |

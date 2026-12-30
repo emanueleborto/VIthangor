@@ -10,29 +10,60 @@ const choices: Record<number, LevelChoice> = {
   16: {kind:'feat',featId:'skill-expert',ability:'con'},
   19: {kind:'feat',featId:'boon-of-fate',ability:'wis'},
 };
+/** Incantesimi aggiunti a ogni livello: è la lista di Emanuele, più Individuazione del magico per il posto libero. */
 export const additions = [
-  ['bless','healing-word','cure-wounds','guiding-bolt'], ['detect-magic'], ['aid'],
-  ['lesser-restoration'], ['spirit-guardians','revivify'], ['dispel-magic'],
+  ['bless','healing-word','command','sanctuary'], ['detect-magic'], ['aid'],
+  ['blindness-deafness'], ['spirit-guardians','revivify'], ['dispel-magic'],
   ['death-ward'], ['banishment'], ['greater-restoration','mass-cure-wounds'],
-  ['commune'], ['heal'], [], ['divine-word'], [], ['holy-aura'], [],
-  ['mass-heal'], ['word-of-recall'], ['sunburst'], ['freedom-of-movement'],
+  ['summon-celestial'], ['heal'], [], ['conjure-celestial'], [], ['sunburst'], [],
+  ['mass-heal'], ['power-word-fortify'], ['fire-storm'], ['flame-strike'],
 ];
+const cantripList = ['guidance','sacred-flame','toll-the-dead','thaumaturgy','spare-the-dying','word-of-radiance'];
+const cantripCount = (level: number) => 4+Number(level>=4)+Number(level>=10);
+const miCantrips = ['mind-sliver','ray-of-frost'];
+
+/** Liste consigliate fino allo schema 5: servono solo a riconoscere le schede mai personalizzate. */
+const old = {
+  additions: [
+    ['bless','healing-word','cure-wounds','guiding-bolt'], ['detect-magic'], ['aid'],
+    ['lesser-restoration'], ['spirit-guardians','revivify'], ['dispel-magic'],
+    ['death-ward'], ['banishment'], ['greater-restoration','mass-cure-wounds'],
+    ['commune'], ['heal'], [], ['divine-word'], [], ['holy-aura'], [],
+    ['mass-heal'], ['word-of-recall'], ['sunburst'], ['freedom-of-movement'],
+  ],
+  cantrips: ['guidance','sacred-flame','toll-the-dead','word-of-radiance','light','thaumaturgy'],
+  mi: ['mage-hand','minor-illusion'],
+};
+const same = (a: string[], b: string[]) => a.length === b.length && b.every((id) => a.includes(id));
+
+/** v6: passa alle liste nuove solo dove la scheda aveva ancora quelle consigliate; le scelte fatte a mano restano. */
+export function adoptSpellList(c: Character): Character {
+  if (c.id !== 'vithangor') return c;
+  const n = cantripCount(c.level), mi = c.magicInitiate;
+  return {
+    ...c,
+    prepared: same(c.prepared, old.additions.slice(0, c.level).flat()) ? additions.slice(0, c.level).flat() : c.prepared,
+    cantrips: same(c.cantrips, old.cantrips.slice(0, n)) ? cantripList.slice(0, n) : c.cantrips,
+    magicInitiate: mi.list === 'wizard' && same(mi.cantrips, old.mi) ? { ...mi, cantrips: [...miCantrips] } : mi,
+  };
+}
+
 export const milestones = [
-  'Sapiente, Taumaturgo e Iniziato alla Magia. Scudo, Mano Magica e Illusione Minore usano Saggezza.',
+  'Sapiente, Taumaturgo e Iniziato alla Magia. Scudo, Scheggia mentale e Raggio di gelo usano Saggezza.',
   'Scintilla divina e Scacciare non morti.',
   'Dominio dell’Inganno. Benedizione dell’Ingannatore e duplicato.',
-  'Incantatore da Guerra · SAG 18. Vantaggio per mantenere la concentrazione. Luce.',
+  'Incantatore da Guerra · SAG 18. Vantaggio per mantenere la concentrazione. Salvare i morenti.',
   'Punire non morti. Due dadi per i trucchetti offensivi.',
   'Scambia posizione con il duplicato quando lo crei o lo muovi.',
   'Incantesimi potenti. Aggiungi SAG ai danni dei trucchetti da chierico.',
   'Saggezza 20. Bonus ai danni dei trucchetti +5.',
   'Ultimi due incantesimi di dominio e primo slot di 5°.',
-  'Intervento divino e Taumaturgia.',
+  'Intervento divino e Parola radiosa. Evoca spirito celestiale richiede un reliquiario da 500 mo.',
   'Tre dadi per i trucchetti offensivi.',
   'Resiliente · COS 17. Competenza nei tiri salvezza su Costituzione.',
   'Scintilla divina sale a 3d8 + 5.',
   'Dopo un trucchetto da chierico che infligge danni puoi assegnare 10 PF temporanei.',
-  'Primo slot di 8°. Ricorda il reliquiario per Aura Sacra.',
+  'Primo slot di 8° ed Esplosione solare.',
   'Esperto in Abilità · COS 18. Competenza e maestria in Inganno. PF ricalcolati per tutti i livelli.',
   'Duplicato migliorato. Quattro dadi per i trucchetti offensivi.',
   'Quattro usi di Incanalare divinità. Scintilla divina sale a 4d8 + 5.',
@@ -49,9 +80,9 @@ export function optimized(level = 1): Character {
     classSkills:['insight','persuasion'], languages:['common','dwarvish','elvish'],
     background:{kind:'srd',id:'sage'}, backgroundAsi:{wis:2,con:1},
     pointBuy:{str:8,dex:14,con:15,int:8,wis:15,cha:10},
-    magicInitiate:{list:'wizard',ability:'wis',cantrips:['mage-hand','minor-illusion'],spell:'shield'},
+    magicInitiate:{list:'wizard',ability:'wis',cantrips:[...miCantrips],spell:'shield'},
     levelChoices:Object.fromEntries(Object.entries(choices).filter(([l])=>+l<=level)),
-    cantrips:['guidance','sacred-flame','toll-the-dead','word-of-radiance','light','thaumaturgy'].slice(0,4+Number(level>=4)+Number(level>=10)),
+    cantrips:cantripList.slice(0,cantripCount(level)),
     prepared:additions.slice(0,level).flat(),
     equipment:{classOption:'A',backgroundOption:'A',applied:false},
   });

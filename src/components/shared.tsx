@@ -63,6 +63,7 @@ export function SpellDetail({ s, d, slotLevel, showEn: showEnInit = false, c, se
           {nums?.damage.map((x, i) => <span key={i}>{x.text} {damagePhrase(x.type)}{i < nums.damage.length - 1 ? ' + ' : '. '}</span>)}
           {s.id==='toll-the-dead' && <p>Un bersaglio visibile. Se gli mancano PF usa d12 invece dei d8. Nessun danno se supera il tiro.</p>}
           {s.id==='word-of-radiance' && <p>Ogni creatura visibile che scegli entro 1,5 m tira separatamente. Chi supera il tiro evita i danni.</p>}
+          {s.id==='mind-sliver' && <p>Un bersaglio visibile. Se fallisce subisce anche −1d4 al prossimo tiro salvezza prima della fine del tuo turno successivo.</p>}
           {nums?.damage.filter(x=>/^\d+d\d+(?: *[+-]\d+)?$/.test(x.text)).map(x=><div className="row" key={x.type}>
             <button className="btn small" onClick={()=>rollEffect(s.name.it,x.text,damagePhrase(x.type))}>Tira {x.text}</button>
             {s.id==='toll-the-dead' && <button className="btn small" onClick={()=>rollEffect(s.name.it,x.text.replace('d8','d12'),damagePhrase(x.type))}>Se è ferito: {x.text.replace('d8','d12')}</button>}

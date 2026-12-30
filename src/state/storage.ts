@@ -4,6 +4,7 @@ import { MASKS, type Character, type Library } from '../types';
 import { ALIGNMENTS, BACKGROUNDS, DATA_VERSION, SPELLS } from '../data';
 import { newCharacter, SCHEMA_VERSION } from './defaults';
 import { uid } from '../rules/rest';
+import { adoptSpellList } from './vithangor';
 
 const KEY = 'vithangor:scheda:v1';
 export const EXPORT_FORMAT = 'dnd55-character-builder';
@@ -52,7 +53,8 @@ export function migrateCharacter(raw: unknown): Character {
   c.schemaVersion = SCHEMA_VERSION;
   c.level = Math.min(20, Math.max(1, Math.round(c.level)));
   if (!Array.isArray(c.state.slotsExpended) || c.state.slotsExpended.length < 9) c.state.slotsExpended = [...(c.state.slotsExpended ?? []), 0, 0, 0, 0, 0, 0, 0, 0, 0].slice(0, 9);
-  return c;
+  // v6: la lista di incantesimi scelta per la campagna, livello per livello.
+  return version < 6 ? adoptSpellList(c) : c;
 }
 
 /** v3: Iniziato alla Magia con lista esplicita, risorse per istanza, voci «manual:» ricondotte al database. */

@@ -2,7 +2,7 @@ import homebrew from '../data/homebrew/vithangor.json';
 import type { Character, Deity, PlayState } from '../types';
 import { uid } from '../rules/rest';
 
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 export const emptyState = (): PlayState => ({
   hpCurrent: 0,
