@@ -7,17 +7,26 @@ import { Field, Icon, Modal, Panel } from '../ui';
 import { hasIcon } from '../art/icons';
 import type { TabProps } from './types';
 
-/** Resistenze, vulnerabilità o immunità concesse da oggetti, incantesimi o dal DM. */
-function DefenseEditor({ label, value, onChange }: { label: string; value: string[]; onChange: (v: string[]) => void }) {
+type Defense = 'resistances' | 'vulnerabilities' | 'immunities';
+const DEFENSES: [Defense, string, string][] = [['resistances', 'Resistenza', 'danni dimezzati'], ['vulnerabilities', 'Vulnerabilità', 'danni raddoppiati'], ['immunities', 'Immunità', 'nessun danno']];
+
+/** Difese concesse da oggetti, incantesimi o dal DM: una riga per tipo di danno, una colonna per effetto. */
+function DefenseTable({ value, onChange }: { value: Record<Defense, string[]>; onChange: (k: Defense, v: string[]) => void }) {
   return (
-    <fieldset className="field" style={{ border: 0, padding: 0, margin: 0 }}>
-      <legend style={{ fontSize: 'var(--t-s)', fontWeight: 600, color: 'var(--muted)', marginBottom: 6 }}>{label}</legend>
-      <div className="row" style={{ gap: 6 }}>
+    <table className="difese">
+      <thead><tr><th scope="col">Danni</th>{DEFENSES.map(([k, t, note]) => <th key={k} scope="col">{t}<small>{note}</small></th>)}</tr></thead>
+      <tbody>
         {Object.entries(DAMAGE_TYPES).map(([id, it]) => (
-          <button key={id} type="button" className={`btn small ${value.includes(id) ? 'on' : ''}`} aria-pressed={value.includes(id)} onClick={() => onChange(value.includes(id) ? value.filter((x) => x !== id) : [...value, id])}>{hasIcon(id) && <Icon name={id} size={16} />}{it}</button>
+          <tr key={id}>
+            <th scope="row"><span>{hasIcon(id) && <Icon name={id} size={18} />}{it}</span></th>
+            {DEFENSES.map(([k, t]) => {
+              const on = value[k].includes(id);
+              return <td key={k}><label><input type="checkbox" checked={on} aria-label={`${t}: ${it}`} onChange={() => onChange(k, on ? value[k].filter((x) => x !== id) : [...value[k], id])} /></label></td>;
+            })}
+          </tr>
         ))}
-      </div>
-    </fieldset>
+      </tbody>
+    </table>
   );
 }
 
@@ -43,11 +52,11 @@ export function NotesTab({ c, set }: TabProps) {
   const m = c.manual;
   const setM = (p: Partial<typeof m>) => set((x) => ({ ...x, manual: { ...x.manual, ...p } }));
   return (
-    <div className="stack">
-      <Panel title="Note di sessione"><textarea rows={14} value={c.notes} onChange={(e) => set((x) => ({ ...x, notes: e.target.value }))} placeholder="Appunti, PNG, indizi, tesori…" /></Panel>
+    <div className="note-griglia">
+      <Panel title="Note di sessione" className="note-larghe"><textarea aria-label="Note di sessione" rows={8} value={c.notes} onChange={(e) => set((x) => ({ ...x, notes: e.target.value }))} placeholder="Appunti, PNG, indizi, tesori…" /></Panel>
       <Panel title="Modifiche manuali">
         <p className="muted">Per oggetti magici, effetti temporanei o decisioni del DM. Vengono sommate ai valori calcolati e mostrate come «bonus manuale».</p>
-        <div className="grid g3">
+        <div className="grid modifiche">
           <Field label="Bonus PF massimi"><input type="number" value={m.hpMaxBonus} onChange={(e) => setM({ hpMaxBonus: Number(e.target.value) || 0 })} /></Field>
           <Field label="Bonus CA"><input type="number" value={m.acBonus} onChange={(e) => setM({ acBonus: Number(e.target.value) || 0 })} /></Field>
           <Field label="Bonus iniziativa"><input type="number" value={m.initiativeBonus} onChange={(e) => setM({ initiativeBonus: Number(e.target.value) || 0 })} /></Field>
@@ -57,11 +66,7 @@ export function NotesTab({ c, set }: TabProps) {
       </Panel>
       <Panel title="Difese aggiuntive">
         <p className="muted">La resistenza al veleno del nano è già inclusa. Aggiungi qui solo quelle che vengono da oggetti, incantesimi o dal DM: il calcolo dei danni le applica.</p>
-        <div className="stack">
-          <DefenseEditor label="Resistenze (danni dimezzati)" value={m.resistances} onChange={(resistances) => setM({ resistances })} />
-          <DefenseEditor label="Vulnerabilità (danni raddoppiati)" value={m.vulnerabilities} onChange={(vulnerabilities) => setM({ vulnerabilities })} />
-          <DefenseEditor label="Immunità (nessun danno)" value={m.immunities} onChange={(immunities) => setM({ immunities })} />
-        </div>
+        <DefenseTable value={m} onChange={(k, v) => setM({ [k]: v })} />
       </Panel>
     </div>
   );

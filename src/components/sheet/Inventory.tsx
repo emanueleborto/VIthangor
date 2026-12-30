@@ -9,6 +9,8 @@ import { uid } from '../../rules/rest';
 import { Field, Modal, Panel, RichText } from '../ui';
 
 type SetFn = (fn: (c: Character) => Character) => void;
+/** A sinistra ciò che si indossa, a destra lo zaino. */
+const SIDES: ItemCategory[][] = [['weapon', 'armor', 'shield', 'magic', 'personal'], ['gear']];
 const CATS: ItemCategory[] = ['weapon', 'armor', 'shield', 'gear', 'magic', 'personal'];
 const CAT_ICON: Record<ItemCategory, IconName> = { weapon: 'weapon', armor: 'armor', shield: 'shield', gear: 'gear', magic: 'magic', personal: 'personal' };
 const COINS: { k: keyof Character['coins']; label: string }[] = [
@@ -56,11 +58,19 @@ export function InventoryEditor({ c, set }: { c: Character; set: SetFn }) {
         <p className="muted" style={{ margin: 0 }}><small>Puoi trasportare Forza × 7,5 kg ({lbToKg(d.capacity.carryLb)}) e trascinare, sollevare o spingere il doppio ({lbToKg(d.capacity.dragLb)}): oltre il primo valore, mentre lo fai, la velocità non supera 1,5 m. Cinquanta monete pesano mezzo chilo.</small></p>
       </Panel>
 
-      {CATS.map((cat) => {
+      <Panel title="Monete" id="monete">
+        <div className="monete">
+          {COINS.map(({ k, label }) => (
+            <label key={k} className={`field moneta m-${k}`}><span>{label}</span><input type="number" min={0} value={c.coins[k]} onChange={(e) => { const v = Math.max(0, Math.floor(Number(e.target.value) || 0)); set((x) => ({ ...x, coins: { ...x.coins, [k]: v } })); }} /></label>
+          ))}
+        </div>
+      </Panel>
+
+      {SIDES.map((side, i) => <div key={i} className="lato">{side.map((cat) => {
         const items = c.inventory.filter((i) => i.category === cat);
         if (!items.length) return null;
         return (
-          <Panel key={cat} title={CATEGORY_LABEL[cat]} className="categoria">
+          <Panel key={cat} title={CATEGORY_LABEL[cat]} className="categoria" actions={<span className="misure" aria-hidden="true"><span>N.</span><span>Peso</span><span>Valore</span></span>}>
             <div className="list">
               {items.map((i) => (
                 <div key={i.uid} className="li oggetto">
@@ -68,11 +78,11 @@ export function InventoryEditor({ c, set }: { c: Character; set: SetFn }) {
                     <label className="check" title="Equipaggiato"><input type="checkbox" checked={i.equipped} onChange={() => toggleEquip(i)} aria-label={`Equipaggia ${i.name}`} /></label>
                   ) : <span aria-hidden="true" className="punta" />}
                   <div className="grow">
-                    <div><strong>{i.name}</strong> {i.equipped && <span className="badge ok">In uso</span>} {i.homebrew && <span className="badge homebrew">Homebrew</span>}</div>
+                    <div className="oggetto-nome"><strong>{i.name}</strong>{i.equipped && <em className="on">In uso</em>}{i.homebrew && <em>Homebrew</em>}</div>
                     {i.properties && <small className="muted">{i.properties}</small>}
-                    {i.description && <details className="oggetto-testo"><summary>Leggi la descrizione</summary><RichText text={i.description} /></details>}
+                    {i.description && <details className="oggetto-testo"><summary>Descrizione</summary><RichText text={i.description} /></details>}
                   </div>
-                  <span className="misure mono muted"><span title="Quantità">×{i.qty}</span><span>{lbToKg(i.weightLb * i.qty)}</span><span>{i.valueGp.toLocaleString('it-IT')} mo</span></span>
+                  <span className="misure mono muted"><span title="Quantità"><span className="sr-only">Quantità </span>{i.qty}</span><span>{lbToKg(i.weightLb * i.qty)}</span><span>{i.valueGp.toLocaleString('it-IT')} mo</span></span>
                   <span className="azioni-riga">
                   <button className="btn ghost small" onClick={() => { setIsNew(false); setEdit({ ...i }); }} aria-label={`Modifica ${i.name}`}><Icon name="modifica" size={16} /></button>
                   <button className="btn ghost small" onClick={() => { remove(i.uid); toast(`${i.name} rimosso dall'inventario.`); }} aria-label={`Rimuovi ${i.name}`}><Icon name="elimina" size={16} /></button>
@@ -82,16 +92,8 @@ export function InventoryEditor({ c, set }: { c: Character; set: SetFn }) {
             </div>
           </Panel>
         );
-      })}
+      })}</div>)}
       {c.inventory.length === 0 && <div className="alert info">Inventario vuoto. Aggiungi l'equipaggiamento iniziale o un oggetto.</div>}
-
-      <Panel title="Monete" id="monete">
-        <div className="monete">
-          {COINS.map(({ k, label }) => (
-            <label key={k} className={`field moneta m-${k}`}><span>{label}</span><input type="number" min={0} value={c.coins[k]} onChange={(e) => { const v = Math.max(0, Math.floor(Number(e.target.value) || 0)); set((x) => ({ ...x, coins: { ...x.coins, [k]: v } })); }} /></label>
-          ))}
-        </div>
-      </Panel>
 
       <Modal open={!!edit} onClose={() => setEdit(null)} title={isNew ? 'Nuovo oggetto' : 'Modifica oggetto'}
         footer={<><button className="btn" onClick={() => setEdit(null)}>Annulla</button><button className="btn primary" disabled={!edit?.name.trim()} onClick={() => { save(edit!); setEdit(null); }}>Salva</button></>}>

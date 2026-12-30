@@ -58,7 +58,7 @@ export function Personaggio(props: PageProps) {
       <Privilegi {...props} />
       <CharacterStudy />
       <Abilities {...props} />
-      <section id="competenze" aria-label="Competenze"><ProficienciesSection {...props} /></section>
+      <section id="competenze" aria-labelledby="comp-t"><ProficienciesSection {...props} /></section>
       <section id="progressione" className="progressione" aria-labelledby="pro-t">
         <div className="sez-testa"><h2 id="pro-t">Progressione</h2><p>{milestones[d.level - 1]}</p></div>
         <ol className="venti" aria-label="Livelli da 1 a 20">{milestones.map((m, i) => <li key={i} className={i + 1 === d.level ? 'ora' : i + 1 < d.level ? 'fatto' : ''} title={m} aria-current={i + 1 === d.level ? 'step' : undefined}>{i + 1}</li>)}</ol>

@@ -21,6 +21,11 @@ export function SpellTags({ s }: { s: SpellData }) {
   );
 }
 
+/** Gli stessi segni come testo piano, per gli elenchi: niente riquadri in fila. */
+export function SpellMarks({ s }: { s: SpellData }) {
+  return <>{s.concentration && <em className="conc">Concentrazione</em>}{s.ritual && <em>Rituale</em>}{s.homebrew && <em>Homebrew</em>}</>;
+}
+
 const BOOK_SHORT: Record<string, string> = {
   'Manuale del Giocatore (2024)': 'Manuale del Giocatore',
   'Heroes of Faerûn (2025)': 'Heroes of Faerûn',
@@ -126,18 +131,14 @@ export function FeatureBody({ f, c, set }: { f: AnyFeature; c?: Character; set?:
 }
 
 export function FeatureCard({ f, c, set, compact }: { f: AnyFeature; c?: Character; set?: SetFn; compact?: boolean }) {
-  const [open, setOpen] = useState(!compact);
+  const lv = f.unlockLevel ?? f.level;
+  const about = <p className="priv-fonte"><span>{f.name.en}</span><SourceBadge source={f.sourceLabel} srd={f.srd} /></p>;
+  if (!compact) return <div className="stack" style={{ gap: 6 }}>{about}<FeatureBody f={f} c={c} set={set} /></div>;
   return (
-    <div className="li" style={{ alignItems: 'flex-start', flexDirection: 'column', gap: 6 }}>
-      <div className="row" style={{ width: '100%' }}>
-        <button className="btn ghost small" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={`${open ? 'Chiudi' : 'Leggi'} ${f.name.it}`}><Icon name={open ? 'su' : 'giu'} size={16} /></button>
-        <strong>{f.name.it}</strong>
-        <span className="muted" style={{ fontSize: '.85rem' }}>{f.name.en}</span>
-        <span className="badge">Liv. {f.unlockLevel ?? f.level}{f.unlockLevel && f.unlockLevel !== f.level ? ` (orig. ${f.level}º)` : ''}</span>
-        <span className="right"><SourceBadge source={f.sourceLabel} srd={f.srd} /></span>
-      </div>
-      {open && <div style={{ width: '100%', paddingLeft: 6 }}><FeatureBody f={f} c={c} set={set} /></div>}
-    </div>
+    <details className="voce">
+      <summary><span>{f.name.it}</span><small>{lv}º{f.unlockLevel && f.unlockLevel !== f.level ? ` (orig. ${f.level}º)` : ''}</small></summary>
+      <div className="voce-testo">{about}<FeatureBody f={f} c={c} set={set} /></div>
+    </details>
   );
 }
 

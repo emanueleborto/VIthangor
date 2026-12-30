@@ -1,4 +1,5 @@
-// Gioco: tutto ciò che serve in un turno, senza cambiare pagina. Due modi: con l'illustrazione grande o compatto.
+// Gioco: prima ciò che si usa ogni turno (attacchi, magie), poi le risorse, sotto prove e condizioni.
+// Tutto ciò che serve in un turno, senza cambiare pagina. Due modi: con l'illustrazione grande o compatto.
 import { useState } from 'react';
 import { ABILITIES, type SpellData } from '../../types';
 import { abilityName, abilityShort, CONDITIONS, DAMAGE_TYPES, SPELL_BY_ID, subclassById } from '../../data';
@@ -90,8 +91,9 @@ function Attacks({ c, d }: TabProps) {
       {d.divineStrikeDice && <div className="strike"><span><strong>Colpo divino</strong><small>una volta per turno, dopo un colpo a segno</small></span><button className="colpo danno" disabled={blocked} onClick={() => damage('Colpo divino', d.divineStrikeDice!, 'danni radiosi o necrotici')}><small>Danni</small><b>{d.divineStrikeDice}</b></button></div>}
       {d.attacks.length === 0 && <p className="muted">Nessuna arma in uso. <a href={to('inventario', 'oggetti')}>Impugnane una dall'inventario</a>.</p>}
       <div className="strike">
-        <span><strong>Attacco con incantesimo</strong><small>CD {d.spellDc} per i tiri salvezza</small></span>
-        <button className="colpo" disabled={!d.canCast.ok} onClick={() => roll('Attacco con incantesimo', { kind: 'attack', ability: 'wis', bonus: d.spellAttack })}><small>Attacca</small><b>{fmt(d.spellAttack)}</b></button>
+        <span><strong>Incantesimo</strong><small>attacco o tiro salvezza</small></span>
+        <button className="colpo" disabled={!d.canCast.ok} onClick={() => roll('Attacco con incantesimo', { kind: 'attack', ability: 'wis', bonus: d.spellAttack })}><small>Attacca</small><b>{fmt(d.spellAttack)}</b><span className="sr-only"> con incantesimo</span></button>
+        <span className="colpo fisso"><small>CD</small><b>{d.spellDc}</b></span>
       </div>
     </Panel>
   );
@@ -127,12 +129,12 @@ function ReadySpells(props: TabProps) {
           const { s, mi } = entry;
           const n = spellNumbers(s, s.level, d.level, d.mods.wis, !mi && d.potentSpellcasting);
           const free = mi && d.magicInitiate.some((m) => m.key === mi && !m.freeUsed);
-          const facts = [s.level ? `${s.level}º livello` : 'Trucchetto', s.castingTime.it.split(',')[0], s.saves.length ? `TS ${s.saves.map(abilityShort).join('/')}` : null, s.concentration ? 'concentrazione' : null, s.ritual ? 'rituale' : null].filter(Boolean).join(', ');
+          const facts = [s.castingTime.it.split(',')[0], s.range.it.replace(' metri', ' m'), s.saves.length ? `TS ${s.saves.map(abilityShort).join('/')}` : null, s.concentration ? 'concentrazione' : null, s.ritual ? 'rituale' : null].filter(Boolean).join(', ');
           return (
             <button className="ready-row" key={s.id} onClick={() => open(entry)}>
               <i className={`grado ${s.concentration ? 'conc' : ''}`} aria-hidden="true">{s.level || 'T'}</i>
-              <span><span className="sr-only">Lancia </span><strong>{s.name.it}</strong><small>{facts}</small></span>
-              <span className="value">{free ? 'Gratuito' : n.healing ?? n.damage[0]?.text ?? (s.id === 'heal' ? '70 PF' : s.id === 'mass-heal' ? '700 PF' : s.range.it.replace(' metri', ' m'))}</span>
+              <span><span className="sr-only">Lancia </span><strong>{s.name.it}</strong><small><span className="sr-only">{s.level ? `${s.level}º livello, ` : 'Trucchetto, '}</span>{facts}{free && <em>, lancio gratuito</em>}</small></span>
+              <span className="value">{n.healing ?? n.damage[0]?.text ?? (s.id === 'heal' ? '70 PF' : s.id === 'mass-heal' ? '700 PF' : '')}</span>
             </button>
           );
         })}
@@ -150,7 +152,7 @@ function Checks({ c, d }: TabProps) {
   const [all, expand] = useState(false);
   const skills = all ? d.skills : FREQUENT.map((id) => d.skills.find((s) => s.id === id)!).filter(Boolean);
   return (
-    <Panel title="Prove" className="checks">
+    <Panel title="Prove" className="checks" actions={<a href={to('personaggio', 'caratteristiche')}>Scheda completa</a>}>
       <table className="abilities">
         <thead><tr><th scope="col">Caratteristica</th><th scope="col">Prova</th><th scope="col">Salvezza</th></tr></thead>
         <tbody>
@@ -163,12 +165,11 @@ function Checks({ c, d }: TabProps) {
           ))}
         </tbody>
       </table>
-      <div className="prove">
-        {skills.map((s) => <button key={s.id} className={s.proficient ? 'pro' : ''} title={abilityName(s.ability)} onClick={() => roll(s.name, { kind: 'check', ability: s.ability, skillId: s.id })}><span>{s.name}</span><b>{fmt(s.bonus)}</b></button>)}
-      </div>
-      <div className="check-links">
-        <button className="link" aria-expanded={all} onClick={() => expand(!all)}>{all ? 'Solo le frequenti' : 'Tutte le 18 abilità'}</button>
-        <a href={to('personaggio', 'caratteristiche')}>Scheda completa</a>
+      <div className="abilita">
+        <p className="abilita-testa"><span>{all ? 'Tutte le abilità' : 'Abilità frequenti'}</span><button className="link" aria-expanded={all} onClick={() => expand(!all)}>{all ? 'Solo le frequenti' : 'Tutte le 18 abilità'}</button></p>
+        <div className={`prove ${all ? 'tutte' : ''}`}>
+          {skills.map((s) => <button key={s.id} className={s.proficient ? 'pro' : ''} title={abilityName(s.ability)} onClick={() => roll(s.name, { kind: 'check', ability: s.ability, skillId: s.id })}><span>{s.name}</span><b>{fmt(s.bonus)}</b></button>)}
+        </div>
       </div>
     </Panel>
   );
@@ -210,24 +211,24 @@ export function Gioco({ c, d, set }: PageProps) {
       {d.warnings.length > 0 && <div className="alert warn"><ul>{d.warnings.map((w) => <li key={w}>{w}</li>)}</ul></div>}
       <DeathPanel {...p} />
       <div className="tavolo">
-        <div className="col col-a">
-          {compact && <><div className="testa-compatta"><Art name="vithangor-combat" sizes="420px" />{who}</div>{modes}<Vitals {...p} /></>}
-          <HitDicePanel c={c} d={d} onRest={(k) => act(k === 'short' ? 'breve' : 'lungo')} />
-          <ChannelPanel {...p} />
-          <OtherResources {...p} />
-          <Inspiration {...p} />
-        </div>
+        {compact && <div className="col col-a"><div className="testa-compatta"><Art name="vithangor-combat" sizes="420px" />{who}</div>{modes}<Vitals {...p} /></div>}
         <div className="col col-b">
           <RollMode />
           <Attacks {...p} />
-          <Checks {...p} />
           <TurnPanel d={d} />
-          <div id="condizioni"><ConditionsPanel {...p} /></div>
         </div>
         <div className="col col-c">
           <Concentration {...p} />
           <ReadySpells {...p} />
         </div>
+        <div className="col col-r">
+          <HitDicePanel c={c} d={d} onRest={(k) => act(k === 'short' ? 'breve' : 'lungo')} />
+          <ChannelPanel {...p} />
+          <OtherResources {...p} />
+          <Inspiration {...p} />
+        </div>
+        <Checks {...p} />
+        <div id="condizioni" className="col-e"><ConditionsPanel {...p} /></div>
       </div>
       <p className="strumenti"><button className="link" onClick={() => ex.exportJson(c)}>Esporta la scheda</button><button className="link" onClick={ex.print}>Stampa la scheda</button></p>
     </main>

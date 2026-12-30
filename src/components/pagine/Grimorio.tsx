@@ -9,11 +9,11 @@ import { SpellMotif } from '../../effetti/SpellMotif';
 import { StudyLight } from '../../effetti/Study';
 import { useWide } from '../../motion/motion';
 import { Icon } from '../art/Icon';
-import { levelLabel, SpellDetail, SpellTags } from '../shared';
-import { CastDialog, MagicInitiatePanel, SchoolMark, spellFacts } from '../sheet/casting';
+import { levelLabel, SpellDetail, SpellMarks } from '../shared';
+import { CastDialog, MagicInitiatePanel, SchoolMark, SpellFacts } from '../sheet/casting';
 import { SlotPips } from '../sheet/actions';
 import { SpellPreparation } from '../spells/SpellPreparation';
-import { Modal, Voci } from '../ui';
+import { Modal } from '../ui';
 import { Dominio } from './Dominio';
 import { Head, type PageProps } from './parts';
 
@@ -80,7 +80,7 @@ function SpellBook({ c, d, set }: PageProps) {
           <div className="seg"><button aria-pressed={mode === 'mine'} onClick={() => setMode('mine')}>Pronti</button><button aria-pressed={mode === 'all'} onClick={() => setMode('all')}>Tutti</button></div>
           <div className="livelli" role="group" aria-label="Filtra per livello">
             <button aria-pressed={lvl === 'all'} onClick={() => setLvl('all')}>Tutti</button>
-            {levels.map((l) => <button key={l} aria-pressed={lvl === String(l)} aria-label={levelLabel(l)} onClick={() => setLvl(lvl === String(l) ? 'all' : String(l))}>{l === 0 ? 'T' : l}</button>)}
+            {levels.map((l) => <button key={l} aria-pressed={lvl === String(l)} aria-label={l === 0 ? 'Trucchetti' : levelLabel(l)} onClick={() => setLvl(lvl === String(l) ? 'all' : String(l))}>{l === 0 ? 'Trucchetti' : `${l}º`}</button>)}
           </div>
           <details className="altri-filtri"><summary>Altri filtri{extra ? ` (${extra})` : ''}</summary><div className="row">
             <select aria-label="Filtra per scuola" value={school} onChange={(e) => setSchool(e.target.value)}><option value="all">Ogni scuola</option>{Object.entries(SCHOOLS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
@@ -102,8 +102,8 @@ function SpellBook({ c, d, set }: PageProps) {
                   <div key={s.id} className={`magia-riga ${view?.id === s.id ? 'scelta' : ''} ${own ? '' : 'altrui'}`}>
                     <SchoolMark s={s} />
                     <button type="button" className="magia-apri" aria-pressed={view?.id === s.id} onClick={() => pick(s)}>
-                      <span className="magia-nome"><strong>{s.name.it}</strong><SpellTags s={s} />{!own ? <em>Non preparato</em> : own.tag !== 'Conosciuto' && own.tag !== 'Preparato' ? <em>{own.tag}</em> : null}</span>
-                      <Voci v={spellFacts(s, n, d.spellDc, d.spellAttack)} />
+                      <span className="magia-nome"><strong>{s.name.it}</strong><SpellMarks s={s} />{!own ? <em>Non preparato</em> : own.tag !== 'Conosciuto' && own.tag !== 'Preparato' ? <em>{own.tag}</em> : null}</span>
+                      <SpellFacts s={s} n={n} dc={d.spellDc} atk={d.spellAttack} />
                     </button>
                     {!own && d.level >= 10 && castOptions(s, c, d).some((o) => o.mode.kind === 'di' && o.available) && <button className="btn small" onClick={() => setCast({ s })}>Intervento divino</button>}
                     {own && <button className="btn small cast" onClick={() => { pick(s); setCast({ s }); }}>Lancia<span className="sr-only"> {s.name.it}</span></button>}

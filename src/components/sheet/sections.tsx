@@ -1,7 +1,7 @@
 // Sezioni della scheda. Ogni valore arriva dal motore (derive, checks, combat): la UI non calcola regole.
 import { useState } from 'react';
 import { ABILITIES, type Ability } from '../../types';
-import { COMBAT_ACTIONS, CONDITIONS, SKILLS, abilityName, abilityShort, languageName, skillName, subclassById } from '../../data';
+import { COMBAT_ACTIONS, CONDITIONS, SKILLS, abilityName, languageName, skillName, subclassById } from '../../data';
 import { fmt, ftToM } from '../../rules/engine';
 import { heal, deathSave, divineSparkDice, revive, setCondition, setExhaustion, turnUndead } from '../../rules/combat';
 import { castWishWithDivineIntervention } from '../../rules/spells';
@@ -33,19 +33,29 @@ export function ProficienciesSection({ c, d, set }: TabProps) {
   });
   const desc = Object.fromEntries(SKILLS.map((s) => [s.id, s.desc]));
   return (
-    <div className="stack">
-      <Panel title="Abilità" actions={<><span className="muted">Percezione passiva <strong className="mono">{d.passivePerception}</strong></span><button className={`btn small ${edit ? 'on' : ''}`} aria-pressed={edit} onClick={() => setEdit(!edit)}>Competenze da altre fonti</button></>}>
-        {edit && <div className="alert info" style={{ marginBottom: 'var(--s3)' }}>Aggiungi competenze o maestrie concesse da privilegi, oggetti o dal DM. Classe e background sono già calcolati.</div>}
+    <>
+      <div className="sez-testa"><h2 id="comp-t">Competenze</h2><p>Percezione passiva <strong>{d.passivePerception}</strong></p></div>
+      <dl className="comp-elenco">
+        <div><dt>Tiri salvezza</dt><dd>{ABILITIES.filter((a) => d.saves[a].proficient).map(abilityName).join(', ')}</dd></div>
+        <div><dt>Armature</dt><dd>{d.armorTraining.map(armorTrainingName).join(', ')}</dd></div>
+        <div><dt>Armi</dt><dd>{d.weaponProfs.join(', ')}</dd></div>
+        <div><dt>Strumenti</dt><dd>{d.tools.map(skillName).join(', ') || '—'}</dd></div>
+        <div><dt>Lingue</dt><dd>{[...c.languages.map(languageName), c.extraLanguages].filter(Boolean).join(', ')}</dd></div>
+        {c.manual.otherProficiencies && <div><dt>Altro</dt><dd>{c.manual.otherProficiencies}</dd></div>}
+      </dl>
+      <details className="tabella-livelli">
+        <summary>A cosa serve ogni abilità, e competenze da altre fonti</summary>
+        <div className="abilita-modifica"><p className="muted">Classe e background sono già calcolati. Aggiungi solo ciò che viene da privilegi, oggetti o dal DM.</p><button className={`btn small ${edit ? 'on' : ''}`} aria-pressed={edit} onClick={() => setEdit(!edit)}>{edit ? 'Fatto' : 'Aggiungi competenze'}</button></div>
         <div className="scroll-x">
-          <table className="tbl">
-            <thead><tr><th>Abilità</th><th>Car.</th><th>Competenza</th><th>Tiro</th><th className="hide-sm">Uso</th>{edit && <th>Altre fonti</th>}</tr></thead>
+          <table className="tbl tbl-abilita">
+            <thead><tr><th>Abilità</th><th>Tiro</th><th>Caratteristica</th><th>Competenza</th><th className="hide-sm">A cosa serve</th>{edit && <th>Altre fonti</th>}</tr></thead>
             <tbody>
               {d.skills.map((s) => (
                 <tr key={s.id} className={s.proficient ? 'pro' : ''}>
                   <td><strong>{s.name}</strong>{s.notes.map((n) => <div key={n}><small className="muted">{n}</small></div>)}</td>
-                  <td><span className="car-cell"><Icon name={ABILITY_ICON[s.ability]} size={18} />{abilityShort(s.ability)}</span></td>
-                  <td>{s.expertise ? 'Maestria' : s.proficient ? 'Sì' : '—'}</td>
                   <td><button className="btn small mono" onClick={() => roll(s.name, { kind: 'check', ability: s.ability, skillId: s.id })}>{fmt(s.bonus)}<span className="sr-only"> {s.name}</span></button></td>
+                  <td>{abilityName(s.ability)}</td>
+                  <td>{s.expertise ? 'Maestria' : s.proficient ? 'Sì' : <span className="muted">No</span>}</td>
                   <td className="hide-sm"><small className="muted">{desc[s.id] ?? ''}</small></td>
                   {edit && <td><div className="row" style={{ gap: 4 }}>
                     <button className={`btn small ${c.manual.extraSkillProfs.includes(s.id) ? 'on' : ''}`} aria-pressed={c.manual.extraSkillProfs.includes(s.id)} onClick={() => toggle('extraSkillProfs', s.id)}>Competenza</button>
@@ -56,18 +66,8 @@ export function ProficienciesSection({ c, d, set }: TabProps) {
             </tbody>
           </table>
         </div>
-      </Panel>
-      <Panel title="Armi, armature, strumenti e lingue">
-        <dl>
-          <dt>Tiri salvezza</dt><dd>{ABILITIES.filter((a) => d.saves[a].proficient).map(abilityName).join(', ')}</dd>
-          <dt>Armature</dt><dd>{d.armorTraining.map(armorTrainingName).join(', ')}</dd>
-          <dt>Armi</dt><dd>{d.weaponProfs.join(', ')}</dd>
-          <dt>Strumenti</dt><dd>{d.tools.map(skillName).join(', ') || '—'}</dd>
-          <dt>Lingue</dt><dd>{[...c.languages.map(languageName), c.extraLanguages].filter(Boolean).join(', ')}</dd>
-          {c.manual.otherProficiencies && <><dt>Altro</dt><dd>{c.manual.otherProficiencies}</dd></>}
-        </dl>
-      </Panel>
-    </div>
+      </details>
+    </>
   );
 }
 
@@ -81,11 +81,12 @@ function DeathSaves({ success, fail }: { success: number; fail: number }) {
 
 export function ConditionsPanel({c,d,set}:TabProps){
   return (
-      <Panel title="Condizioni" actions={<div className="row"><span className="muted">Indebolimento</span><Stepper value={c.state.exhaustion} min={0} max={6} label="Indebolimento" onChange={(v) => set((x) => setExhaustion(x, v))} /></div>}>
+      <Panel title="Condizioni">
+        <div className="indebolimento"><span>Indebolimento</span><Stepper value={c.state.exhaustion} min={0} max={6} label="Indebolimento" onChange={(v) => set((x) => setExhaustion(x, v))} /></div>
         <div className="condizioni">
           {CONDITIONS.filter((k) => !k.levels).map((k) => {
             const on = c.state.conditions.includes(k.id);
-            return <button key={k.id} className={on ? 'on' : ''} aria-pressed={on} onClick={() => set((x) => setCondition(x, k.id, !on))}>{hasIcon(k.id) && <Icon name={k.id} size={26} />}<span>{k.it}</span></button>;
+            return <button key={k.id} className={on ? 'on' : ''} aria-pressed={on} onClick={() => set((x) => setCondition(x, k.id, !on))}>{hasIcon(k.id) && <Icon name={k.id} size={22} />}<span>{k.it}</span></button>;
           })}
         </div>
         {[...d.conditions, ...(c.state.exhaustion ? ['exhaustion'] : [])].map((id) => {
@@ -274,8 +275,8 @@ export function OtherResources({ c, d, set }: TabProps) {
   const others = d.resources.filter((r) => r.key !== 'channelDivinity' && r.key !== 'divineIntervention');
   if (!others.length) return null;
   return (
-    <Panel title="Altre risorse">
-      <div className="list">{others.map((r) => <div key={r.key} className="li"><span className="grow"><strong>{r.label}</strong>{r.note && <><br /><small className="muted">{r.note}</small></>}</span>
+    <Panel title="Altre risorse" className="risorse">
+      <div className="list">{others.map((r) => <div key={r.key} className="li"><span className="grow"><strong>{r.label}</strong>{r.note && <small className="muted">{r.note}</small>}</span>
         {r.key === 'fate' && fate && <button className="btn small" disabled={!!fate.used} onClick={() => { const next = spendResource(c, fate, 'Dono del Fato'); if (next) { set(() => next); damage('Dono del Fato', '2d4', 'da aggiungere o sottrarre'); } }}>Tira 2d4</button>}
         <ResourcePips r={r} set={set} /></div>)}</div>
     </Panel>
@@ -286,8 +287,8 @@ export function DomainFeatures({ c, d, set }: TabProps) {
   const subF = d.features.filter((f) => f.origin === 'subclass');
   const sc = subclassById(c.subclassId);
   return (
-    <Panel title={sc ? `Privilegi del ${sc.name.it}` : 'Privilegi del Dominio'}>
-      {subF.length ? <div className="list">{subF.map((f) => <FeatureCard key={f.id} f={f} c={c} set={set} compact />)}</div> : <p className="muted">I privilegi del Dominio arrivano al 3º livello.</p>}
+    <Panel title={sc ? `Privilegi del ${sc.name.it}` : 'Privilegi del Dominio'} className="priv-dominio">
+      {subF.length ? <div>{subF.map((f) => <FeatureCard key={f.id} f={f} c={c} set={set} compact />)}</div> : <p className="muted">I privilegi del Dominio arrivano al 3º livello.</p>}
     </Panel>
   );
 }

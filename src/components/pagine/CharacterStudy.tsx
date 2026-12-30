@@ -46,13 +46,14 @@ export function CharacterStudy() {
       </div>
       <div className="tavola" data-view={view} style={{ aspectRatio: `${box[2]} / ${box[3]}` }}>
         <svg className="tavola-linee" viewBox={box.join(' ')} aria-hidden="true" key={`l${view}`}>
-          {LEVELS.map(([y, t], i) => <g key={t}><path className="traccia" pathLength={1} d={`M${box[0]} ${y}H${box[0] + box[2]}`} style={{ animationDelay: `${i * 60}ms` }} />{wide && <text x={box[0] + 8} y={y - 7}>{t}</text>}</g>)}
+          {LEVELS.map(([y, t], i) => <g key={t}><path className="traccia" pathLength={1} d={`M${box[0]} ${y}H${box[0] + box[2]}`} style={{ animationDelay: `${i * 60}ms` }} /></g>)}
           {VIEWS.filter((x) => !single || x.id === view).map((x, i) => <path key={x.id} className="traccia asse" pathLength={1} d={`M${x.cx} 10V1010`} style={{ animationDelay: `${200 + i * 80}ms` }} />)}
         </svg>
         <div className="tavola-disegno" style={{ width: `${(1536 / box[2]) * 100}%`, left: `${(-box[0] / box[2]) * 100}%`, clipPath: v ? `inset(0 ${100 - ({ fronte: 556, lato: 1025, retro: 1536 }[v.id] / 1536) * 100}% 0 ${({ fronte: 0, lato: 556, retro: 1025 }[v.id] / 1536) * 100}%)` : undefined }}>
           <InkReveal name="vithangor-turnaround" eager sizes="(max-width: 760px) 250vw, 90vw" alt="Studio di Vithangor in piedi visto di fronte, di lato e di spalle" />
         </div>
         <svg className="tavola-linee sopra" viewBox={box.join(' ')} aria-hidden="true">
+          {wide && LEVELS.map(([y, t]) => <text key={t} x={box[0] + 8} y={y - 7}>{t}</text>)}
           {single && <path key={view} className="traccia rossa sagoma" pathLength={1} d={OUTLINES[view as View]} />}
           {active && spots.filter((s) => s.n.id === active.id).map((s) => {
             const k = side(s.p[0], s.cx), far = single && wide ? s.cx + k * 420 : s.p[0] + k * (wide ? 90 : 0);

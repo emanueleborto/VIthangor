@@ -9,8 +9,8 @@ import { potentVitality } from '../../rules/combat';
 import { TempHpChoice } from './dialogs';
 import { castOptions, castSpell } from '../../rules/spells';
 import { useStore } from '../../state/store';
-import { Modal, Panel, Voci } from '../ui';
-import { SpellDetail, SpellTags } from '../shared';
+import { Modal, Panel } from '../ui';
+import { SpellDetail, SpellMarks } from '../shared';
 import type { SetFn } from './types';
 import { SpellMotif } from '../../effetti/SpellMotif';
 
@@ -105,10 +105,10 @@ export function MagicInitiatePanel({ m, c, d, set, onCast }: { m: DerivedMi; c: 
             <div key={s.id} className="spell-row" onClick={() => onCast(s)}>
               <SchoolMark s={s} />
               <button type="button" className="spell-open" onClick={(e) => { e.stopPropagation(); onCast(s); }}>
-                <span className="row" style={{ gap: 6 }}><strong>{s.name.it}</strong><SpellTags s={s} /><span className="badge mi">{s.level === 0 ? 'Trucchetto, senza slot' : 'Sempre preparato'}</span></span>
-                <Voci v={spellFacts(s, n, m.dc, m.attack)} />
+                <span className="magia-nome"><strong>{s.name.it}</strong><SpellMarks s={s} /><em>{s.level === 0 ? 'Trucchetto' : 'Sempre preparato'}</em></span>
+                <SpellFacts s={s} n={n} dc={m.dc} atk={m.attack} />
               </button>
-              <button className="btn primary small cast" onClick={(e) => { e.stopPropagation(); onCast(s); }}>Lancia<span className="sr-only"> {s.name.it}</span></button>
+              <button className="btn small cast" onClick={(e) => { e.stopPropagation(); onCast(s); }}>Lancia<span className="sr-only"> {s.name.it}</span></button>
             </div>
           );
         })}
@@ -130,12 +130,16 @@ function MagicInitiateEdit({ c, set, instKey }: { c: Character; set: SetFn; inst
   );
 }
 
-/** Le informazioni che servono al tavolo, in una riga: tempo, gittata, durata, tiro e dadi. */
-export const spellFacts = (s: SpellData, n: ReturnType<typeof spellNumbers>, dc: number, atk: number) => [
-  s.castingTime.it, s.range.it, s.duration.it,
-  s.saves.length > 0 && `TS CD ${dc}`, s.attack && `Attacco ${fmt(atk)}`,
-  n.damage.length > 0 && n.damage.map((x) => x.text).join(' + '), n.healing && `Cura ${n.healing}`,
-];
+/** Le informazioni che servono al tavolo, sempre nella stessa colonna: tempo, gittata, durata, tiro, effetto. */
+const breve = (t: string) => t.replace(/ metri\b/, ' m').replace(/ minut[oi]\b/, ' min').replace(/^Concentrazione, f/, 'F');
+export function SpellFacts({ s, n, dc, atk }: { s: SpellData; n: ReturnType<typeof spellNumbers>; dc: number; atk: number }) {
+  const v = [
+    breve(s.castingTime.it.split(',')[0]), breve(s.range.it), breve(s.duration.it),
+    s.saves.length > 0 ? `TS CD ${dc}` : s.attack ? `Attacco ${fmt(atk)}` : '',
+    n.damage.length > 0 ? n.damage.map((x) => x.text).join(' + ') : n.healing ? `Cura ${n.healing}` : '',
+  ];
+  return <span className="fatti">{v.map((x, i) => <span key={i}>{x} </span>)}</span>;
+}
 
 /** Il segno della scuola, con il livello inciso sotto. */
 export function SchoolMark({ s }: { s: SpellData }) {

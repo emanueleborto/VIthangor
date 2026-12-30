@@ -176,11 +176,6 @@ export function Toasts() {
 }
 
 
-/** Dati brevi in fila: ogni voce è separata da un taglio, non da punteggiatura. */
-export function Voci({ v, className = 'meta' }: { v: (React.ReactNode | false | null | undefined)[]; className?: string }) {
-  return <span className={`voci ${className}`}>{v.filter((x) => x !== '' && x != null && x !== false).map((x, i) => <span key={i}>{x} </span>)}</span>;
-}
-
 /** Tira una prova con d20 calcolato dal motore delle regole (Indebolimento, Vantaggio/Svantaggio, blocchi) e mostra il risultato. */
 export function useD20(c: Character, dv: Derived) {
   const { toast, rollMode, setRollMode } = useStore();
