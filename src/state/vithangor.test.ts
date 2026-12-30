@@ -72,13 +72,13 @@ describe('scheda predefinita', () => {
 
 describe('lista di incantesimi della campagna', () => {
   const wanted: Record<number, string[]> = {
-    0: ['guidance', 'toll-the-dead', 'spare-the-dying', 'thaumaturgy', 'sacred-flame'],
-    1: ['healing-word', 'bless', 'command', 'sanctuary'],
+    0: ['guidance', 'toll-the-dead', 'spare-the-dying', 'thaumaturgy', 'sacred-flame', 'word-of-radiance'],
+    1: ['healing-word', 'bless', 'command', 'detect-magic'],
     2: ['blindness-deafness', 'aid'],
     3: ['spirit-guardians', 'revivify', 'dispel-magic'],
     4: ['banishment', 'death-ward'],
-    5: ['flame-strike', 'summon-celestial', 'mass-cure-wounds', 'greater-restoration'],
-    6: ['heal'], 7: ['power-word-fortify', 'fire-storm', 'conjure-celestial'], 8: ['sunburst'], 9: ['mass-heal'],
+    5: ['summon-celestial', 'mass-cure-wounds', 'greater-restoration'],
+    6: ['heal', 'heroes-feast'], 7: ['power-word-fortify', 'fire-storm', 'conjure-celestial'], 8: ['sunburst', 'holy-aura'], 9: ['mass-heal'],
   };
   const domain: Record<number, string[]> = {
     3: ['charm-person', 'disguise-self', 'invisibility', 'pass-without-trace'], 5: ['hypnotic-pattern', 'nondetection'],
@@ -92,7 +92,7 @@ describe('lista di incantesimi della campagna', () => {
     }
     expect(c.magicInitiate).toMatchObject({ cantrips: ['mind-sliver', 'ray-of-frost'], spell: 'shield' });
   });
-  it('a ogni livello si prepara solo ciò che si può lanciare e non si perde nulla salendo', () => {
+  it('a ogni livello si prepara solo ciò che si può lanciare e salendo esce solo Dardo tracciante, al 14º', () => {
     for (let l = 1; l <= 20; l++) {
       const c = optimized(l), d = derive(c);
       for (const id of [...c.prepared, ...c.cantrips]) {
@@ -103,7 +103,7 @@ describe('lista di incantesimi della campagna', () => {
       expect(new Set(c.prepared).size).toBe(c.prepared.length);
       const always = d.alwaysPrepared.map((x) => x.id);
       expect([...always].sort()).toEqual(Object.entries(domain).filter(([at]) => Number(at) <= l).flatMap(([, ids]) => ids).sort());
-      if (l > 1) { const p = optimized(l - 1); expect([...c.prepared, ...c.cantrips]).toEqual(expect.arrayContaining([...p.prepared, ...p.cantrips])); }
+      if (l > 1) expect(whatChanges(optimized(l - 1), l).leaving, `${l}º`).toEqual(l === 14 ? ['guiding-bolt'] : []);
     }
   });
   it('Scheggia mentale ha tiro salvezza e danni', () => {

@@ -10,15 +10,18 @@ const choices: Record<number, LevelChoice> = {
   16: {kind:'feat',featId:'skill-expert',ability:'con'},
   19: {kind:'feat',featId:'boon-of-fate',ability:'wis'},
 };
-/** Incantesimi aggiunti a ogni livello: è la lista di Emanuele, più Individuazione del magico per il posto libero. */
+/** Incantesimi aggiunti a ogni livello: la lista di Emanuele, ordinata per potenza. I motivi sono in docs/PROGRESSIONE.md. */
 export const additions = [
-  ['bless','healing-word','command','sanctuary'], ['detect-magic'], ['aid'],
+  ['bless','healing-word','guiding-bolt','command'], ['detect-magic'], ['aid'],
   ['blindness-deafness'], ['spirit-guardians','revivify'], ['dispel-magic'],
-  ['death-ward'], ['banishment'], ['greater-restoration','mass-cure-wounds'],
-  ['summon-celestial'], ['heal'], [], ['conjure-celestial'], [], ['sunburst'], [],
-  ['mass-heal'], ['power-word-fortify'], ['fire-storm'], ['flame-strike'],
+  ['banishment'], ['death-ward'], ['summon-celestial','greater-restoration'],
+  ['mass-cure-wounds'], ['heal'], [], ['conjure-celestial'], ['power-word-fortify'], ['holy-aura'], [],
+  ['mass-heal'], ['sunburst'], ['heroes-feast'], ['fire-storm'],
 ];
-const cantripList = ['guidance','sacred-flame','toll-the-dead','thaumaturgy','spare-the-dying','word-of-radiance'];
+/** Incantesimi che lasciano il posto a uno più forte: si possono cambiare dopo ogni riposo lungo. */
+const retired: Record<string, number> = { 'guiding-bolt': 14 };
+const preparedAt = (level: number) => additions.slice(0, level).flat().filter((id) => level < (retired[id] ?? 21));
+const cantripList = ['guidance','sacred-flame','toll-the-dead','word-of-radiance','spare-the-dying','thaumaturgy'];
 const cantripCount = (level: number) => 4+Number(level>=4)+Number(level>=10);
 const miCantrips = ['mind-sliver','ray-of-frost'];
 
@@ -42,7 +45,7 @@ export function adoptSpellList(c: Character): Character {
   const n = cantripCount(c.level), mi = c.magicInitiate;
   return {
     ...c,
-    prepared: same(c.prepared, old.additions.slice(0, c.level).flat()) ? additions.slice(0, c.level).flat() : c.prepared,
+    prepared: same(c.prepared, old.additions.slice(0, c.level).flat()) ? preparedAt(c.level) : c.prepared,
     cantrips: same(c.cantrips, old.cantrips.slice(0, n)) ? cantripList.slice(0, n) : c.cantrips,
     magicInitiate: mi.list === 'wizard' && same(mi.cantrips, old.mi) ? { ...mi, cantrips: [...miCantrips] } : mi,
   };
@@ -57,17 +60,17 @@ export const milestones = [
   'Scambia posizione con il duplicato quando lo crei o lo muovi.',
   'Incantesimi potenti. Aggiungi SAG ai danni dei trucchetti da chierico.',
   'Saggezza 20. Bonus ai danni dei trucchetti +5.',
-  'Ultimi due incantesimi di dominio e primo slot di 5°.',
-  'Intervento divino e Parola radiosa. Evoca spirito celestiale richiede un reliquiario da 500 mo.',
+  'Ultimi due incantesimi di dominio e primo slot di 5°. Evoca spirito celestiale richiede un reliquiario da 500 mo.',
+  'Intervento divino e Taumaturgia.',
   'Tre dadi per i trucchetti offensivi.',
   'Resiliente · COS 17. Competenza nei tiri salvezza su Costituzione.',
   'Scintilla divina sale a 3d8 + 5.',
-  'Dopo un trucchetto da chierico che infligge danni puoi assegnare 10 PF temporanei.',
-  'Primo slot di 8° ed Esplosione solare.',
+  'Dopo un trucchetto da chierico che infligge danni puoi assegnare 10 PF temporanei. Parola del potere fortificare prende il posto di Dardo tracciante.',
+  'Primo slot di 8° e Aura sacra, che richiede un reliquiario da 1.000 mo.',
   'Esperto in Abilità · COS 18. Competenza e maestria in Inganno. PF ricalcolati per tutti i livelli.',
   'Duplicato migliorato. Quattro dadi per i trucchetti offensivi.',
   'Quattro usi di Incanalare divinità. Scintilla divina sale a 4d8 + 5.',
-  'Dono del Fato · SAG 21. Modifica un test di d20 di ±2d4.',
+  'Dono del Fato · SAG 21. Modifica un test di d20 di ±2d4. Banchetto degli eroi consuma una ciotola da 1.000 mo.',
   'Intervento divino superiore. Desiderio comporta un recupero di 2d4 riposi lunghi.',
 ];
 
@@ -83,7 +86,7 @@ export function optimized(level = 1): Character {
     magicInitiate:{list:'wizard',ability:'wis',cantrips:[...miCantrips],spell:'shield'},
     levelChoices:Object.fromEntries(Object.entries(choices).filter(([l])=>+l<=level)),
     cantrips:cantripList.slice(0,cantripCount(level)),
-    prepared:additions.slice(0,level).flat(),
+    prepared:preparedAt(level),
     equipment:{classOption:'A',backgroundOption:'A',applied:false},
   });
   c.state.hpCurrent=derive(c).hpMax;
@@ -133,6 +136,7 @@ export function whatChanges(c: Character, level: number) {
   return {
     features: b.features.filter((f) => !had.has(f.id)).sort((x, y) => x.unlockLevel - y.unlockLevel),
     spells: level > c.level ? [...new Set([...next.cantrips, ...next.prepared, ...domainSpellIds(next).map((s) => s.id)])].filter((id) => !known.has(id)) : [],
+    leaving: [...c.prepared, ...c.cantrips].filter((id) => !next.prepared.includes(id) && !next.cantrips.includes(id)),
     numbers,
   };
 }

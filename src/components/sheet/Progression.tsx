@@ -17,6 +17,7 @@ export function Progression({ c, set, onClose }: Pick<TabProps, 'c' | 'set'> & {
   const same = level === from.level, up = level > from.level;
   const custom = !done && JSON.stringify(c.prepared) !== JSON.stringify(optimized(c.level).prepared);
   const spells = g.spells.map((id) => SPELL_BY_ID.get(id)?.name.it).filter(Boolean);
+  const leaving = g.leaving.map((id) => SPELL_BY_ID.get(id)?.name.it).filter(Boolean);
   let i = 0;
   const step = () => ({ animationDelay: `${(done ? 0 : 260) + 70 * i++}ms` });
   const apply = () => { set((x) => withLog(changeLevel(x, level), { type: 'note', text: `Progressione applicata: livello ${level}.` })); finish(true); };
@@ -39,6 +40,7 @@ export function Progression({ c, set, onClose }: Pick<TabProps, 'c' | 'set'> & {
         {g.features.length > 0 && <section><h3 className="sale" style={step()}>{done ? 'Sbloccati' : 'Sblocchi'}</h3>
           {g.features.map((f) => <Voce key={f.id} name={f.name.it} note={level - from.level > 1 ? `${f.unlockLevel}º` : undefined} style={step()}><FeatureBody f={f} /></Voce>)}</section>}
         {spells.length > 0 && <section className="sale" style={step()}><h3>Nuove magie</h3><p>{spells.join(', ')}</p></section>}
+        {leaving.length > 0 && <section className="sale" style={step()}><h3>Magie che escono</h3><p>{leaving.join(', ')}</p></section>}
         {g.numbers.length > 0 && <section><h3 className="sale" style={step()}>Numeri che cambiano</h3>
           <dl className="salita-dati">{g.numbers.map((n) => <div key={n.label} className="sale" style={step()}><dt>{n.label}</dt><dd><s>{n.from}</s><b>{n.to}</b></dd></div>)}</dl></section>}
       </div>
