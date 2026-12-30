@@ -17,11 +17,3 @@
   --ease: cubic-bezier(.2, .7, .1, 1);
   color-scheme: light;
 }
-:root[data-theme='nero'] {
-  --bg: #101010; --surface: #1b1b1b; --raised: #262626; --sunken: #161616;
-  --line: #3a3a3a; --line-strong: #8a8a87;
-  --text: #fafaf8; --muted: #c9c9c5; --faint: #a3a3a0; --on-text: #101010;
-  --accent: #c3223f; --accent-text: #f0798d; --focus: #f0798d;
-  color-scheme: dark;
-}
-:root[data-text='large'] { --base: 114%; }

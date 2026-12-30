@@ -95,11 +95,37 @@ export function SpellDetail({ s, d, slotLevel, showEn: showEnInit = false, c, se
   );
 }
 
-export function FeatureCard({ f, c, set, compact }: { f: ActiveFeature | (FeatureData & { srd?: boolean; sourceLabel?: string; unlockLevel?: number }); c?: Character; set?: (fn: (c: Character) => Character) => void; compact?: boolean }) {
+type AnyFeature = ActiveFeature | (FeatureData & { srd?: boolean; sourceLabel?: string; unlockLevel?: number });
+
+/** La spiegazione di un privilegio, senza intestazione. */
+export function FeatureBody({ f, c, set }: { f: AnyFeature; c?: Character; set?: SetFn }) {
   const [showEn, setShowEn] = useState(false);
-  const [open, setOpen] = useState(!compact);
   const body = f.text ? (showEn ? f.text.en : f.text.it) : f.summary?.it ?? '';
   const manualText = c?.customTexts[f.id] ?? '';
+  return (
+    <>
+      <RichText text={body} />
+      {(f.action || f.uses || f.recovery || f.limits) && (
+        <dl className="grid g2" style={{ gap: 6, margin: '6px 0' }}>
+          {f.action && f.action.it !== '—' && <div><small>Azione richiesta</small><div>{f.action.it}</div></div>}
+          {f.uses && f.uses.it !== '—' && <div><small>Utilizzi</small><div>{f.uses.it}</div></div>}
+          {f.recovery && f.recovery.it !== '—' && <div><small>Recupero</small><div>{f.recovery.it}</div></div>}
+          {f.limits && f.limits.it !== '—' && <div><small>Condizioni e limitazioni</small><div>{f.limits.it}</div></div>}
+        </dl>
+      )}
+      {f.text?.en && <button className="btn ghost small" onClick={() => setShowEn(!showEn)}>{showEn ? 'Italiano' : 'Testo originale (EN)'}</button>}
+      {c && set && f.srd === false && (
+        <details style={{ marginTop: 6 }}>
+          <summary className="muted" style={{ cursor: 'pointer' }}>{manualText ? 'Testo del manuale (inserito)' : 'Aggiungi il testo del manuale'}</summary>
+          <textarea value={manualText} aria-label={`Testo del manuale per ${f.name.it}`} placeholder="Incolla qui il testo dal tuo Manuale del Giocatore." onChange={(e) => { const v = e.target.value; set((x) => ({ ...x, customTexts: { ...x.customTexts, [f.id]: v } })); }} />
+        </details>
+      )}
+    </>
+  );
+}
+
+export function FeatureCard({ f, c, set, compact }: { f: AnyFeature; c?: Character; set?: SetFn; compact?: boolean }) {
+  const [open, setOpen] = useState(!compact);
   return (
     <div className="li" style={{ alignItems: 'flex-start', flexDirection: 'column', gap: 6 }}>
       <div className="row" style={{ width: '100%' }}>
@@ -109,37 +135,15 @@ export function FeatureCard({ f, c, set, compact }: { f: ActiveFeature | (Featur
         <span className="badge">Liv. {f.unlockLevel ?? f.level}{f.unlockLevel && f.unlockLevel !== f.level ? ` (orig. ${f.level}º)` : ''}</span>
         <span className="right"><SourceBadge source={f.sourceLabel} srd={f.srd} /></span>
       </div>
-      {open && (
-        <div style={{ width: '100%', paddingLeft: 6 }}>
-          <RichText text={body} />
-          {(f.action || f.uses || f.recovery || f.limits) && (
-            <dl className="grid g2" style={{ gap: 6, margin: '6px 0' }}>
-              {f.action && f.action.it !== '—' && <div><small>Azione richiesta</small><div>{f.action.it}</div></div>}
-              {f.uses && f.uses.it !== '—' && <div><small>Utilizzi</small><div>{f.uses.it}</div></div>}
-              {f.recovery && f.recovery.it !== '—' && <div><small>Recupero</small><div>{f.recovery.it}</div></div>}
-              {f.limits && f.limits.it !== '—' && <div><small>Condizioni e limitazioni</small><div>{f.limits.it}</div></div>}
-            </dl>
-          )}
-          {f.text?.en && <button className="btn ghost small" onClick={() => setShowEn(!showEn)}>{showEn ? 'Italiano' : 'Testo originale (EN)'}</button>}
-          {c && set && f.srd === false && (
-            <details style={{ marginTop: 6 }}>
-              <summary className="muted" style={{ cursor: 'pointer' }}>{manualText ? 'Testo del manuale (inserito)' : 'Aggiungi il testo del manuale'}</summary>
-              <textarea value={manualText} aria-label={`Testo del manuale per ${f.name.it}`} placeholder="Incolla qui il testo dal tuo Manuale del Giocatore." onChange={(e) => { const v = e.target.value; set((x) => ({ ...x, customTexts: { ...x.customTexts, [f.id]: v } })); }} />
-            </details>
-          )}
-        </div>
-      )}
+      {open && <div style={{ width: '100%', paddingLeft: 6 }}><FeatureBody f={f} c={c} set={set} /></div>}
     </div>
   );
 }
 
-export function TraitCard({ t }: { t: TraitData }) {
+export function TraitBody({ t }: { t: TraitData }) {
   const [showEn, setShowEn] = useState(false);
   return (
-    <div className="li" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
-      <div className="row" style={{ width: '100%' }}>
-        <strong>{t.name.it}</strong><span className="muted" style={{ fontSize: '.85rem' }}>{t.name.en}</span>
-      </div>
+    <>
       <RichText text={showEn && t.text.en ? t.text.en : t.text.it} />
       <div className="grid g2" style={{ gap: 6, width: '100%' }}>
         {t.effect?.it && <div><small>Effetto meccanico</small><div>{t.effect.it}</div></div>}
@@ -148,7 +152,7 @@ export function TraitCard({ t }: { t: TraitData }) {
         {t.uses && <div><small>Utilizzi / recupero</small><div>{t.uses.it}{t.recovery?.it && t.recovery.it !== '—' ? `. ${t.recovery.it}` : ''}</div></div>}
       </div>
       {t.text.en && <button className="btn ghost small" onClick={() => setShowEn(!showEn)}>{showEn ? 'Italiano' : 'Testo originale (EN)'}</button>}
-    </div>
+    </>
   );
 }
 

@@ -1,5 +1,5 @@
 import type { Character, LevelChoice } from '../types';
-import { derive, clampLevel } from '../rules/engine';
+import { derive, clampLevel, domainSpellIds, fmt } from '../rules/engine';
 import { applyStartingEquipment } from '../rules/inventory';
 import { vithangorTemplate } from './defaults';
 
@@ -67,4 +67,28 @@ export function changeLevel(c:Character, level:number):Character {
   const hpCurrent=c.state.hpCurrent===0?0:Math.min(d.hpMax,Math.max(1,c.state.hpCurrent+d.hpMax-derive(c).hpMax));
   return {...next,state:{...c.state,hpCurrent,duplicateActive:b.level>=3 && c.state.duplicateActive,hitDiceSpent:Math.min(c.state.hitDiceSpent,b.level),
     slotsExpended:c.state.slotsExpended.map((v,i)=>Math.min(v,d.slotsMax[i]??0))}};
+}
+
+/** Che cosa cambia passando a un altro livello: privilegi nuovi, magie nuove e numeri diversi. */
+export function whatChanges(c: Character, level: number) {
+  const next = changeLevel(c, level), a = derive(c), b = derive(next);
+  const had = new Set(a.features.map((f) => f.id)), known = new Set([...c.prepared, ...c.cantrips, ...domainSpellIds(c).map((s) => s.id)]);
+  const uses = (d: typeof a, key: string) => d.resources.find((r) => r.key === key)?.max ?? 0;
+  const numbers: { label: string; from: string; to: string }[] = [];
+  const put = (label: string, x: number, y: number, show: (n: number) => string = String) => { if (x !== y) numbers.push({ label, from: show(x), to: show(y) }); };
+  put('Punti ferita', a.hpMax, b.hpMax);
+  put('Classe armatura', a.ac, b.ac);
+  put('Competenza', a.pb, b.pb, fmt);
+  put('Saggezza', a.scores.wis.total, b.scores.wis.total);
+  put('Costituzione', a.scores.con.total, b.scores.con.total);
+  put('CD magia', a.spellDc, b.spellDc);
+  put('Attacco magico', a.spellAttack, b.spellAttack, fmt);
+  put('Salvezza su Costituzione', a.saves.con.bonus, b.saves.con.bonus, fmt);
+  put('Incanalare divinità', uses(a, 'channelDivinity'), uses(b, 'channelDivinity'));
+  for (let i = 0; i < 9; i++) put(`Slot di ${i + 1}º`, a.slotsMax[i] ?? 0, b.slotsMax[i] ?? 0);
+  return {
+    features: b.features.filter((f) => !had.has(f.id)).sort((x, y) => x.unlockLevel - y.unlockLevel),
+    spells: level > c.level ? [...new Set([...next.cantrips, ...next.prepared, ...domainSpellIds(next).map((s) => s.id)])].filter((id) => !known.has(id)) : [],
+    numbers,
+  };
 }

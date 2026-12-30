@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 
-/** Vero se il movimento va ridotto: scelta nelle impostazioni dell'app o preferenza del sistema. */
+/** Vero se il movimento va ridotto: preferenza del sistema. */
 export function isStill(): boolean {
-  return document.documentElement.dataset.motion === 'reduced' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 }
 
 /** Vero quando la finestra è almeno larga `px`. */

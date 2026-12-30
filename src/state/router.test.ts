@@ -12,7 +12,7 @@ describe('Percorsi', () => {
       }
     }
     expect(parseRoute('')).toEqual({ name: 'home' });
-    expect(parseRoute('#/impostazioni')).toEqual({ name: 'settings' });
+    expect(parseRoute('#/impostazioni')).toEqual({ name: 'home' });
     expect(parseRoute('#/qualcosa')).toEqual({ name: 'home' });
     expect(parseRoute('#/%E0%A4%A')).toEqual({ name: 'home' });
   });

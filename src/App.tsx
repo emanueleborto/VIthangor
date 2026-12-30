@@ -6,7 +6,6 @@ import { SECTIONS, to, useRoute, type Route } from './state/router';
 import { derive } from './rules/engine';
 import { DATA_VERSION } from './data';
 import { Recovery } from './components/settings/Recovery';
-import { SettingsPage } from './components/settings/SettingsPage';
 import { PrintSheet } from './components/sheet/PrintSheet';
 import { ActionsProvider, QuickBar } from './components/Actions';
 import { Toasts } from './components/ui';
@@ -33,7 +32,6 @@ function TopBar({ route }: { route: Route }) {
           {SECTIONS.map((s, i) => <a key={s.id} href={to(s.id)} aria-current={section === s.id ? 'page' : undefined}><small aria-hidden="true">0{i + 1}</small>{s.label}</a>)}
         </nav>
         <span className={`save-dot ${blocked ? 'off' : saved ? '' : 'pending'}`} title="I dati restano solo su questo dispositivo">{blocked ? 'Salvataggio sospeso' : saved ? 'Salvato' : 'Salvataggio…'}</span>
-        <a className="gear" href="#/impostazioni" aria-label="Impostazioni" title="Impostazioni" aria-current={route.name === 'settings' ? 'page' : undefined}><Icon name="regola" size={20} /></a>
       </header>
       <nav className="bottomnav no-print" aria-label="Sezioni, in basso">
         {SECTIONS.map((s) => <a key={s.id} href={to(s.id)} aria-current={section === s.id ? 'page' : undefined}><Icon name={s.icon} size={22} /><span>{s.label}</span></a>)}
@@ -51,7 +49,7 @@ function Shell() {
   const section = route.name === 'sheet' ? route.section : '';
   const part = route.name === 'sheet' ? route.part : undefined;
   useEffect(() => {
-    document.title = route.name === 'home' ? FULL_NAME : `${route.name === 'settings' ? 'Impostazioni' : SECTIONS.find((s) => s.id === section)?.label} · Vithangor`;
+    document.title = route.name === 'home' ? FULL_NAME : `${SECTIONS.find((s) => s.id === section)?.label} · Vithangor`;
     setRollMode('normal');
   }, [route.name, section, setRollMode]);
   useEffect(() => {
@@ -73,7 +71,6 @@ function Shell() {
         {corrupt ? <Recovery /> : (
           <>
             {route.name === 'home' && c && d && <Home c={c} d={d} />}
-            {route.name === 'settings' && <SettingsPage />}
             {Page && c && d && <Page c={c} d={d} set={update} part={part} />}
           </>
         )}

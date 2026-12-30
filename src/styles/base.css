@@ -57,5 +57,4 @@ input[type=checkbox], input[type=radio] { width: 22px; height: 22px; margin: 0; 
 .skip-link:focus { top: 12px; color: var(--on-text); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
-:root[data-motion='reduced'] :is(*, *::before, *::after) { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 @media (max-width: 760px) { .g3 { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: var(--s2); } }

@@ -6,14 +6,14 @@
 
 /* ---------- Pulsanti: nero pieno per l'azione, filo sottile per il resto ---------- */
 .btn { --b: var(--line-strong); --f: transparent; --c: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 6px 16px; max-width: 100%; border: 1px solid var(--b); background: var(--f); color: var(--c); font-weight: 700; font-size: .95rem; line-height: 1.15; text-decoration: none; text-align: center; transition: background-color .15s, color .15s, border-color .15s; }
-.btn:hover:not(:disabled) { --f: var(--text); --b: var(--text); --c: var(--on-text); }
+@media (hover: hover) { .btn:hover:not(:disabled) { --f: var(--text); --b: var(--text); --c: var(--on-text); } }
 .btn:disabled { opacity: .4; }
 .btn.small { min-height: 40px; padding: 4px 12px; font-size: var(--t-s); }
 .btn.big { min-height: 58px; padding: 10px 34px; font-size: var(--t-l); }
 .btn:is(.primary, .cast) { --f: var(--text); --b: var(--text); --c: var(--on-text); }
 .btn:is(.primary, .cast):hover:not(:disabled) { --f: var(--bg); --c: var(--text); }
 .btn:is(.danger, .rosso) { --b: var(--accent); --c: var(--accent-text); } .btn:is(.danger, .rosso):hover:not(:disabled) { --f: var(--cremisi); --b: var(--cremisi); --c: #fff; }
-.btn.primary.rosso { --f: var(--cremisi); --b: var(--cremisi); --c: #fff; } .btn.primary.rosso:hover:not(:disabled) { --f: var(--rosso); }
+.btn.primary.rosso { --f: var(--cremisi); --b: var(--cremisi); --c: #fff; } @media (hover: hover) { .btn.primary.rosso:hover:not(:disabled) { --f: var(--rosso); } }
 .btn.on { --f: var(--text); --b: var(--text); --c: var(--on-text); }
 .btn.ghost { --b: transparent; --c: var(--muted); }
 .icon-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--muted); }

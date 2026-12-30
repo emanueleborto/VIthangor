@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? 'playwright');
 const url = process.env.APP_URL ?? 'http://127.0.0.1:4173/';
 const at = (path) => `${url}#/${path}`;
-const PAGES = ['', 'personaggio', 'gioco', 'grimorio', 'grimorio/dominio', 'inventario', 'diario', 'impostazioni'];
+const PAGES = ['', 'personaggio', 'gioco', 'grimorio', 'grimorio/dominio', 'inventario', 'diario'];
 const SIZES = [[1920, 1080], [1440, 900], [1366, 768], [1024, 1366], [768, 1024], [390, 844], [375, 812], [844, 390]];
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 
@@ -31,8 +31,8 @@ async function open([width, height], { init, settings, ...options } = {}) {
 }
 
 /** Ogni pagina a una risoluzione: immagini, titolo unico, nessuno scorrimento laterale, bersagli da 44 px, contrasto. */
-async function look(size, theme) {
-  const { page, close } = await open(size, { settings: { theme, motion: 'full', text: 'normal', view: 'illustrata', whispers: true } });
+async function look(size) {
+  const { page, close } = await open(size, { settings: { theme: 'nero', view: 'illustrata', whispers: true } });
   const wrong = [];
   for (const p of PAGES) {
     await page.goto(at(p));
@@ -44,7 +44,7 @@ async function look(size, theme) {
       const box = document.scrollingElement;
       box.scrollLeft = 50;
       const side = box.scrollLeft; box.scrollLeft = 0;
-      const small = matchMedia('(max-width: 760px)').matches ? [...document.querySelectorAll('.quickbar button, .bottomnav a, main .btn, main .seg button, main .colpo, main .num-btn, main .ready-row, main .magia-apri, .gear')].filter((e) => { const q = e.getBoundingClientRect(); return q.width && (q.height < 43.5 || q.width < 43.5); }).map((e) => e.textContent.trim().slice(0, 30)) : [];
+      const small = matchMedia('(max-width: 760px)').matches ? [...document.querySelectorAll('.quickbar button, .bottomnav a, main .btn, main .seg button, main .colpo, main .num-btn, main .ready-row, main .magia-apri')].filter((e) => { const q = e.getBoundingClientRect(); return q.width && (q.height < 43.5 || q.width < 43.5); }).map((e) => e.textContent.trim().slice(0, 30)) : [];
       return { side, h1: document.querySelectorAll('h1').length, broken: [...document.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src), small };
     });
     const w = `${size.join('×')} /${p}`;
@@ -53,7 +53,7 @@ async function look(size, theme) {
     if (r.broken.length) wrong.push(`${w}: immagini mancanti ${r.broken}`);
     if (r.small.length) wrong.push(`${w}: bersagli piccoli ${r.small}`);
     await page.evaluate(() => scrollTo(0, 0));
-    if (process.env.SHOTS) { await page.waitForTimeout(700); await page.screenshot({ path: `${process.env.SHOTS}/${size[0]}-${theme}-${p.replace('/', '-') || 'home'}.png` }); }
+    if (process.env.SHOTS) { await page.waitForTimeout(700); await page.screenshot({ path: `${process.env.SHOTS}/${size[0]}-${p.replace('/', '-') || 'home'}.png` }); }
     if (process.env.AXE) {
       await page.evaluate(readFileSync(process.env.AXE, 'utf8'));
       const bad = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] })).violations.map((v) => `${v.id} (${v.nodes.length}): ${v.nodes.slice(0, 3).map((n) => `${n.target} ${n.any[0]?.message ?? ''}`).join(' | ')}`));
@@ -195,8 +195,17 @@ async function level20(size) {
   const { page, button, saved, close } = await open(size);
   await page.goto(at('personaggio'));
   await button('Aumenta livello').click();
+  // Prima il livello successivo, con ciò che sblocca; poi un salto diretto al 20º.
+  await page.locator('.modal .voce').filter({ hasText: 'Incanalare divinità' }).locator('summary').click();
+  await page.locator('.modal .voce[open] .voce-testo').waitFor();
+  await button('Sali al livello 2').click();
+  await page.getByText('Ora sei al livello 2').waitFor();
+  await button('Vai al livello 3').click();
+  await page.getByText('Scegli un altro livello').click();
   await page.locator('.modal select').selectOption('20');
-  await button('Applica livello 20').click();
+  await button('Sali al livello 20').click();
+  await button('Torna alla scheda').click();
+  assert.equal(await page.locator('.privilegi .voce').count(), 25, 'al 20º livello tutti i privilegi sono in elenco');
   await page.waitForFunction(() => document.querySelector('.livello b')?.textContent === '20');
   await saved();
   await page.goto(at('gioco'));
@@ -234,7 +243,8 @@ async function data() {
   await page.keyboard.press('Enter');
   await pf(8);
   await saved();
-  await page.goto(at('impostazioni'));
+  await page.goto(at('personaggio'));
+  await page.getByText('Copia di sicurezza', { exact: true }).click();
   const [file] = await Promise.all([page.waitForEvent('download'), button(/Esporta/, false).click()]);
   const path = await file.path(), json = JSON.parse(readFileSync(path, 'utf8'));
   assert.ok(JSON.stringify(json).includes('Vithangor'));
@@ -244,7 +254,7 @@ async function data() {
   await page.keyboard.press('Enter');
   await pf(12);
   page.once('dialog', (d) => d.accept());
-  await page.goto(at('impostazioni'));
+  await page.goto(at('personaggio'));
   await page.locator('input[type=file]').setInputFiles({ name: 'scheda.json', mimeType: 'application/json', buffer: readFileSync(path) });
   await page.goto(at('gioco'));
   await pf(8);
@@ -263,8 +273,7 @@ async function still() {
 }
 
 const all = {
-  ...Object.fromEntries(SIZES.map((s) => [`vista ${s.join('×')}`, () => look(s, 'bianco')])),
-  'vista scura 1440×900': () => look([1440, 900], 'nero'), 'vista scura 390×844': () => look([390, 844], 'nero'),
+  ...Object.fromEntries(SIZES.map((s) => [`vista ${s.join('×')}`, () => look(s)])),
   'gioco 1440': () => play([1440, 900]), 'gioco 390': () => play([390, 844]), 'pagine 1440': () => pagesWork([1440, 900]), 'pagine 390': () => pagesWork([390, 844]),
   critico: critical, 'livello 20, 1440': () => level20([1440, 900]), 'livello 20, 390': () => level20([390, 844]), dati: data, 'movimento ridotto': still,
 };

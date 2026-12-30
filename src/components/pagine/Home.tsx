@@ -4,17 +4,16 @@ import { SCROLL } from '../../state/defaults';
 import { to, type SectionId } from '../../state/router';
 import type { ArtName } from '../../art/art';
 import { Art, InkReveal, WarpLayer } from '../../art/Art';
-import { DuplicateManifestation } from '../../effetti/Duplicate';
 import { GraphiteTrail } from '../../effetti/Graphite';
 import { isStill } from '../../motion/motion';
 import type { PageProps } from './parts';
 
-const INDEX: { id: SectionId; title: string; text: string; art: ArtName; at: string; zoom: number }[] = [
+const INDEX: { id: SectionId; title: string; text: string; art: ArtName; at: string; zoom: number; via?: string; tel?: ArtName }[] = [
   { id: 'personaggio', title: 'Personaggio', text: 'Tavola di studio, caratteristiche, competenze, progressione', art: 'vithangor-turnaround', at: '17% 12%', zoom: 1.5 },
-  { id: 'gioco', title: 'Gioco', text: 'Punti ferita, attacchi, turno, magie pronte', art: 'vithangor-combat', at: '38% 20%', zoom: 1 },
+  { id: 'gioco', title: 'Gioco', text: 'Punti ferita, attacchi, turno, magie pronte', art: 'vithangor-combat', at: '38% 20%', zoom: 1, via: '16%' },
   { id: 'grimorio', title: 'Grimorio', text: 'Preparazione, slot, Dominio dell’Inganno, duplicato', art: 'vithangor-reading', at: '60% 48%', zoom: 1 },
-  { id: 'inventario', title: 'Inventario', text: 'Mazza, scudo, reliquie, monete e peso', art: 'equipment-mace-shield', at: '40% 60%', zoom: 1 },
-  { id: 'diario', title: 'Diario', text: 'Gliecia, Noxis, filmati e note della campagna', art: 'gliecia-gates', at: '88% 18%', zoom: 1.2 },
+  { id: 'inventario', title: 'Inventario', text: 'Mazza, scudo, reliquie, monete e peso', art: 'equipment-mace-shield', at: '40% 60%', zoom: 1, via: '7%' },
+  { id: 'diario', title: 'Diario', text: 'Gliecia, Noxis, filmati e note della campagna', art: 'gliecia-gates', at: '88% 18%', zoom: 1.2, tel: 'gliecia-gates-vithangor' },
 ];
 
 /** L'apertura si vede una volta per visita: dopo, la pagina è già disegnata. */
@@ -38,13 +37,6 @@ export function Home({ c, d }: Pick<PageProps, 'c' | 'd'>) {
     portrait.current.style.setProperty('--px', `${((e.clientX / innerWidth) - .5) * -14}px`);
     portrait.current.style.setProperty('--py', `${((e.clientY / innerHeight) - .5) * -8}px`);
   };
-  const two = useRef<HTMLElement>(null);
-  const [copy, showCopy] = useState(false);
-  useEffect(() => {
-    const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { showCopy(true); o.disconnect(); } }, { threshold: .45 });
-    if (two.current) o.observe(two.current);
-    return () => o.disconnect();
-  }, []);
   return (
     <main className={`home ${intro ? 'intro' : ''}`}>
       <section className="hero" aria-labelledby="nome" onPointerMove={drift}>
@@ -72,20 +64,27 @@ export function Home({ c, d }: Pick<PageProps, 'c' | 'd'>) {
         </nav>
       </section>
 
-      <section className="due" ref={two} aria-labelledby="due-t">
+      <section className="due" aria-labelledby="due-t">
         <div className="due-testo">
           <h2 id="due-t">Uno sta fermo.<br /><span className="eco" data-t="L’altro no.">L’altro no.</span></h2>
           <p>Quello a sinistra controlla ogni gesto. Quello a destra è fatto degli stessi tratti, solo più sinceri.</p>
           <a href={to('grimorio', 'dominio')}>Apri il Dominio dell’Inganno</a>
         </div>
-        <DuplicateManifestation on={copy} alt="Vithangor immobile e, accanto, la sua copia fatta di scarabocchi che indica lontano" />
+        {/* Ferma: due disegni sovrapposti, nessuna tela. */}
+        <div className="duplicate" style={{ aspectRatio: '1536 / 1024' }}>
+          <Art name="vithangor-duplicate-reale" alt="Vithangor immobile e, accanto, la sua copia fatta di scarabocchi che indica lontano" sizes="(max-width: 760px) 106vw, 92vw" />
+          <Art name="vithangor-duplicate-copia" sizes="(max-width: 760px) 106vw, 92vw" />
+        </div>
       </section>
 
       <nav className="indice" aria-label="Le cinque sezioni">
         {INDEX.map((x, i) => (
           <a key={x.id} href={to(x.id)}>
             <small>0{i + 1}</small><strong>{x.title}</strong><span>{x.text}</span>
-            <i className="ritaglio"><Art name={x.art} sizes="(max-width: 760px) 60vw, 34vw" style={{ objectPosition: x.at, transform: x.zoom > 1 ? `scale(${x.zoom})` : undefined, transformOrigin: x.at }} /></i>
+            <i className="ritaglio" style={{ '--via': x.via } as React.CSSProperties}>
+              <Art name={x.art} className={x.tel ? 'largo' : ''} sizes="(max-width: 760px) 60vw, 34vw" style={{ objectPosition: x.at, transform: x.zoom > 1 ? `scale(${x.zoom})` : undefined, transformOrigin: x.at }} />
+              {x.tel && <Art name={x.tel} className="solo-tel" sizes="40vw" />}
+            </i>
           </a>
         ))}
       </nav>

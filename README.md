@@ -36,7 +36,7 @@ Il duplicato è in **Grimorio → Dominio dell’Inganno**; riposi e Dono del Fa
 
 ## Salvataggi
 
-La scheda usa la chiave locale `vithangor:scheda:v1`. I vecchi salvataggi dell’archivio rimangono separati. In **Impostazioni** puoi esportare la scheda JSON e ripristinarla su un altro dispositivo. La pubblicazione del codice non sincronizza la partita.
+La scheda usa la chiave locale `vithangor:scheda:v1`. I vecchi salvataggi dell’archivio rimangono separati. In fondo a **Personaggio**, sotto «Copia di sicurezza», puoi esportare la scheda JSON e ripristinarla su un altro dispositivo. La pubblicazione del codice non sincronizza la partita.
 
 ## Sviluppo
 

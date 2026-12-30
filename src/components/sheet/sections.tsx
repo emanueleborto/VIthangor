@@ -1,17 +1,15 @@
 // Sezioni della scheda. Ogni valore arriva dal motore (derive, checks, combat): la UI non calcola regole.
 import { useState } from 'react';
 import { ABILITIES, type Ability } from '../../types';
-import { CLERIC, COMBAT_ACTIONS, CONDITIONS, SKILLS, SUBCLASSES, abilityName, abilityShort, languageName, skillName, subclassById } from '../../data';
-import { fmt, ftToM, subclassUnlockLevel } from '../../rules/engine';
+import { COMBAT_ACTIONS, CONDITIONS, SKILLS, abilityName, abilityShort, languageName, skillName, subclassById } from '../../data';
+import { fmt, ftToM } from '../../rules/engine';
 import { heal, deathSave, divineSparkDice, revive, setCondition, setExhaustion, turnUndead } from '../../rules/combat';
 import { castWishWithDivineIntervention } from '../../rules/spells';
-import { miInstances } from '../../rules/magicInitiate';
 import { withLog } from '../../rules/rest';
 import { armorTrainingName } from '../../rules/names';
 
 import { useStore } from '../../state/store';
-import { FeatureCard, TraitCard } from '../shared';
-import { MagicInitiateCard } from '../spells/MagicInitiate';
+import { FeatureCard } from '../shared';
 import { Modal, Panel, RichText, Stepper, useD20, useDamageRoll } from '../ui';
 import { Icon, type IconName } from '../art/Icon';
 import { hasIcon } from '../art/icons';
@@ -291,29 +289,5 @@ export function DomainFeatures({ c, d, set }: TabProps) {
     <Panel title={sc ? `Privilegi del ${sc.name.it}` : 'Privilegi del Dominio'}>
       {subF.length ? <div className="list">{subF.map((f) => <FeatureCard key={f.id} f={f} c={c} set={set} compact />)}</div> : <p className="muted">I privilegi del Dominio arrivano al 3º livello.</p>}
     </Panel>
-  );
-}
-
-/** Classe, specie, talenti e ciò che arriverà. */
-export function FeaturesSection({ c, d, set }: TabProps) {
-  const sc = subclassById(c.subclassId) ?? SUBCLASSES.find((s) => s.id === c.subclassId);
-  const featF = d.features.filter((f) => f.origin === 'feat');
-  const locked = [
-    ...CLERIC.features.filter((f) => f.level > d.level).map((f) => ({ name: f.name.it, lvl: f.level })),
-    ...(sc ? sc.features.filter((f) => subclassUnlockLevel(sc, f.level) > d.level).map((f) => ({ name: f.name.it, lvl: subclassUnlockLevel(sc, f.level) })) : []),
-  ].sort((a, b) => a.lvl - b.lvl);
-  return (
-    <div className="colonne">
-      <Panel title="Capacità di classe"><div className="list">{d.features.filter((f) => f.origin === 'class').map((f) => <FeatureCard key={f.id} f={f} c={c} set={set} compact />)}</div></Panel>
-      <Panel title="Tratti della specie"><div className="list">{d.speciesTraits.map((t) => <TraitCard key={t.id} t={t} />)}</div></Panel>
-      {featF.length > 0 && (
-        <Panel title="Talenti">
-          {miInstances(c).length > 0 && <div className="stack">{miInstances(c).map((i) => <MagicInitiateCard key={i.key} c={c} set={set} instKey={i.key} />)}</div>}
-          <div className="list">{featF.map((f) => <FeatureCard key={f.id} f={f} compact />)}</div>
-        </Panel>
-      )}
-      {c.background?.kind === 'custom' && c.background.custom.otherFeatures && <Panel title="Altre capacità del background"><RichText text={c.background.custom.otherFeatures} /></Panel>}
-      {locked.length > 0 && <Panel title="Ai prossimi livelli"><div className="list">{locked.map((l) => <div key={l.name} className="li locked"><span className="grow">{l.name}</span><span className="muted">livello {l.lvl}</span></div>)}</div></Panel>}
-    </div>
   );
 }

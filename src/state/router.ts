@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 
 /** Le cinque sezioni, con le parti interne raggiungibili con un indirizzo proprio. */
 export const SECTIONS = [
-  { id: 'personaggio', label: 'Personaggio', icon: 'panoramica', parts: ['studio', 'caratteristiche', 'competenze', 'progressione'] },
+  { id: 'personaggio', label: 'Personaggio', icon: 'panoramica', parts: ['privilegi', 'studio', 'caratteristiche', 'competenze', 'progressione'] },
   { id: 'gioco', label: 'Gioco', icon: 'combattimento', parts: [] },
   { id: 'grimorio', label: 'Grimorio', icon: 'magia', parts: ['incantesimi', 'dominio'] },
   { id: 'inventario', label: 'Inventario', icon: 'equipaggiamento', parts: ['armeria', 'reliquie', 'oggetti', 'monete'] },
@@ -11,7 +11,7 @@ export const SECTIONS = [
 ] as const;
 export type SectionId = (typeof SECTIONS)[number]['id'];
 
-export type Route = { name: 'home' } | { name: 'settings' } | { name: 'sheet'; section: SectionId; part?: string };
+export type Route = { name: 'home' } | { name: 'sheet'; section: SectionId; part?: string };
 
 /** Gli indirizzi delle versioni precedenti restano validi: #/p/vithangor/scheda/<sezione>. */
 const OLD: Record<string, [SectionId, string?]> = {
@@ -24,7 +24,6 @@ const safe = (x: string) => { try { return decodeURIComponent(x); } catch { retu
 
 export function parseRoute(hash: string): Route {
   const [a, b, c, d] = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(safe);
-  if (a === 'impostazioni') return { name: 'settings' };
   const section = SECTIONS.find((s) => s.id === a);
   if (section) return (section.parts as readonly string[]).includes(b) ? { name: 'sheet', section: section.id, part: b } : { name: 'sheet', section: section.id };
   if (a === 'p' && b && c === 'scheda') {
@@ -36,7 +35,6 @@ export function parseRoute(hash: string): Route {
 
 export function formatRoute(r: Route): string {
   if (r.name === 'home') return '#/';
-  if (r.name === 'settings') return '#/impostazioni';
   return `#/${r.section}${r.part ? `/${r.part}` : ''}`;
 }
 export const to = (section: SectionId, part?: string) => formatRoute({ name: 'sheet', section, part });

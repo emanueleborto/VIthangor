@@ -21,7 +21,7 @@ function prepare(raw: number[][]): Stroke[] {
     return { p, ox: ex - 14 - r() * 26, oy: ey, wait: clamp(Math.hypot((mx - CX) / 560, (my - CY) / 470)) * .52 + r() * .10, seed: r() * 6.28, stamped: false };
   });
 }
-/** Filamenti che restano vivi quando la copia è formata. */
+/** Filamenti che legano la copia al mantello. */
 const FILAMENTS = (() => {
   const r = seeded(21);
   return Array.from({ length: 26 }, (_, i) => {
@@ -41,7 +41,7 @@ export function DuplicateManifestation({ on, alt, onSettled, eager }: { on: bool
   const [ready, setReady] = useState(false);
   const [failed, fail] = useState(false);
 
-  const { ref, wake } = useStage(({ ctx, w, t, dt, still, pointer }) => {
+  const { ref, wake } = useStage(({ ctx, w, t, dt, still }) => {
     const im = copy.current, k = w / W;
     if (!im || !strokes.current.length) return false;
     const target = on ? 1 : 0;
@@ -85,14 +85,13 @@ export function DuplicateManifestation({ on, alt, onSettled, eager }: { on: bool
       ctx.globalAlpha = 1;
     }
 
-    // Alcuni filamenti non smettono di vibrare, e sentono il cursore.
+    // I filamenti si calmano mentre la copia si forma: alla fine tutto resta fermo.
     const live = clamp(q * 1.6);
     if (live > 0) {
-      const px = pointer.x / k, py = pointer.y / k;
+      const wob = still ? 0 : 1 - easeIO((q - .55) / .45);
       for (const f of FILAMENTS) {
-        const wob = still ? 0 : 1, sx = Math.sin(t * f.s * 1.7 + f.a) * 13 * wob, sy = Math.cos(t * f.s * 1.3 + f.a * 2) * 15 * wob;
-        let [x2, y2] = [f.c2[0] + sx, f.c2[1] + sy];
-        if (pointer.on) { const dx = px - x2, dy = py - y2, d = Math.hypot(dx, dy), g = Math.max(0, 1 - d / 330) * (f.a > 3 ? 90 : -90); x2 += (dx / (d || 1)) * g; y2 += (dy / (d || 1)) * g; }
+        const sx = Math.sin(t * f.s * 1.7 + f.a) * 13 * wob, sy = Math.cos(t * f.s * 1.3 + f.a * 2) * 15 * wob;
+        const x2 = f.c2[0] + sx, y2 = f.c2[1] + sy;
         const L = 1500;
         ctx.setLineDash([L * live, L * 2]);
         ctx.strokeStyle = f.red ? '#c3223f' : ink; ctx.globalAlpha = f.red ? .9 : .5; ctx.lineWidth = f.red ? 1.6 : 1.1;
@@ -103,8 +102,8 @@ export function DuplicateManifestation({ on, alt, onSettled, eager }: { on: bool
     ctx.restore();
     if (q === 1 && !settled.current) { settled.current = true; onSettled?.(); }
     if (q === 0) settled.current = false;
-    return q > 0 || on;
-  }, { fps: 45, pointer: true });
+    return on ? q < 1 : q > 0;
+  }, { fps: 45 });
 
   useEffect(() => {
     let live = true;

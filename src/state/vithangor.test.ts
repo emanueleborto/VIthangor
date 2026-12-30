@@ -1,5 +1,5 @@
-import { expect,test } from 'vitest';
-import { optimized,changeLevel } from './vithangor';
+import { describe,expect,it,test } from 'vitest';
+import { optimized,changeLevel,whatChanges } from './vithangor';
 import { derive,spellNumbers } from '../rules/engine';
 import { isPlayable } from '../rules/validation';
 import { d20Test } from '../rules/checks';
@@ -38,4 +38,17 @@ test('Danni, passaggio di livello e recupero del Dono',()=>{
  expect(high.state.hpCurrent).toBe(197);
  high.state.resources.fate=1;
  expect(applyShortRest(high,derive(high),[]).state.resources.fate).toBe(0);
+});
+
+describe('che cosa cambia salendo di livello', () => {
+  it('elenca solo ciò che è nuovo', () => {
+    const c = optimized(1), g = whatChanges(c, 2);
+    expect(g.features.map((f) => f.id)).toEqual(['channel-divinity']);
+    expect(g.numbers.find((n) => n.label === 'Punti ferita')?.from).toBe('12');
+    expect(g.numbers.some((n) => n.from === n.to)).toBe(false);
+    expect(whatChanges(c, 3).features.map((f) => f.id)).toContain('invoke-duplicity-2024');
+  });
+  it('ogni livello dal 2º al 20º ha qualcosa da mostrare', () => {
+    for (let l = 2; l <= 20; l++) { const g = whatChanges(optimized(l - 1), l); expect(g.features.length + g.spells.length + g.numbers.length).toBeGreaterThan(0); }
+  });
 });

@@ -77,7 +77,8 @@ export function CombatFeedback({ c }: { c: Character }) {
   const last = useRef(c);
   useEffect(() => {
     const a = last.current; last.current = c;
-    if (a === c) return;
+    // Il passaggio di livello ha la sua animazione: qui niente segni sopra il testo.
+    if (a === c || document.querySelector('.salita')) return;
     for (const e of filmEvents(a, c)) {
       if (e === 'danno') { const p = spot('[data-pf]'); add.current('danno', { ...p, x: Math.min(innerWidth - 60, p.x + p.size * 1.15), y: p.y - p.size * .1 }); }
       else if (e === 'cura') add.current('cura', spot('[data-pf]'));
