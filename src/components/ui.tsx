@@ -6,7 +6,7 @@ import { d20Test, rollD20Test, type D20Request } from '../rules/checks';
 import { d, rollDice } from '../rules/dice';
 import { exportCharacter, isEmbedded } from '../state/storage';
 import type { Character } from '../types';
-import { announceRoll } from '../ink/drawings';
+import { announceRoll } from '../effetti/events';
 import { Icon, type IconName } from './art/Icon';
 import { RollCard } from './dice/RollCard';
 
@@ -36,7 +36,7 @@ export function SourceBadge(_props: { source?: string; homebrew?: boolean; srd?:
 let openModals = 0;
 const lockPage = (on: boolean) => { openModals += on ? 1 : -1; document.getElementById('root')?.toggleAttribute('inert', openModals > 0); };
 
-export function Modal({ open, onClose, title, children, wide, footer }: { open: boolean; onClose: () => void; title: ReactNode; children: ReactNode; wide?: boolean; footer?: ReactNode }) {
+export function Modal({ open, onClose, title, children, wide, footer, className = '' }: { open: boolean; onClose: () => void; title: ReactNode; children: ReactNode; wide?: boolean; footer?: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
   useEffect(() => {
@@ -64,7 +64,7 @@ export function Modal({ open, onClose, title, children, wide, footer }: { open: 
   // fuori dal flusso della pagina: nessuna colonna fissa può coprire la finestra
   return createPortal(
     <div className="modal-back" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div ref={ref} className={`modal ${wide ? 'wide' : ''}`} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
+      <div ref={ref} className={`modal ${wide ? 'wide' : ''} ${className}`} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
         <header>
           <div id={titleId} className="grow">{typeof title === 'string' ? <h2>{title}</h2> : title}</div>
           <button className="icon-btn" onClick={onClose} aria-label="Chiudi la finestra"><Icon name="chiudi" size={18} /></button>

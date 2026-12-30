@@ -1,29 +1,27 @@
-/* Foglio bianco, inchiostro nero. Il colore compare solo dove dice qualcosa: vita, cure, magia, tipi di danno. */
+/* Carta, inchiostro, grafite. Il cremisi è del mantello: identità nascosta, magia, scelte, risorse spese, pericolo. */
 :root {
-  --bg: #fff; --surface: #fff; --raised: #f1f1f1; --sunken: #f6f6f6;
-  --line: #dedede; --line-strong: #767676;
-  --text: #0b0b0b; --muted: #555; --faint: #6b6b6b; --on-text: #fff;
-  --vita: #c81830; --bad: #c81830; --bad-text: #b11228; --good: #1b7f42; --good-text: #17693a; --warn: #b87400; --warn-text: #855300;
-  --temp: #0b67a8; --ghiaccio: #0b67a8; --oro: #ecb22e;
-  --focus: #0b67a8;
-  --display: 'Bodoni Moda Variable', 'Bodoni 72', Didot, Georgia, serif;
-  --ui: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --carta: #fafaf8; --bianco: #fff; --inchiostro: #101010; --carbone: #1b1b1b; --grafite: #464646; --grigio: #686868; --costruzione: #d8d8d5; --cremisi: #991c32; --rosso: #c3223f;
+  --bg: var(--carta); --surface: var(--bianco); --raised: #efefec; --sunken: #f4f4f1;
+  --line: var(--costruzione); --line-strong: #7b7b78;
+  --text: var(--inchiostro); --muted: var(--grafite); --faint: var(--grigio); --on-text: var(--carta);
+  --accent: var(--cremisi); --accent-text: var(--cremisi);
+  --focus: var(--rosso);
+  --narra: 'Bodoni Moda Variable', 'Bodoni 72', Didot, Georgia, serif;
+  --misura: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  --ui: 'Manrope Variable', 'Helvetica Neue', Arial, sans-serif;
   --base: 100%;
-  --t-s: .875rem; --t-m: 1rem; --t-l: 1.15rem; --t-xl: 1.75rem; --t-2xl: 2.5rem; --t-3xl: 3.5rem;
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 36px; --s7: 60px; --s8: 110px;
-  --gutter: clamp(16px, 4vw, 64px);
-  --bar: 68px;
-  --ease: cubic-bezier(.2, .7, .2, 1);
-  --d-fire: #b8410c; --d-cold: #1a6aa5; --d-poison: #4f7016; --d-radiant: #8f6400; --d-necrotic: #6a3fa0; --d-psychic: #a52a72; --d-force: #6a3fa0; --d-lightning: #2a57b5; --d-thunder: #3f6377; --d-acid: #626b0a; --d-physical: #555;
+  --t-xs: .75rem; --t-s: .875rem; --t-m: 1rem; --t-l: 1.2rem; --t-xl: clamp(1.9rem, 1.4rem + 1.9vw, 3.1rem); --t-2xl: clamp(2.5rem, 1.6rem + 4vw, 5.4rem); --t-3xl: clamp(4rem, 13.4vw, 13.5rem);
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 40px; --s7: clamp(48px, 6vw, 96px); --s8: clamp(80px, 11vw, 190px);
+  --gutter: clamp(16px, 3.6vw, 60px); --gap: clamp(16px, 2vw, 32px);
+  --bar: 64px; --qb: 56px;
+  --ease: cubic-bezier(.2, .7, .1, 1);
   color-scheme: light;
 }
 :root[data-theme='nero'] {
-  --bg: #0b0b0b; --surface: #0b0b0b; --raised: #222; --sunken: #181818;
-  --line: #333; --line-strong: #8c8c8c;
-  --text: #fafafa; --muted: #b8b8b8; --faint: #a0a0a0; --on-text: #0b0b0b;
-  --vita: #f0405a; --bad: #f0405a; --bad-text: #ff8b9a; --good: #3fae69; --good-text: #7fdb9f; --warn: #d79a3c; --warn-text: #f0c069;
-  --temp: #6cbcf0; --ghiaccio: #6cbcf0; --focus: #6cbcf0;
-  --d-fire: #ff9e5e; --d-cold: #a4d8f5; --d-poison: #b3d582; --d-radiant: #f7d57d; --d-necrotic: #cdb8ee; --d-psychic: #f0acd0; --d-force: #cdb8ee; --d-lightning: #aac8f7; --d-thunder: #b9d0dd; --d-acid: #d3de79; --d-physical: #cfcfcf;
+  --bg: #101010; --surface: #1b1b1b; --raised: #262626; --sunken: #161616;
+  --line: #3a3a3a; --line-strong: #8a8a87;
+  --text: #fafaf8; --muted: #c9c9c5; --faint: #a3a3a0; --on-text: #101010;
+  --accent: #c3223f; --accent-text: #f0798d; --focus: #f0798d;
   color-scheme: dark;
 }
 :root[data-text='large'] { --base: 114%; }

@@ -25,8 +25,8 @@ export function SpellPreparation({ c, set }: { c: Character; set: SetFn }) {
   return (
     <div className="stack">
       <div className="grid g3">
-        <div className="stat"><span className="lbl">Trucchetti</span><span className="val mono" style={{ color: c.cantrips.length === d.cantripsMax ? 'var(--good)' : undefined }}>{c.cantrips.length}/{d.cantripsMax}</span><span className="sub">{c.divineOrder === 'thaumaturge' ? 'incl. +1 Taumaturgo' : 'gestiti a parte, non usano slot'}</span></div>
-        <div className="stat"><span className="lbl">Preparati</span><span className="val mono" style={{ color: c.prepared.length > d.preparedMax ? 'var(--bad)' : c.prepared.length === d.preparedMax ? 'var(--good)' : undefined }}>{c.prepared.length}/{d.preparedMax}</span><span className="sub">fino al {d.maxSpellLevel}º livello</span></div>
+        <div className="stat"><span className="lbl">Trucchetti</span><span className="val mono" style={{ color: c.cantrips.length === d.cantripsMax ? 'var(--text)' : undefined }}>{c.cantrips.length}/{d.cantripsMax}</span><span className="sub">{c.divineOrder === 'thaumaturge' ? 'incl. +1 Taumaturgo' : 'gestiti a parte, non usano slot'}</span></div>
+        <div className="stat"><span className="lbl">Preparati</span><span className="val mono" style={{ color: c.prepared.length > d.preparedMax ? 'var(--accent-text)' : c.prepared.length === d.preparedMax ? 'var(--text)' : undefined }}>{c.prepared.length}/{d.preparedMax}</span><span className="sub">fino al {d.maxSpellLevel}º livello</span></div>
         <div className="stat"><span className="lbl">Sempre preparati</span><span className="val mono">{d.alwaysPrepared.length}</span><span className="sub">non occupano posti</span></div>
       </div>
       {d.alwaysPrepared.length > 0 && (

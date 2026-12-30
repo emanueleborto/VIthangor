@@ -1,16 +1,14 @@
 *, *::before, *::after { box-sizing: border-box; }
 /* «font:» azzera le varianti: senza !important le cifre tornano minuscole. */
 * { font-variant-numeric: lining-nums !important; }
-.num-btn, .misure, .mono, .hp-num, .prove b, .tbl td { font-variant-numeric: lining-nums tabular-nums !important; }
-html { font-size: var(--base); -webkit-text-size-adjust: 100%; background: var(--bg); scroll-padding-top: 84px; }
-body { margin: 0; color: var(--text); background: var(--bg); font: 400 1rem/1.5 var(--ui); -webkit-font-smoothing: antialiased; }
+.num, .num-btn, .misure, .mono, .prove b, .tbl td, .strike b, dd { font-variant-numeric: lining-nums tabular-nums !important; }
+html:has(.con-barra) { scroll-padding-top: calc(var(--bar) + var(--qb) + 20px); }
+html { overflow-x: clip; font-size: var(--base); -webkit-text-size-adjust: 100%; background: var(--bg); scroll-padding-top: calc(var(--bar) + 24px); }
+body { margin: 0; color: var(--text); background: var(--bg); font: 450 1rem/1.55 var(--ui); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, h4 { margin: 0; line-height: 1.12; text-wrap: balance; }
-h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: -.015em; }
-h2, .brand { font-weight: 600; font-variation-settings: 'opsz' 20; } /* filetti più solidi alle misure piccole */
-h1 em, h2 em { font-weight: 400; }
-h1 { font-size: var(--t-3xl); }
-h2 { font-size: var(--t-xl); }
-h3 { font-size: var(--t-l); font-weight: 700; letter-spacing: -.01em; }
+h1 { font: 400 var(--t-3xl)/.94 var(--misura); text-transform: uppercase; letter-spacing: -.012em; }
+h2 { font: 500 var(--t-xl)/1.06 var(--narra); letter-spacing: -.022em; }
+h3 { font-size: var(--t-l); font-weight: 750; letter-spacing: -.01em; }
 h4 { font-size: 1rem; font-weight: 700; }
 h1 + p { margin-top: var(--s2); }
 p { margin: 0 0 var(--s3); max-width: 68ch; }
@@ -30,9 +28,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
-::selection { background: var(--text); color: var(--on-text); }
+::selection { background: var(--cremisi); color: #fff; }
 input[type=file] { width: 100%; min-width: 0; contain: inline-size; overflow: clip; }
-input::file-selector-button { min-height: 44px; margin-right: 12px; padding: 6px 16px; border: 1px solid var(--line-strong); border-radius: 0; background: none; color: var(--text); font: 700 1rem var(--ui); cursor: pointer; }
+input::file-selector-button { min-height: 44px; margin-right: 12px; padding: 6px 16px; border: 1px solid var(--line-strong); border-radius: 0; background: none; color: var(--text); font: 700 .95rem var(--ui); cursor: pointer; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 #contenuto { outline: none; flex: 1; }
 
@@ -61,6 +59,3 @@ input[type=checkbox], input[type=radio] { width: 22px; height: 22px; margin: 0; 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 :root[data-motion='reduced'] :is(*, *::before, *::after) { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 @media (max-width: 760px) { .g3 { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: var(--s2); } }
-/* I disegni sono inchiostro trasparente: sul nero diventano gesso. */
-.ink { display: block; user-select: none; }
-:root[data-theme='nero'] .ink { filter: invert(1); }

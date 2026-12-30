@@ -10,7 +10,7 @@ Tieni il personaggio, la salute e l’iniziativa visibili. Nella vista di gioco 
 
 ## 3. Aggiungere o cambiare un disegno
 
-Genera il disegno con `arte-film/inchiostro.py` e registralo in `src/ink/drawings.ts`. Controlla che il soggetto resti leggibile nella testata larga, in quella sottile, su telefono e nel tema Nero. I video si usano solo nella sezione Background: si tagliano con `arte-film/taglia.sh` e si registrano in `src/film/scenes.ts`.
+Metti l’originale in `arte/originali`, aggiungi il ritaglio in `arte/illustrazioni.py`, registra larghezza e altezza in `src/art/art.ts`. Il soggetto deve restare leggibile su carta e su inchiostro e non apparire mai come un rettangolo. I filmati si usano solo nel Diario: si tagliano con `arte-film/taglia.sh` e si registrano in `src/film/scenes.ts`.
 
 ## 4. Collaudo e rilascio
 

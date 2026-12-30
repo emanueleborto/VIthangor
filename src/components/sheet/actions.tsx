@@ -1,7 +1,7 @@
 import type { Character } from '../../types';
 import type { Derived, Resource } from '../../rules/engine';
 import { withLog } from '../../rules/rest';
-import type { SetFn } from './Sheet';
+import type { SetFn } from './types';
 
 export function spendResource(c: Character, r: Resource, why: string, amount = 1): Character | null {
   if (r.used + amount > r.max) return null;

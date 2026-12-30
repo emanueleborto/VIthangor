@@ -125,7 +125,7 @@ describe('Import/Export', () => {
     const c = brokk();
     const payload = JSON.stringify({ format: 'dnd55-character-builder', schemaVersion: 1, character: c });
     const back = parseImport(payload, [c.id]);
-    expect(back.name).toBe('Vithangor Moskar');
+    expect(back.name).toBe('Vithangor Moskaar');
     expect(back.id).not.toBe(c.id);
     const partial = parseImport(JSON.stringify({ name: 'Vecchio', level: 2 }), []);
     expect(partial.state.slotsExpended).toHaveLength(9);

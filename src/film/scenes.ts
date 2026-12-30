@@ -1,4 +1,5 @@
-// I video si usano solo nella sezione Background.
+// I filmati originali vivono nel Diario e partono solo su richiesta.
+import { publicAsset } from '../art/art';
 export const SCENES = {
   ritratto: { at: '72% 24%' },
   tempio: { at: '60% 62%' },
@@ -9,7 +10,7 @@ export const SCENES = {
 export type SceneId = keyof typeof SCENES;
 
 /** Percorso di un file in public/film, valido sia nella build normale sia in quella servita dalla radice del ramo. */
-export const filmAsset = (file: string) => `${import.meta.env.MODE === 'branch' ? './public/' : import.meta.env.BASE_URL}film/${file}`;
+export const filmAsset = (file: string) => publicAsset(`film/${file}`);
 
 /** Le 14 tavole dello storyboard con il punto del filmato «maschere» in cui iniziano e finiscono (secondi). */
 export const PLATES: { title: string; from: number; to: number }[] = [

@@ -2,7 +2,7 @@
  "vithangor": {
   "id": "vithangor-moskar",
   "homebrew": true,
-  "name": "Vithangor Moskar",
+  "name": "Vithangor Moskaar",
   "classId": "cleric",
   "subclassId": "trickery-2024",
   "speciesId": "dwarf-2024",
@@ -19,7 +19,7 @@
   ]
  },
  "scroll": {
-  "title": "VITHANGOR MOSKAR",
+  "title": "VITHANGOR MOSKAAR",
   "tagline": "Nato sotto le montagne di Gliecia, cresciuto tra pietra, ferro e memoria.",
   "chapters": [
    {

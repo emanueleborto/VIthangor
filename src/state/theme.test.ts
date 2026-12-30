@@ -6,7 +6,7 @@ const mem = (v: string | null) => ({ getItem: () => v });
 describe('impostazioni', () => {
   it('di base: tema Bianco, testo normale, animazioni complete', () => expect(loadSettings(mem(null))).toEqual(DEFAULT_SETTINGS));
   it('legge le scelte salvate', () => {
-    expect(loadSettings(mem(JSON.stringify({ theme: 'nero', text: 'large', motion: 'reduced' })))).toEqual({ theme: 'nero', text: 'large', motion: 'reduced' });
+    expect(loadSettings(mem(JSON.stringify({ theme: 'nero', text: 'large', motion: 'reduced', view: 'compatta', whispers: false })))).toEqual({ theme: 'nero', text: 'large', motion: 'reduced', view: 'compatta', whispers: false });
   });
   it('i temi delle versioni precedenti passano al Bianco', () => {
     for (const theme of ['obsidian', 'ivory']) expect(loadSettings(mem(JSON.stringify({ theme })))).toEqual(DEFAULT_SETTINGS);

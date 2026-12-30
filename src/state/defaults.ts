@@ -69,7 +69,7 @@ export function newCharacter(): Character {
   };
 }
 
-/** Personaggio di esempio: Vithangor Moskar, nano di Gliecia, chierico del Dominio dell'Inganno devoto (forse) di Noxis. */
+/** Personaggio di esempio: Vithangor Moskaar, nano di Gliecia, chierico del Dominio dell'Inganno devoto (forse) di Noxis. */
 export function vithangorTemplate(): Character {
   const b = homebrew.vithangor;
   return {

@@ -19,6 +19,17 @@ const kg = (lb: number) => Math.round(lb * 50) / 100;
 
 const blank = (): InventoryItem => ({ uid: uid(), name: '', qty: 1, weightLb: 0, valueGp: 0, category: 'gear', description: '', properties: '', equipped: false });
 
+/** Impugna o riponi: una sola armatura e un solo scudo alla volta. */
+export function toggleEquipped(c: Character, id: string): Character {
+  const it = c.inventory.find((i) => i.uid === id);
+  if (!it) return c;
+  return { ...c, inventory: c.inventory.map((i) => {
+    if (i.uid === id) return { ...i, equipped: !i.equipped };
+    if (!it.equipped && it.armor && i.armor && i.equipped && (it.armor.type === 'shield') === (i.armor.type === 'shield')) return { ...i, equipped: false };
+    return i;
+  }) };
+}
+
 export function InventoryEditor({ c, set }: { c: Character; set: SetFn }) {
   const d = useMemo(() => derive(c), [c]);
   const { toast } = useStore();
@@ -29,20 +40,12 @@ export function InventoryEditor({ c, set }: { c: Character; set: SetFn }) {
 
   const save = (it: InventoryItem) => set((x) => ({ ...x, inventory: isNew ? [...x.inventory, it] : x.inventory.map((i) => (i.uid === it.uid ? it : i)) }));
   const remove = (id: string) => set((x) => ({ ...x, inventory: x.inventory.filter((i) => i.uid !== id) }));
-  const toggleEquip = (it: InventoryItem) => set((x) => ({
-    ...x,
-    inventory: x.inventory.map((i) => {
-      if (i.uid === it.uid) return { ...i, equipped: !i.equipped };
-      // una sola armatura e un solo scudo indossati
-      if (!it.equipped && it.armor && i.armor && i.equipped && (it.armor.type === 'shield') === (i.armor.type === 'shield')) return { ...i, equipped: false };
-      return i;
-    }),
-  }));
+  const toggleEquip = (it: InventoryItem) => set((x) => toggleEquipped(x, it.uid));
   const pct = Math.min(100, (d.carriedLb / d.capacityLb) * 100);
 
   return (
-    <div className="stack">
-      <Panel title="Carico" icon="peso" actions={<>
+    <div className="oggetti">
+      <Panel title="Peso trasportato" id="oggetti" actions={<>
         <button className="btn small" onClick={() => setCatalogOpen(true)}><Icon name="piu" size={16} />Dal catalogo</button>
         <button className="btn small" onClick={() => { setIsNew(true); setEdit(blank()); }}><Icon name="modifica" size={16} />Oggetto personalizzato</button>
       </>}>
@@ -57,7 +60,7 @@ export function InventoryEditor({ c, set }: { c: Character; set: SetFn }) {
         const items = c.inventory.filter((i) => i.category === cat);
         if (!items.length) return null;
         return (
-          <Panel key={cat} title={CATEGORY_LABEL[cat]} icon={CAT_ICON[cat]}>
+          <Panel key={cat} title={CATEGORY_LABEL[cat]} className="categoria">
             <div className="list">
               {items.map((i) => (
                 <div key={i.uid} className="li oggetto">
@@ -82,10 +85,10 @@ export function InventoryEditor({ c, set }: { c: Character; set: SetFn }) {
       })}
       {c.inventory.length === 0 && <div className="alert info">Inventario vuoto. Aggiungi l'equipaggiamento iniziale o un oggetto.</div>}
 
-      <Panel title="Monete" icon="moneta">
+      <Panel title="Monete" id="monete">
         <div className="monete">
           {COINS.map(({ k, label }) => (
-            <label key={k} className={`field moneta m-${k}`}><span><Icon name="moneta" size={24} />{label}</span><input type="number" min={0} value={c.coins[k]} onChange={(e) => { const v = Math.max(0, Math.floor(Number(e.target.value) || 0)); set((x) => ({ ...x, coins: { ...x.coins, [k]: v } })); }} /></label>
+            <label key={k} className={`field moneta m-${k}`}><span>{label}</span><input type="number" min={0} value={c.coins[k]} onChange={(e) => { const v = Math.max(0, Math.floor(Number(e.target.value) || 0)); set((x) => ({ ...x, coins: { ...x.coins, [k]: v } })); }} /></label>
           ))}
         </div>
       </Panel>

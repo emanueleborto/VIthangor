@@ -1,18 +1,18 @@
-# Vithangor Moskar
+# Vithangor Moskaar
 
 Scheda personale per il nano di Gliecia, chierico di Noxis del Dominio dell’Inganno. Regole D&D 2024.
 
 ![La pagina iniziale](docs/interfaccia/home.webp)
 
-[Apri la scheda](https://emanueleborto.github.io/VIthangor/). Per chi sviluppa: [flusso di lavoro](docs/WORKFLOW.md) e [progetto dell'interfaccia](docs/superpowers/specs/2026-12-30-interfaccia-inchiostro-design.md).
+[Apri la scheda](https://emanueleborto.github.io/VIthangor/). Per chi sviluppa: [flusso di lavoro](docs/WORKFLOW.md) e [progetto dell'interfaccia](docs/superpowers/specs/2026-12-30-nove-illustrazioni-design.md).
 
 ## Le pagine
 
-La pagina iniziale presenta Vithangor a figura intera: tocca un dettaglio del costume per leggerne la storia. Sotto ci sono le quattro sezioni.
+Cinque sezioni, ognuna costruita attorno a una delle nove illustrazioni.
 
-**Gioco** riunisce tiri, attacchi, punti ferita, riposi e magie pronte. Il bozzetto in alto cambia con la partita: danni, cure, magie, tiri critici e 0 PF hanno il loro disegno.
+**Personaggio**: tavola di studio con tre viste, caratteristiche, abilità, competenze e progressione. **Gioco**: punti ferita, attacchi, turno, condizioni, risorse e magie pronte, in versione illustrata o compatta. **Grimorio**: ricerca, slot, preparazione e Dominio dell’Inganno con il duplicato. **Inventario**: mazza e scudo da toccare, reliquie, oggetti, monete e peso. **Diario**: Gliecia, Noxis, identità, note e filmati.
 
-**Background** è l'unica sezione con i video: le 14 tavole che prendono colore, i due filmati interi con l'audio e la cronaca.
+In Gioco, Grimorio e Inventario la barra nera tiene sempre a portata danni, cure, dadi, riposi, concentrazione e registro. I filmati stanno solo nel Diario e partono quando li scegli.
 
 Prima di un tiro scegli **Vantaggio** o **Svantaggio**: vale per un solo d20, poi torna Normale. Con un 20 naturale il pulsante dei danni diventa **Critico** e raddoppia i dadi.
 
@@ -32,7 +32,7 @@ La scheda parte dal livello 1. In **Aumenta livello** scegli un livello da 1 a 2
 
 In **Grimorio** puoi cambiare i preparati giornalieri. Applicare la progressione ripristina le liste consigliate. Il cambio di livello conserva le ferite, i consumi entro i nuovi limiti, l’inventario e le note. A zero PF il personaggio resta a zero.
 
-In **Gioco → Risorse** trovi il duplicato, i riposi e il Dono del Fato. Gestisci al tavolo la distanza, il tempo trascorso e gli effetti sugli altri personaggi. Dopo aver subito danni in concentrazione puoi tirare il TS e scegliere se mantenerla dopo eventuali modificatori.
+Il duplicato è in **Grimorio → Dominio dell’Inganno**; riposi e Dono del Fato sono in **Gioco**. Gestisci al tavolo la distanza, il tempo trascorso e gli effetti sugli altri personaggi. Dopo aver subito danni in concentrazione puoi tirare il TS e scegliere se mantenerla dopo eventuali modificatori.
 
 ## Salvataggi
 
@@ -42,7 +42,7 @@ La scheda usa la chiave locale `vithangor:scheda:v1`. I vecchi salvataggi dell�
 
 Usa Node 22.12+ e npm. Installa con `npm ci`, avvia con `npm run dev`. Esegui `npm test`, `npm run lint` e `npm run build`. Per la prova nel browser avvia `npm run preview -- --port 4173` e lancia `npm run e2e`; le istruzioni per Playwright sono in `qa/vithangor.mjs`. Gli altri script in `qa/` riguardano le versioni precedenti.
 
-I filmati in `public/film` si rigenerano con `arte-film/taglia.sh`, a partire dai video originali. I disegni in `public/inchiostro` si rigenerano con `arte-film/inchiostro.py`, da storyboard e tavola del costume. Le regole che scelgono il disegno sono in `src/ink`.
+I filmati in `public/film` si rigenerano con `arte-film/taglia.sh`, a partire dai video originali. Le nove illustrazioni originali sono in `arte/originali`; `python3 arte/illustrazioni.py` ne ricava i livelli per il web in `public/illustrazioni`. Gli effetti sono in `src/effetti`, i nomi dei file in `src/art/art.ts`. I limiti noti delle regole sono in [REGOLE-DA-RIVEDERE](docs/REGOLE-DA-RIVEDERE.md).
 
 La progressione è definita in `src/state/vithangor.ts`. I dati di gioco sono in `src/data`, i calcoli in `src/rules`.
 

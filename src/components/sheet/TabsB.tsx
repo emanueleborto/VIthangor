@@ -5,7 +5,7 @@ import { DeityEditor, LanguagePicker, StoryFields } from './StoryFields';
 
 import { Field, Icon, Modal, Panel } from '../ui';
 import { hasIcon } from '../art/icons';
-import type { TabProps } from './Sheet';
+import type { TabProps } from './types';
 
 /** Resistenze, vulnerabilità o immunità concesse da oggetti, incantesimi o dal DM. */
 function DefenseEditor({ label, value, onChange }: { label: string; value: string[]; onChange: (v: string[]) => void }) {
@@ -24,10 +24,10 @@ function DefenseEditor({ label, value, onChange }: { label: string; value: strin
 export function StoryTab({ c, set }: TabProps) {
   return (
     <div className="stack">
-      <Panel title="Aspetto" icon="panoramica"><textarea aria-label="Aspetto" rows={4} value={c.appearance} placeholder="Corporatura, cicatrici, abiti, gesti…" onChange={e=>{const appearance=e.target.value;set(x=>({...x,appearance}));}} /></Panel>
-      <Panel title="Divinità" icon="divinita" className="noxis-panel"><DeityEditor deity={c.deity} onChange={(deity) => set((x) => ({ ...x, deity }))} /></Panel>
-      <Panel title="Lingue" icon="influenzare"><LanguagePicker c={c} set={set} /></Panel>
-      <Panel title="Personalità e storia" icon="storia">
+      <Panel title="Aspetto"><textarea aria-label="Aspetto" rows={4} value={c.appearance} placeholder="Corporatura, cicatrici, abiti, gesti…" onChange={e=>{const appearance=e.target.value;set(x=>({...x,appearance}));}} /></Panel>
+      <Panel title="Divinità"><DeityEditor deity={c.deity} onChange={(deity) => set((x) => ({ ...x, deity }))} /></Panel>
+      <Panel title="Lingue"><LanguagePicker c={c} set={set} /></Panel>
+      <Panel title="Personalità e storia">
         <div className="grid g3" style={{ marginBottom: 10 }}>
           <Field label="Età"><input type="text" value={c.age} onChange={(e) => set((x) => ({ ...x, age: e.target.value }))} /></Field>
           <Field label="Altezza"><input type="text" value={c.height} onChange={(e) => set((x) => ({ ...x, height: e.target.value }))} /></Field>
@@ -44,8 +44,8 @@ export function NotesTab({ c, set }: TabProps) {
   const setM = (p: Partial<typeof m>) => set((x) => ({ ...x, manual: { ...x.manual, ...p } }));
   return (
     <div className="stack">
-      <Panel title="Note di sessione" icon="registro"><textarea rows={14} value={c.notes} onChange={(e) => set((x) => ({ ...x, notes: e.target.value }))} placeholder="Appunti, PNG, indizi, tesori…" /></Panel>
-      <Panel title="Modifiche manuali" icon="regola">
+      <Panel title="Note di sessione"><textarea rows={14} value={c.notes} onChange={(e) => set((x) => ({ ...x, notes: e.target.value }))} placeholder="Appunti, PNG, indizi, tesori…" /></Panel>
+      <Panel title="Modifiche manuali">
         <p className="muted">Per oggetti magici, effetti temporanei o decisioni del DM. Vengono sommate ai valori calcolati e mostrate come «bonus manuale».</p>
         <div className="grid g3">
           <Field label="Bonus PF massimi"><input type="number" value={m.hpMaxBonus} onChange={(e) => setM({ hpMaxBonus: Number(e.target.value) || 0 })} /></Field>
@@ -55,7 +55,7 @@ export function NotesTab({ c, set }: TabProps) {
         </div>
         <Field label="Altre competenze (strumenti, veicoli…)"><input type="text" value={m.otherProficiencies} onChange={(e) => setM({ otherProficiencies: e.target.value })} /></Field>
       </Panel>
-      <Panel title="Difese aggiuntive" icon="ca">
+      <Panel title="Difese aggiuntive">
         <p className="muted">La resistenza al veleno del nano è già inclusa. Aggiungi qui solo quelle che vengono da oggetti, incantesimi o dal DM: il calcolo dei danni le applica.</p>
         <div className="stack">
           <DefenseEditor label="Resistenze (danni dimezzati)" value={m.resistances} onChange={(resistances) => setM({ resistances })} />
@@ -73,7 +73,7 @@ export function LogTab({ c, set }: TabProps) {
   const list = c.log.filter((l) => filter === 'all' || l.type === filter);
   const TYPES: Record<string, string> = { all: 'Tutto', spell: 'Incantesimi', slot: 'Slot', rest: 'Riposi', feature: 'Capacità', hp: 'Punti ferita', resource: 'Risorse', condition: 'Condizioni' };
   return (
-    <Panel title="Registro delle attività" icon="registro" actions={<>
+    <Panel title="Registro delle attività" actions={<>
       <select aria-label="Filtra il registro" value={filter} onChange={(e) => setFilter(e.target.value)} style={{ width: 'auto' }}>{Object.entries(TYPES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
       <button className="btn small danger" disabled={!c.log.length} onClick={() => setConfirm(true)}>Svuota</button>
     </>}>

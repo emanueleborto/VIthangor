@@ -1,81 +1,58 @@
 // Navigazione a hash: funziona su GitHub Pages, sopravvive al refresh e usa la cronologia del browser (tasto Indietro).
 import { useEffect, useState } from 'react';
-import type { Character } from '../types';
 
+/** Le cinque sezioni, con le parti interne raggiungibili con un indirizzo proprio. */
 export const SECTIONS = [
-  { id: 'panoramica', label: 'Panoramica' },
-  { id: 'caratteristiche', label: 'Caratteristiche' },
-  { id: 'competenze', label: 'Competenze' },
-  { id: 'combattimento', label: 'Combattimento' },
-  { id: 'magia', label: 'Magia' },
-  { id: 'inventario', label: 'Inventario' },
-  { id: 'risorse', label: 'Risorse' },
-  { id: 'storia', label: 'Storia' },
+  { id: 'personaggio', label: 'Personaggio', icon: 'panoramica', parts: ['studio', 'caratteristiche', 'competenze', 'progressione'] },
+  { id: 'gioco', label: 'Gioco', icon: 'combattimento', parts: [] },
+  { id: 'grimorio', label: 'Grimorio', icon: 'magia', parts: ['incantesimi', 'dominio'] },
+  { id: 'inventario', label: 'Inventario', icon: 'equipaggiamento', parts: ['armeria', 'reliquie', 'oggetti', 'monete'] },
+  { id: 'diario', label: 'Diario', icon: 'storia', parts: ['storia', 'filmati', 'identita', 'note'] },
 ] as const;
 export type SectionId = (typeof SECTIONS)[number]['id'];
 
-export type Route =
-  | { name: 'home' }
-  | { name: 'archive' }
-  | { name: 'settings' }
-  | { name: 'builder'; id: string; step: number }
-  | { name: 'sheet'; id: string; section: SectionId };
+export type Route = { name: 'home' } | { name: 'settings' } | { name: 'sheet'; section: SectionId; part?: string };
+
+/** Gli indirizzi delle versioni precedenti restano validi: #/p/vithangor/scheda/<sezione>. */
+const OLD: Record<string, [SectionId, string?]> = {
+  panoramica: ['gioco'], combattimento: ['gioco'], risorse: ['gioco'],
+  caratteristiche: ['personaggio', 'caratteristiche'], competenze: ['personaggio', 'competenze'],
+  magia: ['grimorio'], inventario: ['inventario'], storia: ['diario'],
+};
+
+const safe = (x: string) => { try { return decodeURIComponent(x); } catch { return x; } };
 
 export function parseRoute(hash: string): Route {
-  const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
-  if (parts[0] === 'archivio') return { name: 'archive' };
-  if (parts[0] === 'impostazioni') return { name: 'settings' };
-  if (parts[0] === 'p' && parts[1]) {
-    if (parts[2] === 'builder') {
-      const step = Number(parts[3]);
-      return { name: 'builder', id: parts[1], step: Number.isInteger(step) && step >= 0 ? step : 0 };
-    }
-    if (parts[2] === 'scheda') {
-      const section = (SECTIONS.find((s) => s.id === parts[3])?.id ?? 'panoramica') as SectionId;
-      return { name: 'sheet', id: parts[1], section };
-    }
+  const [a, b, c, d] = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(safe);
+  if (a === 'impostazioni') return { name: 'settings' };
+  const section = SECTIONS.find((s) => s.id === a);
+  if (section) return (section.parts as readonly string[]).includes(b) ? { name: 'sheet', section: section.id, part: b } : { name: 'sheet', section: section.id };
+  if (a === 'p' && b && c === 'scheda') {
+    const [id, part] = OLD[d] ?? ['gioco'];
+    return part ? { name: 'sheet', section: id, part } : { name: 'sheet', section: id };
   }
   return { name: 'home' };
 }
 
 export function formatRoute(r: Route): string {
-  switch (r.name) {
-    case 'home': return '#/';
-    case 'archive': return '#/archivio';
-    case 'settings': return '#/impostazioni';
-    case 'builder': return `#/p/${encodeURIComponent(r.id)}/builder/${r.step}`;
-    case 'sheet': return `#/p/${encodeURIComponent(r.id)}/scheda/${r.section}`;
-  }
+  if (r.name === 'home') return '#/';
+  if (r.name === 'settings') return '#/impostazioni';
+  return `#/${r.section}${r.part ? `/${r.part}` : ''}`;
 }
-
-/** Corregge un percorso non valido: personaggio inesistente → archivio; scheda di un personaggio incompleto → Builder. */
-export function guardRoute(r: Route, characters: Character[], playable: (c: Character) => boolean): Route {
-  if (r.name !== 'builder' && r.name !== 'sheet') return r;
-  const c = characters.find((x) => x.id === r.id);
-  if (!c) return { name: 'archive' };
-  if (r.name === 'sheet' && !playable(c)) return { name: 'builder', id: c.id, step: c.builderStep };
-  return r;
-}
-
-/** Destinazione di CONTINUA. */
-export function continueRoute(c: Character, playable: (c: Character) => boolean): Route {
-  return playable(c) ? { name: 'sheet', id: c.id, section: 'panoramica' } : { name: 'builder', id: c.id, step: c.builderStep };
-}
+export const to = (section: SectionId, part?: string) => formatRoute({ name: 'sheet', section, part });
 
 const currentHash = () => (typeof window === 'undefined' ? '' : window.location.hash);
-
-export function navigate(r: Route, opt: { replace?: boolean } = {}) {
-  const h = formatRoute(r);
-  if (h === currentHash()) return;
-  if (opt.replace) window.history.replaceState(null, '', h);
-  else window.history.pushState(null, '', h);
-  window.dispatchEvent(new HashChangeEvent('hashchange'));
-}
 
 export function useRoute(): Route {
   const [route, setRoute] = useState<Route>(() => parseRoute(currentHash()));
   useEffect(() => {
-    const on = () => setRoute(parseRoute(currentHash()));
+    const on = () => {
+      const r = parseRoute(currentHash());
+      // Un vecchio indirizzo diventa quello nuovo senza aggiungere passi alla cronologia.
+      if (/^#\/p\//.test(currentHash())) window.history.replaceState(null, '', formatRoute(r));
+      setRoute(r);
+    };
+    on();
     window.addEventListener('hashchange', on);
     window.addEventListener('popstate', on);
     return () => { window.removeEventListener('hashchange', on); window.removeEventListener('popstate', on); };

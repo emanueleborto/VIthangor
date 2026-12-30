@@ -1,7 +1,15 @@
-// Impostazioni dell'interfaccia, ricordate per dispositivo: tema, dimensione del testo, animazioni.
-export interface Settings { theme: 'bianco' | 'nero'; text: 'normal' | 'large'; motion: 'full' | 'reduced' }
+// Impostazioni dell'interfaccia, ricordate per dispositivo. Non toccano mai i dati del personaggio.
+export interface Settings {
+  theme: 'bianco' | 'nero';
+  text: 'normal' | 'large';
+  motion: 'full' | 'reduced';
+  /** Come si apre Gioco: con l'illustrazione grande o con le sole informazioni. */
+  view: 'illustrata' | 'compatta';
+  /** Le battute della copia illusoria. */
+  whispers: boolean;
+}
 export const SETTINGS_KEY = 'archivio-delle-maschere:impostazioni';
-export const DEFAULT_SETTINGS: Settings = { theme: 'bianco', text: 'normal', motion: 'full' };
+export const DEFAULT_SETTINGS: Settings = { theme: 'bianco', text: 'normal', motion: 'full', view: 'illustrata', whispers: true };
 
 const defaultStorage = (): Storage | undefined => { try { return typeof localStorage === 'undefined' ? undefined : localStorage; } catch { return undefined; } };
 
@@ -13,6 +21,8 @@ export function loadSettings(storage: Pick<Storage, 'getItem'> | undefined = def
       theme: v.theme === 'nero' ? 'nero' : 'bianco',
       text: v.text === 'large' ? 'large' : 'normal',
       motion: v.motion === 'reduced' ? 'reduced' : 'full',
+      view: v.view === 'compatta' ? 'compatta' : 'illustrata',
+      whispers: v.whispers !== false,
     };
   } catch {
     return { ...DEFAULT_SETTINGS };

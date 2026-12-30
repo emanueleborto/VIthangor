@@ -4,7 +4,7 @@ import { derive,domainSpellIds,fmt } from '../../rules/engine';
 import { withLog } from '../../rules/rest';
 import { additions,changeLevel,milestones,optimized } from '../../state/vithangor';
 import { Modal } from '../ui';
-import type { TabProps } from './Sheet';
+import type { TabProps } from './types';
 
 export function Progression({c,set,onClose}:Pick<TabProps,'c'|'set'> & {onClose:()=>void}) {
   const [level,select]=useState(Math.min(20,c.level+1));

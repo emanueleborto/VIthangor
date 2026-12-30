@@ -5,7 +5,8 @@ import { Die } from './Die';
 const MAX = 8;
 
 export function RollCard({ roll }: { roll: RollView }) {
-  const shown = roll.dice.slice(0, MAX), rest = roll.dice.length - shown.length;
+  const solid = roll.dice.filter((x) => x.sides <= 20);
+  const shown = solid.slice(0, MAX), rest = solid.length - shown.length;
   const size = shown.length === 1 ? 84 : shown.length === 2 ? 68 : shown.length <= 4 ? 50 : 40;
   return (
     <div className="roll-card">

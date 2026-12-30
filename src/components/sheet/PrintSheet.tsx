@@ -4,7 +4,8 @@ import { SPELL_BY_ID, abilityName, abilityShort, languageName, skillName, specie
 import { backgroundOf, derive, fmt, ftToM, lbToKg, spellNumbers } from '../../rules/engine';
 import { armorTrainingName } from '../../rules/names';
 import { RichText } from '../ui';
-import { inkAsset } from '../../ink/drawings';
+import { artUrl } from '../../art/art';
+import { displayName } from '../../state/name';
 
 /** Versione stampabile della scheda (usata da «PDF / Stampa» tramite la stampa del browser). */
 export function PrintSheet({ c }: { c: Character }) {
@@ -16,9 +17,9 @@ export function PrintSheet({ c }: { c: Character }) {
   return (
     <div className="print-only print-sheet">
       <header className="p-head">
-        <span className="p-portrait"><img src={inkAsset('figura')} alt="" /></span>
+        <span className="p-portrait"><img src={artUrl('vithangor-reading', true)} alt="" /></span>
         <div style={{ flex: 1 }}>
-          <h2 className="p-name">{c.name}</h2>
+          <h2 className="p-name">{displayName(c.name)}</h2>
           <div>Chierico {d.level}{sc && d.level >= 3 ? `, ${sc.name.it}` : ''}. {speciesById(c.speciesId).name.it}, background {bg?.name ?? '—'}</div>
           <div>Divinità: {c.deity.name || '—'}{c.deity.title ? `, ${c.deity.title}` : ''}. Allineamento: {c.alignment}</div>
         </div>

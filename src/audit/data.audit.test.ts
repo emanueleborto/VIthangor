@@ -139,7 +139,7 @@ describe('Equipaggiamento: ogni oggetto del catalogo', () => {
 
 describe('Pergamena di Vithangor', () => {
   it('ha i 5 capitoli, la frase finale e il titolo', () => {
-    expect(SCROLL.title).toBe('VITHANGOR MOSKAR');
+    expect(SCROLL.title).toBe('VITHANGOR MOSKAAR');
     expect(SCROLL.epithet).toBe('Il nano dalle mille maschere.');
     expect(SCROLL.chapters).toHaveLength(5);
     expect(SCROLL.quote).toContain('tranne forse me stesso');
