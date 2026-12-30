@@ -10,7 +10,7 @@ const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? 'p
 const url = process.env.APP_URL ?? 'http://127.0.0.1:4173/';
 const at = (path) => `${url}#/${path}`;
 const PAGES = ['', 'personaggio', 'gioco', 'grimorio', 'grimorio/dominio', 'inventario', 'diario'];
-const SIZES = [[1920, 1080], [1440, 900], [1366, 768], [1024, 1366], [768, 1024], [390, 844], [375, 812], [844, 390]];
+const SIZES = [[3840, 2000], [3440, 1300], [2560, 1300], [1920, 940], [1920, 1080], [1536, 730], [1280, 620], [1024, 768], [820, 1180], [667, 375], [360, 640], [1440, 900], [1366, 768], [1024, 1366], [768, 1024], [390, 844], [375, 812], [844, 390]];
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 
 /** Una scheda salvata al 1º livello, come quella di chi usava già il sito. */

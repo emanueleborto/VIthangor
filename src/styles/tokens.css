@@ -13,7 +13,7 @@
   --t-xs: .75rem; --t-s: .875rem; --t-m: 1rem; --t-l: 1.2rem; --t-xl: clamp(1.9rem, 1.4rem + 1.9vw, 3.1rem); --t-2xl: clamp(2.5rem, 1.6rem + 4vw, 5.4rem); --t-3xl: clamp(4rem, 13.4vw, 13.5rem);
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 40px; --s7: clamp(48px, 6vw, 96px); --s8: clamp(80px, 11vw, 190px);
   --gutter: clamp(16px, 3.6vw, 60px); --gap: clamp(16px, 2vw, 32px);
-  --bar: 64px; --qb: 56px;
+  --pag: 1720px; --bar: 64px; --qb: 56px;
   --ease: cubic-bezier(.2, .7, .1, 1);
   color-scheme: light;
 }
