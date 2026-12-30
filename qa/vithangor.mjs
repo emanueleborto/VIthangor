@@ -39,7 +39,7 @@ async function look(size, theme) {
     await page.locator('h1').first().waitFor();
     // Percorre la pagina, così ogni disegno entra nello schermo.
     await page.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * .7) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
-    await page.waitForFunction(() => !document.querySelector('[data-reveal="attesa"], [data-reveal="scorre"]'), null, { timeout: 15_000 });
+    await page.waitForFunction(() => ![...document.querySelectorAll('[data-reveal="attesa"], [data-reveal="scorre"]')].some((e) => e.getClientRects().length), null, { timeout: 15_000 });
     const r = await page.evaluate(() => {
       const box = document.scrollingElement;
       box.scrollLeft = 50;

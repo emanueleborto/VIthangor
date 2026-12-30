@@ -2,11 +2,11 @@
 .art { display: block; width: 100%; height: auto; user-select: none; }
 .reveal { position: relative; }
 .reveal > .art { position: absolute; inset: 0; height: 100%; }
-.reveal:is([data-reveal='attesa'], [data-reveal='scorre']) > .art { opacity: 0; }
-.reveal-ink { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.reveal-ink path { stroke-dasharray: 1 2; stroke-dashoffset: 1; animation: traccia .6s cubic-bezier(.5, .1, .3, 1) both; }
+.reveal[data-reveal='attesa'] > .art { opacity: 0; }
+.reveal[data-reveal='scorre'] > .art { mask-size: 300% 100%; -webkit-mask-size: 300% 100%; mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat; animation: pennello .8s cubic-bezier(.35, .1, .3, 1) both; }
+@keyframes pennello { from { mask-position: 100% 0; -webkit-mask-position: 100% 0; } to { mask-position: 0 0; -webkit-mask-position: 0 0; } }
 @keyframes traccia { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.reveal > :is(.warp, svg:not(.reveal-ink), .study-light) { opacity: 0; transition: opacity .5s; } .reveal[data-reveal='fatto'] > :is(.warp, svg, .study-light) { opacity: 1; }
+.reveal > :is(.warp, svg, .study-light) { opacity: 0; transition: opacity .5s; } .reveal[data-reveal='fatto'] > :is(.warp, svg, .study-light) { opacity: 1; }
 .warp { position: absolute; pointer-events: none; }
 .vapore { left: 26.316%; top: 35.069%; width: 20.335%; height: 25.505%; }
 .piuma { left: 71.77%; top: 0; width: 28.23%; height: 51.01%; }
@@ -16,18 +16,16 @@
 .traccia.rossa { stroke: var(--accent); stroke-width: 1.5; } .traccia.forte { stroke-width: 2.2; animation-duration: .7s; } .traccia.tenue { opacity: .55; }
 
 .rise { display: inline-block; overflow: clip; overflow-clip-margin: .12em; padding-block: .04em; vertical-align: top; }
-.rise > span { display: inline-block; animation: sale .62s var(--ease) both; }
+.rise > span { display: inline-block; animation: sale .45s var(--ease) both; }
 @keyframes sale { from { transform: translateY(112%); } }
 .num { display: inline-block; } .num > span { display: inline-block; } .num .cambia { animation: cifra .42s var(--ease); }
 @keyframes cifra { 0% { transform: translateY(-.35em) skewX(-14deg); opacity: 0; } 55% { color: var(--accent-text); opacity: 1; } }
 
 /* Eco: la stessa parola, un secondo dopo e un po' fuori posto. */
 .eco { position: relative; display: inline-block; }
-.eco::before, .eco::after { content: attr(data-t); position: absolute; inset: 0; pointer-events: none; white-space: inherit; }
-.eco::before { color: transparent; -webkit-text-stroke: 1px var(--text); opacity: .55; transform: translate(.075em, .035em) skewX(-4deg); animation: eco 7s steps(1) infinite; }
-.eco::after { color: var(--accent); clip-path: inset(44% 0 34% 0); transform: translate(.045em, 0); opacity: .92; animation: ecoRossa 7s steps(1) infinite; }
-@keyframes eco { 0%, 100% { transform: translate(.075em, .035em) skewX(-4deg); } 46% { transform: translate(.10em, .02em) skewX(-7deg); } 49% { transform: translate(-.04em, .05em) skewX(5deg); } 52% { transform: translate(.075em, .035em) skewX(-4deg); } }
-@keyframes ecoRossa { 0%, 100% { clip-path: inset(44% 0 34% 0); } 46% { clip-path: inset(22% 0 66% 0); } 49% { clip-path: inset(74% 0 12% 0); } 52% { clip-path: inset(44% 0 34% 0); } }
+.eco::before { content: attr(data-t); position: absolute; inset: 0; pointer-events: none; white-space: inherit; }
+.eco::before { color: transparent; -webkit-text-stroke: 1px var(--accent); opacity: .75; transform: translate(.075em, .035em) skewX(-4deg); animation: eco 6s ease-in-out infinite alternate; }
+@keyframes eco { from { transform: translate(.055em, .03em) skewX(-3deg); } to { transform: translate(.10em, .02em) skewX(-6deg); } }
 
 .duplicate { position: relative; } .duplicate > :is(.art, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; }
 .copy-still { animation: apri .5s both; }
@@ -46,9 +44,8 @@
 .crit-word { position: absolute; left: 50%; top: 40%; display: flex; align-items: baseline; gap: .12em; font: 400 clamp(4.6rem, 17vw, 16rem)/1 var(--misura); text-transform: uppercase; color: var(--text); -webkit-text-stroke: .035em var(--bg); paint-order: stroke fill; transform: translate(-50%, -50%) rotate(-7deg); animation: critico 1.2s var(--ease) both; } .crit-word i { font-style: normal; color: var(--accent); }
 @keyframes critico { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(-7deg) scale(1.7); } 14%, 72% { opacity: 1; transform: translate(-50%, -50%) rotate(-7deg) scale(1); } 100% { opacity: 0; } }
 .rest-sign { position: absolute; left: 50%; top: 46%; width: clamp(130px, 13vw, 200px); translate: -50% -50%; filter: drop-shadow(0 0 1px var(--bg)); animation: riposo 2.3s both; } @keyframes riposo { 0%, 100% { opacity: 0; } 10%, 82% { opacity: 1; } }
-.ink-transition { position: fixed; z-index: 55; left: 0; top: 16vh; width: 100%; height: 58vh; pointer-events: none; }
-.ink-transition path { fill: none; stroke: var(--text); stroke-dasharray: .62 2; animation: passa .4s cubic-bezier(.45, .1, .4, 1) both; } .ink-transition .red { stroke: var(--accent); }
-@keyframes passa { from { stroke-dashoffset: .64; } to { stroke-dashoffset: -1.02; } }
+.ink-transition { position: fixed; z-index: 56; left: 0; top: calc(var(--bar) - 6px); width: 100%; height: 13px; pointer-events: none; fill: var(--accent); animation: passa .46s cubic-bezier(.5, .1, .3, 1) both; }
+@keyframes passa { 0% { transform: translateX(-101%); } 100% { transform: translateX(101%); } }
 
 .film-scene { margin: var(--s5) 0 0; aspect-ratio: 16 / 9; max-width: 430px; overflow: hidden; background: var(--inchiostro); } .film-scene :is(video, img) { display: block; width: 100%; height: 100%; object-fit: cover; }
 .film-scene button { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; } .film-scene img { filter: grayscale(1) contrast(1.15); transition: filter .4s; } .film-scene button:hover img { filter: none; }

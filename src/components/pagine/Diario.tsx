@@ -106,6 +106,7 @@ export function Diario(props: PageProps) {
   return (
     <main className="diario">
       <Gates name={c.name} />
+      <figure className="porte-panello"><InkReveal name="gliecia-gates" sizes="260vw" alt="Le porte monumentali di Gliecia, tra due volti di pietra" /></figure>
       <nav className="parti diario-parti" aria-label="Parti del Diario"><a href={to('diario', 'storia')}>Storia</a><a href={to('diario', 'filmati')}>Filmati</a><a href={to('diario', 'identita')}>Identità</a><a href={to('diario', 'note')}>Note</a></nav>
       <div className="racconto" id="storia" ref={line}>
         <div className="avanzamento" aria-hidden="true"><i /><ol>{(own ? chapters : []).map((_, i) => <li key={i} className={i <= now ? 'letto' : ''}>{ROMAN[i]}</li>)}</ol></div>
