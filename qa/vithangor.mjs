@@ -13,9 +13,13 @@ const PAGES = ['', 'personaggio', 'gioco', 'grimorio', 'grimorio/dominio', 'inve
 const SIZES = [[1920, 1080], [1440, 900], [1366, 768], [1024, 1366], [768, 1024], [390, 844], [375, 812], [844, 390]];
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 
-async function open([width, height], { init, settings, ...options } = {}) {
+/** Una scheda salvata al 1º livello, come quella di chi usava già il sito. */
+const LEVEL1 = readFileSync(new URL('./salvataggio-livello1.json', import.meta.url), 'utf8');
+
+async function open([width, height], { init, settings, fresh, ...options } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, hasTouch: width < 1100, ...options });
   if (settings) await context.addInitScript((s) => localStorage.setItem('archivio-delle-maschere:impostazioni', s), JSON.stringify(settings));
+  if (!fresh) await context.addInitScript((s) => { if (!localStorage.getItem('vithangor:scheda:v1')) localStorage.setItem('vithangor:scheda:v1', s); }, LEVEL1);
   if (init) await context.addInitScript(init);
   const page = await context.newPage();
   page.setDefaultTimeout(15_000);
@@ -32,7 +36,7 @@ async function open([width, height], { init, settings, ...options } = {}) {
 
 /** Ogni pagina a una risoluzione: immagini, titolo unico, nessuno scorrimento laterale, bersagli da 44 px, contrasto. */
 async function look(size) {
-  const { page, close } = await open(size, { settings: { theme: 'nero', view: 'illustrata', whispers: true } });
+  const { page, close } = await open(size, { fresh: true, settings: { theme: 'nero', view: 'illustrata', whispers: true } });
   const wrong = [];
   for (const p of PAGES) {
     await page.goto(at(p));
@@ -262,7 +266,7 @@ async function data() {
 }
 
 async function still() {
-  const { page, close } = await open([1440, 900], { reducedMotion: 'reduce' });
+  const { page, close } = await open([1440, 900], { fresh: true, reducedMotion: 'reduce' });
   for (const p of PAGES) {
     await page.goto(at(p));
     await page.waitForTimeout(250);
@@ -272,10 +276,22 @@ async function still() {
   await close();
 }
 
+/** Senza salvataggi si parte dal 3º livello; chi ha già una scheda conserva il suo. */
+async function start() {
+  for (const [fresh, level] of [[true, '3'], [false, '1']]) {
+    const { page, close } = await open([390, 844], { fresh });
+    await page.goto(at('personaggio'));
+    await page.waitForFunction((l) => document.querySelector('.livello b')?.textContent === l, level);
+    await page.goto(at('diario/identita'));
+    await page.locator('#identita').getByText('un bavero alto lo copre fino al naso').waitFor();
+    await close();
+  }
+}
+
 const all = {
   ...Object.fromEntries(SIZES.map((s) => [`vista ${s.join('×')}`, () => look(s)])),
   'gioco 1440': () => play([1440, 900]), 'gioco 390': () => play([390, 844]), 'pagine 1440': () => pagesWork([1440, 900]), 'pagine 390': () => pagesWork([390, 844]),
-  critico: critical, 'livello 20, 1440': () => level20([1440, 900]), 'livello 20, 390': () => level20([390, 844]), dati: data, 'movimento ridotto': still,
+  critico: critical, 'livello 20, 1440': () => level20([1440, 900]), 'livello 20, 390': () => level20([390, 844]), dati: data, partenza: start, 'movimento ridotto': still,
 };
 const wanted = Object.entries(all).filter(([k]) => !process.env.ONLY || new RegExp(process.env.ONLY).test(k));
 let failed = 0;

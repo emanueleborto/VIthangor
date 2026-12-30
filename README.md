@@ -16,7 +16,7 @@ In Gioco, Grimorio e Inventario la barra nera tiene sempre a portata danni, cure
 
 Prima di un tiro scegli **Vantaggio** o **Svantaggio**: vale per un solo d20, poi torna Normale. Con un 20 naturale il pulsante dei danni diventa **Critico** e raddoppia i dadi.
 
-La scheda parte dal livello 1. In **Aumenta livello** scegli un livello da 1 a 20, controlla l'anteprima e conferma. Puoi saltare direttamente al livello della campagna.
+La scheda nuova parte dal livello 3; una scheda già salvata mantiene il suo. In **Aumenta livello** scegli un livello da 1 a 20, controlla l'anteprima e conferma. Puoi saltare direttamente al livello della campagna.
 
 | Livello | Scelta |
 | --- | --- |

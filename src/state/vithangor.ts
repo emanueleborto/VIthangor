@@ -69,6 +69,19 @@ export function changeLevel(c:Character, level:number):Character {
     slotsExpended:c.state.slotsExpended.map((v,i)=>Math.min(v,d.slotsMax[i]??0))}};
 }
 
+/** Livello della scheda nuova, quando sul dispositivo non c'è ancora un salvataggio. */
+export const START_LEVEL = 3;
+
+/** Completa l'aspetto e la divinità nelle schede già salvate: riempie solo i campi vuoti, il resto non si tocca. */
+export function fillBlanks(c: Character): Character {
+  const t = vithangorTemplate(), keep = (mine: string, base: string) => (mine.trim() ? mine : base);
+  const noxis = c.deity.name === t.deity.name;
+  return {
+    ...c, age: keep(c.age, t.age), height: keep(c.height, t.height), weight: keep(c.weight, t.weight), appearance: keep(c.appearance, t.appearance),
+    deity: noxis ? { ...c.deity, symbol: keep(c.deity.symbol, t.deity.symbol), alignment: keep(c.deity.alignment, t.deity.alignment) } : c.deity,
+  };
+}
+
 /** Che cosa cambia passando a un altro livello: privilegi nuovi, magie nuove e numeri diversi. */
 export function whatChanges(c: Character, level: number) {
   const next = changeLevel(c, level), a = derive(c), b = derive(next);

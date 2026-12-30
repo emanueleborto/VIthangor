@@ -38,9 +38,10 @@ interface Store {
   dismissToast: (id: string) => void;
 }
 
-import { optimized } from './vithangor';
+import { fillBlanks, optimized, START_LEVEL } from './vithangor';
 function single(lib: Library):Library {
-  const c=lib.characters.find(x=>x.id==='vithangor') ?? optimized();
+  const mine=lib.characters.find(x=>x.id==='vithangor');
+  const c=mine ? fillBlanks(mine) : optimized(START_LEVEL);
   return {...lib,characters:[c],activeId:c.id};
 }
 const Ctx = createContext<Store | null>(null);

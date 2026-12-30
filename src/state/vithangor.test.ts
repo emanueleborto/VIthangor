@@ -1,5 +1,5 @@
 import { describe,expect,it,test } from 'vitest';
-import { optimized,changeLevel,whatChanges } from './vithangor';
+import { optimized,changeLevel,fillBlanks,START_LEVEL,whatChanges } from './vithangor';
 import { derive,spellNumbers } from '../rules/engine';
 import { isPlayable } from '../rules/validation';
 import { d20Test } from '../rules/checks';
@@ -50,5 +50,21 @@ describe('che cosa cambia salendo di livello', () => {
   });
   it('ogni livello dal 2º al 20º ha qualcosa da mostrare', () => {
     for (let l = 2; l <= 20; l++) { const g = whatChanges(optimized(l - 1), l); expect(g.features.length + g.spells.length + g.numbers.length).toBeGreaterThan(0); }
+  });
+});
+
+describe('scheda predefinita', () => {
+  it('parte dal 3º livello, con aspetto e divinità compilati', () => {
+    const c = optimized(START_LEVEL);
+    expect(c.level).toBe(3);
+    for (const v of [c.age, c.height, c.weight, c.appearance, c.deity.symbol, c.deity.alignment]) expect(v).not.toBe('');
+  });
+  it('nelle schede salvate riempie solo i campi vuoti', () => {
+    const old = { ...optimized(1), age: '', height: '1,40 m', weight: '', appearance: 'Mio testo', notes: 'Nota' };
+    old.state.hpCurrent = 5;
+    const c = fillBlanks(old);
+    expect([c.height, c.appearance]).toEqual(['1,40 m', 'Mio testo']);
+    expect(c.age).not.toBe('');
+    expect({ ...c, age: '', weight: '' }).toEqual(old);
   });
 });
