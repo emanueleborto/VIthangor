@@ -21,7 +21,7 @@ export function Grimorio(props: PageProps) {
   const domain = props.part === 'dominio';
   return (
     <main className={`pagina grimorio ${domain ? 'in-dominio' : ''}`}>
-      <Head n="03" title="Grimorio">
+      <Head n="04" title="Grimorio">
         <nav className="parti" aria-label="Parti del Grimorio"><a href={to('grimorio')} aria-current={domain ? undefined : 'page'}>Incantesimi</a><a href={to('grimorio', 'dominio')} aria-current={domain ? 'page' : undefined}>Dominio dell’Inganno</a></nav>
       </Head>
       {domain ? <Dominio {...props} /> : <SpellBook {...props} />}

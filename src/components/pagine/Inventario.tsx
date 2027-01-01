@@ -125,7 +125,7 @@ export function Inventario(props: PageProps) {
   const { c, d, set } = props;
   return (
     <main className="pagina inventario">
-      <Head n="04" title="Inventario"><p className="testata-nota">{lbToKg(d.carriedLb)} trasportati, {c.inventory.length} oggetti, {c.coins.gp} monete d'oro</p></Head>
+      <Head n="05" title="Inventario"><p className="testata-nota">{lbToKg(d.carriedLb)} trasportati, {c.inventory.length} oggetti, {c.coins.gp} monete d'oro</p></Head>
       <EquipmentHotspots {...props} />
       <Relics {...props} />
       <InventoryEditor c={c} set={set} />

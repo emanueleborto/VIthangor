@@ -10,6 +10,7 @@ import type { PageProps } from './parts';
 const INDEX: { id: SectionId; title: string; text: string; art: ArtName; via?: string }[] = [
   { id: 'personaggio', title: 'Personaggio', text: 'Tavola di studio, caratteristiche, competenze, progressione', art: 'vithangor-turnaround' },
   { id: 'gioco', title: 'Gioco', text: 'Punti ferita, attacchi, turno, magie pronte', art: 'vithangor-combat', via: '16%' },
+  { id: 'strategie', title: 'Strategie', text: 'Le combo migliori per il tuo livello, turno per turno', art: 'clessidra' },
   { id: 'grimorio', title: 'Grimorio', text: 'Preparazione, slot, Dominio dell’Inganno, duplicato', art: 'vithangor-reading' },
   { id: 'inventario', title: 'Inventario', text: 'Mazza, scudo, reliquie, monete e peso', art: 'equipment-mace-shield', via: '7%' },
   { id: 'diario', title: 'Diario', text: 'Gliecia, Noxis, filmati e note della campagna', art: 'gliecia-gates-vithangor' },
@@ -71,7 +72,7 @@ export function Home({ c, d }: Pick<PageProps, 'c' | 'd'>) {
         </div>
       </section>
 
-      <nav className="indice" aria-label="Le cinque sezioni">
+      <nav className="indice" aria-label="Le sei sezioni">
         {INDEX.map((x, i) => (
           <a key={x.id} href={to(x.id)}>
             <small>0{i + 1}</small><strong>{x.title}</strong><span>{x.text}</span>

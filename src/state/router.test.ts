@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { formatRoute, parseRoute, SECTIONS } from './router';
 
 describe('Percorsi', () => {
-  it('le cinque sezioni e le loro parti hanno un indirizzo', () => {
-    expect(SECTIONS).toHaveLength(5);
+  it('le sei sezioni e le loro parti hanno un indirizzo', () => {
+    expect(SECTIONS).toHaveLength(6);
     for (const s of SECTIONS) {
       expect(parseRoute(`#/${s.id}`)).toEqual({ name: 'sheet', section: s.id });
       for (const part of s.parts) {

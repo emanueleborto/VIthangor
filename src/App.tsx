@@ -15,6 +15,7 @@ import { InkTransition } from './effetti/InkTransition';
 import { Home } from './components/pagine/Home';
 import { Personaggio } from './components/pagine/Personaggio';
 import { Gioco } from './components/pagine/Gioco';
+import { Strategie } from './components/pagine/Strategie';
 import { Grimorio } from './components/pagine/Grimorio';
 import { Inventario } from './components/pagine/Inventario';
 import { Diario } from './components/pagine/Diario';
@@ -40,7 +41,7 @@ function TopBar({ route }: { route: Route }) {
   );
 }
 
-const PAGES = { personaggio: Personaggio, gioco: Gioco, grimorio: Grimorio, inventario: Inventario, diario: Diario };
+const PAGES = { personaggio: Personaggio, gioco: Gioco, strategie: Strategie, grimorio: Grimorio, inventario: Inventario, diario: Diario };
 
 function Shell() {
   const { active: c, load, update, setRollMode } = useStore();
@@ -61,7 +62,7 @@ function Shell() {
 
   const corrupt = load.status === 'corrupt';
   const Page = route.name === 'sheet' ? PAGES[route.section] : null;
-  const bar = !corrupt && ['gioco', 'grimorio', 'inventario'].includes(section);
+  const bar = !corrupt && ['gioco', 'strategie', 'grimorio', 'inventario'].includes(section);
   const body = (
     <div className={`app vista-${corrupt ? 'recupero' : section || route.name} ${bar ? 'con-barra' : ''}`}>
       <a className="skip-link" href="#contenuto" onClick={(e) => { e.preventDefault(); document.getElementById('contenuto')?.focus(); }}>Vai al contenuto</a>

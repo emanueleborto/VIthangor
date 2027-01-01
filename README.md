@@ -8,11 +8,11 @@ Scheda personale per il nano di Gliecia, chierico di Noxis del Dominio dell’In
 
 ## Le pagine
 
-Cinque sezioni, ognuna costruita attorno a una delle nove illustrazioni.
+Sei sezioni, costruite attorno alle nove illustrazioni.
 
-**Personaggio**: tavola di studio con tre viste, caratteristiche, abilità, competenze e progressione. **Gioco**: punti ferita, attacchi, turno, condizioni, risorse e magie pronte, in versione illustrata o compatta. **Grimorio**: ricerca, slot, preparazione e Dominio dell’Inganno con il duplicato. **Inventario**: mazza e scudo da toccare, reliquie, oggetti, monete e peso. **Diario**: Gliecia, Noxis, identità, note e filmati.
+**Personaggio**: tavola di studio con tre viste, caratteristiche, abilità, competenze e progressione. **Gioco**: punti ferita, attacchi, turno, condizioni, risorse e magie pronte, in versione illustrata o compatta. **Strategie**: le combinazioni migliori per il livello della scheda, turno per turno, con che cosa manca per giocarle e uno sguardo agli altri livelli. **Grimorio**: ricerca, slot, preparazione e Dominio dell’Inganno con il duplicato. **Inventario**: mazza e scudo da toccare, reliquie, oggetti, monete e peso. **Diario**: Gliecia, Noxis, identità, note e filmati.
 
-In Gioco, Grimorio e Inventario la barra nera tiene sempre a portata danni, cure, dadi, riposi, concentrazione e registro. I filmati stanno solo nel Diario e partono quando li scegli.
+In Gioco, Strategie, Grimorio e Inventario la barra nera tiene sempre a portata danni, cure, dadi, riposi, concentrazione e registro. I filmati stanno solo nel Diario e partono quando li scegli.
 
 Prima di un tiro scegli **Vantaggio** o **Svantaggio**: vale per un solo d20, poi torna Normale. Con un 20 naturale il pulsante dei danni diventa **Critico** e raddoppia i dadi.
 
@@ -44,7 +44,7 @@ Usa Node 22.12+ e npm. Installa con `npm ci`, avvia con `npm run dev`. Esegui `n
 
 I filmati in `public/film` si rigenerano con `arte-film/taglia.sh`, a partire dai video originali. Le nove illustrazioni originali sono in `arte/originali`; `python3 arte/illustrazioni.py` ne ricava i livelli per il web in `public/illustrazioni`. Gli effetti sono in `src/effetti`, i nomi dei file in `src/art/art.ts`. I limiti noti delle regole sono in [REGOLE-DA-RIVEDERE](docs/REGOLE-DA-RIVEDERE.md).
 
-La progressione è definita in `src/state/vithangor.ts`; i motivi delle scelte sono in [PROGRESSIONE](docs/PROGRESSIONE.md). I dati di gioco sono in `src/data`, i calcoli in `src/rules`.
+La progressione è definita in `src/state/vithangor.ts`; i motivi delle scelte sono in [PROGRESSIONE](docs/PROGRESSIONE.md). Le strategie sono in `src/strategie`, le verifiche e i punti dubbi in [STRATEGIE](docs/STRATEGIE.md). I dati di gioco sono in `src/data`, i calcoli in `src/rules`.
 
 ## Licenza dei contenuti
 
