@@ -4,20 +4,14 @@ import type { SpellData } from '../../types';
 import { SPELL_BY_ID } from '../../data';
 import { derive, fmt } from '../../rules/engine';
 import { changeLevel } from '../../state/vithangor';
-import { daSapere, GRUPPI, manca, strategie, type Figura, type Gruppo, type Strategia } from '../../strategie/strategie';
+import { daSapere, GRUPPI, manca, SCENE, strategie, type Figura, type Gruppo, type Strategia } from '../../strategie/strategie';
 import { Art } from '../../art/Art';
-import { SacredFlameEffect } from '../../effetti/SacredFlame';
 import { CastDialog } from '../sheet/casting';
 import { SpellDetail } from '../shared';
 import { Modal } from '../ui';
 import { Head, type PageProps } from './parts';
 
-function Disegno({ name }: { name: Figura }) {
-  const sizes = '(max-width: 1100px) 92vw, 40vw';
-  if (name === 'duplicato') return <div className="duplicate" style={{ aspectRatio: '1536 / 1024' }}><Art name="vithangor-duplicate-reale" eager sizes={sizes} alt="Vithangor immobile e, accanto, la sua copia scarabocchiata" /><Art name="vithangor-duplicate-copia" eager sizes={sizes} /></div>;
-  if (name === 'fiamma') return <div className="fiamma-intera"><SacredFlameEffect eager alt="Una mano aperta regge una fiamma bianca e nera" /></div>;
-  return <Art name={name} eager sizes={sizes} alt="Vithangor carica con la mazza alzata e lo scudo avanti" />;
-}
+const Scena = ({ name, eager }: { name: Figura; eager?: boolean }) => <Art name={name} className="scena" eager={eager} sizes={eager ? '(max-width: 1100px) 100vw, 60vw' : '(max-width: 1100px) 92vw, 50vw'} alt={SCENE[name]} />;
 
 function Piano({ s, onSpell }: { s: Strategia; onSpell: (id: string, di: boolean) => void }) {
   return (
@@ -80,9 +74,10 @@ export function Strategie({ c, d, set }: PageProps) {
           <p className="strat-quando">{best.quando}</p>
           <h2 id="prima-t">{best.nome}</h2>
           <Stato t={state(best)} />
-          <Piano s={best} onSpell={open} />
         </div>
-        <div className="strat-lato">{best.figura && <Disegno name={best.figura} />}<Note s={best} /></div>
+        {best.figura && <Scena name={best.figura} eager />}
+        <Piano s={best} onSpell={open} />
+        <Note s={best} />
       </section>
 
       <section aria-labelledby="regole-t" className="strat-regole">
@@ -98,7 +93,7 @@ export function Strategie({ c, d, set }: PageProps) {
             <div>{items.map((s) => (
               <details className="voce" key={`${level}-${s.id}`}>
                 <summary><span className="strat-nome"><strong>{s.nome}</strong><span>{s.quando}</span></span><Stato t={state(s)} /></summary>
-                <div className="voce-testo"><Piano s={s} onSpell={open} /><Note s={s} /></div>
+                <div className="voce-testo">{s.figura && s.figura !== best.figura && <Scena name={s.figura} />}<Piano s={s} onSpell={open} /><Note s={s} /></div>
               </details>
             ))}</div>
           </section>

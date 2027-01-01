@@ -3,7 +3,7 @@ import { SPELL_BY_ID } from '../data';
 import { derive } from '../rules/engine';
 import { applyLongRest } from '../rules/rest';
 import { optimized } from '../state/vithangor';
-import { daSapere, manca, media, spirito, strategie, type Mossa } from './strategie';
+import { daSapere, manca, media, SCENE, spirito, strategie, type Mossa } from './strategie';
 
 const LIVELLI = Array.from({ length: 20 }, (_, i) => i + 1);
 
@@ -64,6 +64,14 @@ describe('Scelta e disponibilità', () => {
     expect(spirito(5)).toEqual({ attacchi: 2, danni: '2d6+7' });
     expect(spirito(8)).toEqual({ attacchi: 4, danni: '2d6+10' });
     expect(media('2d6+7')).toBe(14);
+  });
+  it('ogni scena è in uso, e le frecce disegnate sono quelle che lo spirito tira', () => {
+    const scena = (l: number) => strategie(derive(optimized(l)))[0];
+    expect(new Set(LIVELLI.map((l) => scena(l).figura))).toEqual(new Set(Object.keys(SCENE)));
+    for (const l of LIVELLI) {
+      const { figura, mosse } = scena(l), n = { 'strat-drago': 3, 'strat-orco': 4 }[figura as string];
+      if (n) expect(mosse.some((m) => m.testo.includes(`: ${n} frecce`)), `livello ${l}`).toBe(true);
+    }
   });
   it('dice che cosa manca, e dopo il riposo lungo torna pronta', () => {
     const c = optimized(7);
