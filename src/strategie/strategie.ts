@@ -22,8 +22,26 @@ export interface Mossa {
 }
 export const GRUPPI = { attacco: 'Attacco', controllo: 'Controllo', difesa: 'Difesa e cure', inganno: 'Inganno ed esplorazione' } as const;
 export type Gruppo = keyof typeof GRUPPI;
-/** Un'illustrazione, oppure una composizione di livelli: il doppio, la mano con il fuoco. */
-export type Figura = ArtName | 'duplicato' | 'fiamma';
+export type Figura = Extract<ArtName, `strat-${string}`>;
+/** Che cosa mostra ogni scena. */
+export const SCENE: Record<Figura, string> = {
+  'strat-benedizione': 'Dalla clessidra di Vithangor partono tre fili di luce, uno per ciascun compagno',
+  'strat-parola': 'Vithangor sussurra e una luce raggiunge la compagna caduta',
+  'strat-copia': 'Vithangor resta accanto ai compagni benedetti mentre la sua copia corre verso il nemico',
+  'strat-comando': 'Nascosto dietro una colonna, Vithangor fa parlare la copia e un cavaliere si prostra',
+  'strat-marcia': 'Vithangor avanza con lo scudo e i Guardiani spirituali travolgono due scheletri',
+  'strat-scambio': 'Vithangor balza via con i Guardiani intorno e lascia la copia davanti a due soldati',
+  'strat-campana': 'Una campana spettrale rintocca sopra uno scheletro, mentre Vithangor lo fissa',
+  'strat-schivata': 'Vithangor è chino dietro lo scudo, tra tre lance e due Guardiani',
+  'strat-scudo': 'Una cupola di luce ferma le frecce e protegge il filo che lega Vithangor all’arciere celeste',
+  'strat-angelo': 'Vithangor in ginocchio davanti a un celestiale ad ali spiegate',
+  'strat-drago': 'L’arciere celeste scaglia tre frecce contro un drago in volo',
+  'strat-corsa': 'Vithangor corre e la colonna di luce travolge due soldati',
+  'strat-luce': 'La colonna di luce guarisce una guerriera e riduce in polvere uno scheletro',
+  'strat-orco': 'L’arciere celeste scaglia quattro frecce contro un orco che ha la copia di Vithangor alle spalle',
+  'strat-re': 'La copia sfida un re guerriero, mentre Vithangor e l’arciere celeste lo prendono di mira',
+  'strat-signore': 'Dietro le rocce, Vithangor osserva un signore oscuro stretto tra la copia e l’arciere celeste',
+};
 
 interface Voce {
   id: string; gruppo: Gruppo; nome: string; da: number; a?: number;
@@ -36,10 +54,10 @@ interface Voce {
   /** Punto che il regolamento lascia aperto: va deciso con il DM prima di contarci. */
   dm?: string;
   privilegio?: string;
-  /** Solo per chi può essere la prima scelta: è il disegno grande della pagina. */
-  figura?: Figura;
+  /** La scena che mostra questa combinazione a un certo livello; chi può essere la prima scelta ce l'ha sempre. */
+  figura?: (l: number) => Figura | undefined;
 }
-export interface Strategia extends Omit<Voce, 'mosse' | 'resa' | 'attento'> { mosse: Mossa[]; resa: string; attento: string; nuova: boolean }
+export interface Strategia extends Omit<Voce, 'mosse' | 'resa' | 'attento' | 'figura'> { figura?: Figura; mosse: Mossa[]; resa: string; attento: string; nuova: boolean }
 
 interface Contesto { d: Derived; l: number; cd: number; atk: string; sag: number; danni: (id: string, slot?: number) => string; cura: (id: string, slot?: number) => string; rintocco: string; pfTemp: string; slotMax: number }
 
@@ -70,7 +88,7 @@ const trucchetto = (x: Contesto): Mossa => ({ turno: 'Poi', costo: 'Azione', mag
 const VOCI: Voce[] = [
   // ——— Attacco
   {
-    id: 'benedizione', gruppo: 'attacco', nome: 'Benedici chi colpisce', da: 1, a: 2, migliore: [1, 2], figura: 'fiamma',
+    id: 'benedizione', gruppo: 'attacco', nome: 'Benedici chi colpisce', da: 1, a: 2, migliore: [1, 2], figura: (l) => (l === 1 ? 'strat-benedizione' : 'strat-parola'),
     quando: 'All’inizio di ogni scontro serio.',
     mosse: (x) => [
       { turno: 'Turno 1', costo: 'Azione', magie: ['bless'], slot: 1, testo: 'Benedizione sui tre che tirano di più per colpire, entro 9 m.' },
@@ -81,7 +99,7 @@ const VOCI: Voce[] = [
     attento: () => 'È concentrazione: resta dietro. Anche Guida e Individuazione del magico sono concentrazione, e lanciarle spegne Benedizione.',
   },
   {
-    id: 'due-bocche', gruppo: 'attacco', nome: 'Benedici, poi parla dalla copia', da: 3, a: 4, migliore: [3, 4], figura: 'duplicato',
+    id: 'due-bocche', gruppo: 'attacco', nome: 'Benedici, poi parla dalla copia', da: 3, a: 4, migliore: [3, 4], figura: (l) => (l === 3 ? 'strat-copia' : 'strat-comando'),
     quando: 'In ogni scontro serio: le due cose non si disturbano.',
     mosse: (x) => [
       { turno: 'Turno 1', costo: 'Azione', magie: ['bless'], slot: 1, testo: 'Benedizione sui tre che tirano di più per colpire.' },
@@ -103,7 +121,8 @@ const VOCI: Voce[] = [
     attento: () => 'È un attacco a distanza: con un nemico entro 1,5 m da te tiri con svantaggio. Il vantaggio vale per un solo attacco, chiunque lo faccia.',
   },
   {
-    id: 'guardiani', gruppo: 'attacco', nome: 'I Guardiani in marcia', da: 5, a: 12, migliore: [5, 8], figura: 'vithangor-combat',
+    id: 'guardiani', gruppo: 'attacco', nome: 'I Guardiani in marcia', da: 5, a: 12, migliore: [5, 8],
+    figura: (l) => (l === 6 ? 'strat-scambio' : l === 7 ? 'strat-campana' : l === 8 ? 'strat-schivata' : 'strat-marcia'),
     quando: 'Almeno due nemici che puoi raggiungere a piedi.',
     mosse: (x) => {
       const s = slotGuardiani(x.l), swap = x.l >= 6;
@@ -123,7 +142,9 @@ const VOCI: Voce[] = [
     dm: 'Il testo non dice che il lancio colpisca chi è già dentro l’aura: conta sul movimento. Chiedi anche se il teletrasporto vale come far entrare l’aura nello spazio dei nemici.',
   },
   {
-    id: 'spirito', gruppo: 'attacco', nome: 'L’arciere di luce', da: 9, migliore: [9, 12], figura: 'fiamma',
+    id: 'spirito', gruppo: 'attacco', nome: 'L’arciere di luce', da: 9, migliore: [9, 12],
+    // Le frecce disegnate sono quelle vere: tre con lo slot di 6º, quattro con quello di 8º.
+    figura: (l) => (l === 9 ? 'strat-scudo' : l === 10 ? 'strat-angelo' : l < 17 ? 'strat-drago' : l === 17 ? 'strat-orco' : l === 18 ? 'strat-re' : 'strat-signore'),
     quando: 'Un nemico grosso, oppure nemici lontani o in volo.',
     mosse: (x) => {
       const s = slotSpirito(x.l), sp = spirito(s);
@@ -140,7 +161,7 @@ const VOCI: Voce[] = [
     attento: (x) => `Lo spirito ha ${40 + 10 * (slotSpirito(x.l) - 5)} PF: tienilo in volo e lontano. È concentrazione, quindi niente Guardiani insieme.${x.l === 10 ? ' Intervento divino torna solo con un riposo lungo; con uno slot di 5º serve il reliquiario da 500 mo.' : ' Senza Intervento divino serve un reliquiario da 500 mo.'}`,
   },
   {
-    id: 'colonna', gruppo: 'attacco', nome: 'La colonna che cammina', da: 13, migliore: [13, 16], figura: 'fiamma',
+    id: 'colonna', gruppo: 'attacco', nome: 'La colonna che cammina', da: 13, migliore: [13, 16], figura: (l) => (l % 2 ? 'strat-corsa' : 'strat-luce'),
     quando: 'Nemici ammassati, con compagni feriti nella stessa mischia.',
     mosse: (x) => [
       { turno: 'Turno 1', costo: 'Azione', magie: ['conjure-celestial'], slot: 7, testo: `Evoca celestiale entro 27 m: un cilindro di 3 m di raggio. Per ogni creatura che vedi dentro scegli danno (6d12) o cura (4d12+${x.sag}).` },
@@ -165,7 +186,7 @@ const VOCI: Voce[] = [
 
   // ——— Controllo
   {
-    id: 'comando', gruppo: 'controllo', nome: '«Prostrati»', da: 1, a: 8,
+    id: 'comando', gruppo: 'controllo', nome: '«Prostrati»', da: 1, a: 8, figura: (l) => (l >= 3 ? 'strat-comando' : undefined),
     quando: 'Un nemico pericoloso in mischia con almeno due compagni.',
     mosse: (x) => [
       { turno: 'Turno 1', costo: 'Azione', magie: ['command'], slot: x.l >= 5 ? 2 : 1, testo: `Comando, parola «Prostrati»${x.l >= 5 ? ', su due nemici' : ''}: TS su Saggezza CD ${x.cd}, entro 18 m.` },
@@ -244,7 +265,7 @@ const VOCI: Voce[] = [
 
   // ——— Difesa e cure
   {
-    id: 'scudo', gruppo: 'difesa', nome: 'Scudo al momento giusto', da: 1,
+    id: 'scudo', gruppo: 'difesa', nome: 'Scudo al momento giusto', da: 1, figura: (l) => (l >= 9 ? 'strat-scudo' : undefined),
     quando: 'Ti colpiscono, ma di poco.',
     mosse: (x) => [
       { turno: 'Turno altrui', costo: 'Reazione', magie: ['shield'], via: 'iniziato', testo: `Scudo porta la CA da ${x.d.ac} a ${x.d.ac + 5} fino al tuo prossimo turno: annulla i colpi con un totale da ${x.d.ac} a ${x.d.ac + 4}.` },
@@ -253,7 +274,7 @@ const VOCI: Voce[] = [
     attento: (x) => `Non serve contro i tiri salvezza, né se il totale è ${x.d.ac + 5} o più, né contro un 20 naturale.${x.l < 4 ? ' Ti serve una mano libera: tieni la mazza alla cintura.' : ''}`,
   },
   {
-    id: 'in-piedi', gruppo: 'difesa', nome: 'Rialza e continua', da: 1, a: 10,
+    id: 'in-piedi', gruppo: 'difesa', nome: 'Rialza e continua', da: 1, a: 10, figura: () => 'strat-parola',
     quando: 'Un compagno è a 0 PF.',
     mosse: (x) => [
       { turno: 'Turno 1', costo: 'Azione bonus', magie: ['healing-word'], slot: 1, testo: `Parola guaritrice sul caduto: ${x.cura('healing-word')}, entro 18 m.` },
@@ -300,7 +321,7 @@ const VOCI: Voce[] = [
     attento: (x) => `Sono slot che non avrai in combattimento: spendili solo se ti aspetti uno scontro.${x.l >= 14 ? ' I PF temporanei non si sommano: si tiene il valore più alto.' : ''}${x.l >= 19 ? ' Il Banchetto consuma una ciotola da 1.000 mo.' : ''}`,
   },
   {
-    id: 'intervento', gruppo: 'difesa', nome: 'Chiedi a Noxis', da: 10,
+    id: 'intervento', gruppo: 'difesa', nome: 'Chiedi a Noxis', da: 10, figura: () => 'strat-angelo',
     quando: 'Una volta al giorno, quando una magia lunga o costosa serve adesso.',
     mosse: (x) => [
       { turno: 'Turno 1', costo: 'Azione', magie: ['raise-dead', 'prayer-of-healing', 'hallow'], via: 'intervento', testo: 'Scegli una magia da chierico fino al 5º livello, anche non preparata. Rianimare morti riporta un compagno senza diamante; Preghiera di guarigione dà un riposo breve e 2d8 PF a cinque creature; Santificare tiene fuori i nemici di un tipo.' },
@@ -357,7 +378,7 @@ const VOCI: Voce[] = [
     attento: () => 'È concentrazione: Guida e Invisibilità la spengono. Restate entro 9 m da te.',
   },
   {
-    id: 'via-uscita', gruppo: 'inganno', nome: 'L’uscita è già pronta', da: 6,
+    id: 'via-uscita', gruppo: 'inganno', nome: 'L’uscita è già pronta', da: 6, figura: () => 'strat-scambio',
     quando: 'Sei circondato, o sai che lo sarai.',
     mosse: (x) => [
       { turno: 'Turno 1', costo: 'Azione bonus', canale: true, testo: 'Crea la copia dove vorresti essere, entro 9 m. Se sei già nei guai, scambiati subito.' },
@@ -378,7 +399,7 @@ export function strategie(d: Derived): Strategia[] {
   // Dal 17º l'arciere torna davanti, perché la copia dà vantaggio anche a lui.
   const prima = VOCI.find((v) => (x.l >= 17 ? v.id === 'spirito' : best(v)))!;
   return [prima, ...VOCI.filter((v) => v !== prima && valida(v, x.l))].map((v) => ({
-    ...v, nome: v.id === 'spirito' && x.l >= 17 ? 'L’arciere e la copia' : v.nome, figura: v.id === 'spirito' && x.l >= 17 ? 'duplicato' : v.figura,
+    ...v, nome: v.id === 'spirito' && x.l >= 17 ? 'L’arciere e la copia' : v.nome, figura: v.figura?.(x.l),
     mosse: v.mosse(x), resa: v.resa(x), attento: v.attento(x), nuova: v.da === x.l,
   }));
 }

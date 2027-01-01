@@ -1,4 +1,4 @@
-// Le nove illustrazioni e i loro livelli. Gli originali sono in arte/originali, qui si usano le versioni per il web.
+// Le illustrazioni e i loro livelli. Gli originali sono in arte/originali, qui si usano le versioni per il web.
 import contorni from './contorni.json';
 
 /** Larghezza e altezza di ogni livello; `m` dice se esiste la versione piccola per i telefoni (larghezza). */
@@ -19,6 +19,23 @@ export const ART = {
   'vithangor-combat': { w: 1536, h: 1024, m: 845 },
   'vithangor-duplicate-reale': { w: 1536, h: 1024, m: 845 },
   'vithangor-duplicate-copia': { w: 1536, h: 1024, m: 845 },
+  // Le scene delle Strategie: solo inchiostro, da usare su carta.
+  'strat-benedizione': { w: 1774, h: 887, m: 922 },
+  'strat-parola': { w: 1774, h: 887, m: 922 },
+  'strat-copia': { w: 1774, h: 887, m: 922 },
+  'strat-comando': { w: 1774, h: 887, m: 922 },
+  'strat-marcia': { w: 1774, h: 887, m: 922 },
+  'strat-scambio': { w: 1774, h: 887, m: 922 },
+  'strat-campana': { w: 1774, h: 887, m: 922 },
+  'strat-schivata': { w: 1774, h: 887, m: 922 },
+  'strat-scudo': { w: 1774, h: 887, m: 922 },
+  'strat-angelo': { w: 1774, h: 887, m: 922 },
+  'strat-drago': { w: 1774, h: 887, m: 922 },
+  'strat-corsa': { w: 1774, h: 887, m: 922 },
+  'strat-luce': { w: 1774, h: 887, m: 922 },
+  'strat-orco': { w: 1774, h: 887, m: 922 },
+  'strat-re': { w: 1774, h: 887, m: 922 },
+  'strat-signore': { w: 1774, h: 887, m: 922 },
 } as const;
 export type ArtName = keyof typeof ART;
 

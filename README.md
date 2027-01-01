@@ -8,7 +8,7 @@ Scheda personale per il nano di Gliecia, chierico di Noxis del Dominio dell’In
 
 ## Le pagine
 
-Sei sezioni, costruite attorno alle nove illustrazioni.
+Sei sezioni, costruite attorno alle illustrazioni: nove per il personaggio, sedici per le Strategie.
 
 **Personaggio**: tavola di studio con tre viste, caratteristiche, abilità, competenze e progressione. **Gioco**: punti ferita, attacchi, turno, condizioni, risorse e magie pronte, in versione illustrata o compatta. **Strategie**: le combinazioni migliori per il livello della scheda, turno per turno, con che cosa manca per giocarle e uno sguardo agli altri livelli. **Grimorio**: ricerca, slot, preparazione e Dominio dell’Inganno con il duplicato. **Inventario**: mazza e scudo da toccare, reliquie, oggetti, monete e peso. **Diario**: Gliecia, Noxis, identità, note e filmati.
 

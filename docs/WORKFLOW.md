@@ -10,7 +10,7 @@ Tieni il personaggio, la salute e l’iniziativa visibili. Nella vista di gioco 
 
 ## 3. Aggiungere o cambiare un disegno
 
-Metti l’originale in `arte/originali`, aggiungi il ritaglio in `arte/illustrazioni.py`, registra larghezza e altezza in `src/art/art.ts`. Il soggetto deve restare leggibile su carta e su inchiostro e non apparire mai come un rettangolo. I filmati si usano solo nel Diario: si tagliano con `arte-film/taglia.sh` e si registrano in `src/film/scenes.ts`.
+Metti l’originale in `arte/originali`, aggiungi il ritaglio in `arte/illustrazioni.py`, registra larghezza e altezza in `src/art/art.ts`. Le scene delle Strategie stanno in `arte/originali/strategie` e passano da `arte/strategie.py`; quale combinazione le usa si decide con `figura` in `src/strategie/strategie.ts`. Il soggetto deve restare leggibile su carta e su inchiostro e non apparire mai come un rettangolo. I filmati si usano solo nel Diario: si tagliano con `arte-film/taglia.sh` e si registrano in `src/film/scenes.ts`.
 
 ## 4. Collaudo e rilascio
 
