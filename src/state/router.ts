@@ -1,10 +1,11 @@
 // Navigazione a hash: funziona su GitHub Pages, sopravvive al refresh e usa la cronologia del browser (tasto Indietro).
 import { useEffect, useState } from 'react';
 
-/** Le cinque sezioni, con le parti interne raggiungibili con un indirizzo proprio. */
+/** Le sei sezioni, con le parti interne raggiungibili con un indirizzo proprio. */
 export const SECTIONS = [
   { id: 'personaggio', label: 'Personaggio', icon: 'panoramica', parts: ['privilegi', 'studio', 'caratteristiche', 'competenze', 'progressione'] },
   { id: 'gioco', label: 'Gioco', icon: 'combattimento', parts: [] },
+  { id: 'strategie', label: 'Strategie', icon: 'riepilogo', parts: [] },
   { id: 'grimorio', label: 'Grimorio', icon: 'magia', parts: ['incantesimi', 'dominio'] },
   { id: 'inventario', label: 'Inventario', icon: 'equipaggiamento', parts: ['armeria', 'reliquie', 'oggetti', 'monete'] },
   { id: 'diario', label: 'Diario', icon: 'storia', parts: ['storia', 'filmati', 'identita', 'note'] },

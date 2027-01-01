@@ -57,7 +57,7 @@ function Gates({ name }: { name: string }) {
       </div>
       <SnowField />
       <div className="porte-testo">
-        <p className="porte-n" aria-hidden="true">05</p>
+        <p className="porte-n" aria-hidden="true">06</p>
         <h1 id="diario-t"><Rise>Gliecia</Rise></h1>
         <p>{SCROLL.tagline}</p>
         <p className="sr-only">Diario di {name}</p>

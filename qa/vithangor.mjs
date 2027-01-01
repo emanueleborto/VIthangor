@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? 'playwright');
 const url = process.env.APP_URL ?? 'http://127.0.0.1:4173/';
 const at = (path) => `${url}#/${path}`;
-const PAGES = ['', 'personaggio', 'gioco', 'grimorio', 'grimorio/dominio', 'inventario', 'diario'];
+const PAGES = ['', 'personaggio', 'gioco', 'strategie', 'grimorio', 'grimorio/dominio', 'inventario', 'diario'];
 const SIZES = [[3840, 2000], [3440, 1300], [2560, 1300], [1920, 940], [1920, 1080], [1536, 730], [1280, 620], [1024, 768], [820, 1180], [667, 375], [360, 640], [1440, 900], [1366, 768], [1024, 1366], [768, 1024], [390, 844], [375, 812], [844, 390]];
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 
@@ -185,6 +185,33 @@ async function pagesWork(size) {
   await close();
 }
 
+/** Strategie: segue il livello della scheda, guarda avanti senza toccarla, e dice che cosa manca dopo un lancio. */
+async function strategies(size) {
+  const { page, button, saved, close } = await open(size);
+  await page.goto(at('strategie'));
+  await page.getByRole('heading', { name: 'Benedici chi colpisce' }).waitFor();
+  const before = await page.evaluate(() => localStorage.getItem('vithangor:scheda:v1'));
+  for (let l = 20; l > 1; l--) {
+    await button(`Livello ${l}`).click();
+    await page.getByText(`Così giocherai al ${l}º livello`).waitFor();
+    // Tutte aperte: nulla deve uscire di lato.
+    await page.evaluate(() => { document.querySelectorAll('.strategie details').forEach((e) => { e.open = true; }); document.scrollingElement.scrollLeft = 50; });
+    assert.equal(await page.evaluate(() => document.scrollingElement.scrollLeft), 0, `strategie al livello ${l} scorre di lato`);
+  }
+  assert.equal(await page.evaluate(() => localStorage.getItem('vithangor:scheda:v1')), before, 'guardare un altro livello non cambia la scheda');
+  await button('Torna al 1º').click();
+  // Due slot al 1º livello: dopo due Benedizioni non è più pronta.
+  for (let n = 0; n < 2; n++) {
+    await page.locator('.strat-prima').getByRole('button', { name: 'Benedizione', exact: true }).click();
+    await page.locator('.modal footer').getByRole('button', { name: 'Lancia Benedizione' }).click();
+    await page.locator('.modal footer .primary').click();
+    await page.locator('.modal').waitFor({ state: 'detached' });
+  }
+  await page.locator('.strat-prima .strat-stato.no').filter({ hasText: 'uno slot di 1º' }).waitFor();
+  await saved();
+  await close();
+}
+
 async function critical() {
   const { page, button, close } = await open([1440, 900], { init: () => { Math.random = () => .9999; } }); // il d20 dà sempre 20
   await page.goto(at('gioco'));
@@ -291,6 +318,7 @@ async function start() {
 const all = {
   ...Object.fromEntries(SIZES.map((s) => [`vista ${s.join('×')}`, () => look(s)])),
   'gioco 1440': () => play([1440, 900]), 'gioco 390': () => play([390, 844]), 'pagine 1440': () => pagesWork([1440, 900]), 'pagine 390': () => pagesWork([390, 844]),
+  'strategie 1440': () => strategies([1440, 900]), 'strategie 390': () => strategies([390, 844]),
   critico: critical, 'livello 20, 1440': () => level20([1440, 900]), 'livello 20, 390': () => level20([390, 844]), dati: data, partenza: start, 'movimento ridotto': still,
 };
 const wanted = Object.entries(all).filter(([k]) => !process.env.ONLY || new RegExp(process.env.ONLY).test(k));
